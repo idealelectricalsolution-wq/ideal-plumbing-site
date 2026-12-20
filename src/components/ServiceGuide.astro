@@ -26,6 +26,8 @@ interface Props {
   serviceName: string; serviceType: string; serviceDesc: string;
   areaServed?: string[]; updated?: string; dateModified?: string;
   noPackagesOffers?: { name: string; price: string }[];
+  // openLayout: facts box and questions shown as visible body text (no dropdowns), for AI-readable pages.
+  openLayout?: boolean; faqTitle?: string;
 }
 const p = Astro.props;
 const TEL = 'tel:01515580334';
@@ -37,7 +39,7 @@ const nCls = pk.length === 2 ? 'sg-n2' : pk.length === 3 ? 'sg-n3' : pk.length =
 const revs = (p.reviews || []).filter((n) => REVIEWS[n]).map((n) => ({ n, t: REVIEWS[n] }));
 const toc = [...p.toc];
 if (revs.length) toc.push(['reviews', 'Reviews']);
-toc.push(['faq', 'More questions']);
+toc.push(['faq', p.openLayout ? 'Quick answers' : 'More questions']);
 
 const offers = (p.noPackagesOffers || pk.map((x) => ({ name: `${x.name}${x.unit ? ' (' + x.unit + ')' : ''}`, price: x.price.replace(/[^0-9.]/g, '') })))
   .map((o) => ({ '@type': 'Offer', name: o.name, price: o.price, priceCurrency: 'GBP', url: p.url + '#prices' }));
@@ -116,10 +118,17 @@ const schemaCrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
   <div class="brx">
     <section class="brx-sec" id="key-facts">
       <div class="brx-wrap">
-        <details class="brx-facts m-acc" open>
-          <summary><h2 class="brx-facts-h">{p.factsTitle}</h2></summary>
-          <dl>{p.facts.map(([d, v]) => <div><dt>{d}</dt><dd set:html={telify(v)} /></div>)}</dl>
-        </details>
+        {p.openLayout ? (
+          <div class="brx-facts">
+            <h2 class="brx-facts-h">{p.factsTitle}</h2>
+            <dl>{p.facts.map(([d, v]) => <div><dt>{d}</dt><dd set:html={telify(v)} /></div>)}</dl>
+          </div>
+        ) : (
+          <details class="brx-facts m-acc" open>
+            <summary><h2 class="brx-facts-h">{p.factsTitle}</h2></summary>
+            <dl>{p.facts.map(([d, v]) => <div><dt>{d}</dt><dd set:html={telify(v)} /></div>)}</dl>
+          </details>
+        )}
         <nav class="brx-toc" aria-label="On this page">
           <p class="brx-toc-h">On this page</p>
           <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
@@ -157,8 +166,10 @@ const schemaCrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbLis
 
     <section class={`brx-sec${p.areas && p.areas.length ? ' brx-tint' : ''}`} id="faq">
       <div class="brx-wrap">
-        <h2>More questions</h2>
-        {p.faqs.map((f) => <details class="brx-faq"><summary>{f.q}</summary><p set:html={telify(f.a)} /></details>)}
+        <h2>{p.faqTitle || (p.openLayout ? 'Quick answers' : 'More questions')}</h2>
+        {p.openLayout ? (
+          <div class="sg-answers">{p.faqs.map((f) => <div class="sg-ans"><h3>{f.q}</h3><p set:html={telify(f.a)} /></div>)}</div>
+        ) : p.faqs.map((f) => <details class="brx-faq"><summary>{f.q}</summary><p set:html={telify(f.a)} /></details>)}
       </div>
     </section>
 

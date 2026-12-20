@@ -1,6 +1,7 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
-import { boilers as allBoilers } from '../data/boilers';
+import { boilers as allBoilers, FITTING } from '../data/boilers';
+const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/boiler-installation-wirral';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
@@ -14,7 +15,8 @@ const packages = boilers.map((b) => ({
 }));
 
 const extras = [
-  ['Next size up (for example 30kW to 36kW)', '+£200'],
+  ['Smaller 24kW Baxi 430 instead of 30kW', '£40 less'],
+  ['Next size up on other boilers (for example 30kW to 35kW)', '+£200'],
   ['Move the boiler within the same room', '+£450'],
   ['Move the boiler to another room on the same floor', '+£750'],
   ['Move the boiler to another floor, the loft or the garage', '+£850'],
@@ -24,13 +26,10 @@ const extras = [
 ];
 
 const faqs = [
-  { q: 'How much does a new boiler cost on the Wirral?', a: 'We have four fixed-price combi boilers. They run from £1,950 for a Baxi 430 to £2,650 for a Vaillant ecoTEC plus, fully fitted and including VAT. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450. Every price includes a gas safety certificate. System and regular boilers are priced at a free survey.' },
+  { q: 'How much does a new boiler cost on the Wirral?', a: 'We have four fixed-price combi boilers. They run from £1,950 for a Baxi 430 to £2,650 for a Vaillant ecoTEC plus, fully fitted and including VAT. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450. Every price includes a gas safety certificate. The fitting part is £1,070 on every boiler; the rest is the boiler itself. System and regular boilers are priced at a free survey.' },
   { q: 'Do you cover all CH postcodes?', a: 'Yes. We fit boilers across the whole Wirral. That includes Birkenhead and Wallasey (CH41 to CH45), Hoylake and West Kirby (CH47, CH48), and Heswall, Neston and Bromborough (CH60 to CH64). The prices are the same as in Liverpool.' },
-  { q: 'Can I have a combi in my Birkenhead or Wallasey terrace?', a: 'Often, but not always. Some older terraces in CH41 to CH45 have low mains pressure. A combi then gives a weak shower, mostly upstairs. We test the pressure and flow at the free survey. If it is too low, a regular boiler with a cylinder is the better choice.' },
-  { q: 'My Heswall house has three bathrooms. What boiler do I need?', a: 'Usually a system boiler with a hot water cylinder. A combi struggles to run two or three showers at once. Many larger homes in Heswall, Neston and West Kirby already have an unvented cylinder. All our engineers are G3 qualified to work on them.' },
   { q: 'How long does a boiler installation take?', a: 'A like-for-like combi swap is usually done in one day. Moving the boiler, or changing from a tank system to a combi, can take 2 to 3 days. We tell you how long at the survey.' },
   { q: 'What warranty do I get?', a: 'It depends on the boiler: 5 years on the Baxi 430, 10 years on the Ideal Logic Max, and up to 10 years on the Worcester Bosch 4000 and Vaillant ecoTEC plus. We register it on the day. It needs a service every year to stay valid. Our own work is guaranteed for 12 months.' },
-  { q: 'Can you move my boiler to a different room?', a: 'Yes. It needs new gas, water and condensate pipes and a new flue, so it costs more. Within the same room is £450 extra. Another room on the same floor is £750. Another floor, the loft or the garage is £850.' },
   { q: 'Can I still get a gas boiler?', a: 'Yes. You can replace a gas boiler in an existing home with a new gas boiler. The rules that limit gas boilers apply to newly built homes.' },
   { q: 'Is my boiler worth repairing instead?', a: 'Often it is. If the boiler is under 10 years old and one part has failed, a repair is usually better value. A repair visit is from £120 for the first hour, with no call-out fee. We will tell you honestly which makes sense.' },
   { q: 'Are you Gas Safe registered?', a: 'Yes. Every boiler is fitted by our Gas Safe registered engineers. By law, only a Gas Safe registered engineer can fit a gas boiler. You can check any engineer on the Gas Safe Register website.' },
@@ -51,18 +50,22 @@ const faqs = [
   pkLede="Four fixed prices, including VAT. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate."
   packages={packages}
   pkNote="The 24kW Baxi 430 is £40 less. On the other boilers, the next size up is £200 more. Warranties are the manufacturer's: 'up to' means the longest cover, which needs the boiler registered (we do it on the day) and serviced every year. System and regular boilers are priced after a free survey."
+  openLayout
   factsTitle="A new Wirral boiler at a glance"
   facts={[
     ['Price', 'Four combi boilers from £1,950 to £2,650, fully fitted, inc VAT.'],
     ['Quote', 'Free survey, then a written fixed price before any work starts.'],
     ['Time', 'A like-for-like combi swap is usually done in one day.'],
     ['Warranty', '5 to 10 years from the maker, plus our 12-month workmanship guarantee.'],
+    ['Certificate', 'Gas safety certificate issued on the day, included in every price.'],
     ['Who', 'Gas Safe registered engineers, part of our team led by James.'],
     ['Area', 'Every Wirral CH postcode, from Birkenhead to the Dee coast.'],
   ]}
   toc={[
-    ['choose', 'Which package is right for me?'],
+    ['choose', 'Which boiler is right for me?'],
+    ['split', 'Where does the money go?'],
     ['homes', 'Which boiler suits my Wirral home?'],
+    ['landlords', 'Wirral landlords'],
     ['cost', 'What can change the price?'],
     ['included', 'What is included?'],
     ['replace', 'Do I need a new boiler?'],
@@ -95,8 +98,8 @@ const faqs = [
 >
   <section class="brx-sec brx-tint" id="choose">
     <div class="brx-wrap">
-      <h2>Which boiler package is right for you?</h2>
-      <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-known brand or design. Here is a quick guide.</p>
+      <h2>Which boiler is right for you?</h2>
+      <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-known brand. Here is a quick guide.</p>
       <div class="sg-quick">
         <a class="q-link" href="#pk-landlord"><span><small>Rental, flat or tight budget?</small><strong>Baxi 430, £1,950</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
         <a class="q-link" href="#pk-value"><span><small>Want 10 years of cover?</small><strong>Ideal Logic Max, £2,450</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
@@ -120,7 +123,27 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="homes">
+
+  <section class="brx-sec" id="split">
+    <div class="brx-wrap">
+      <h2>Where does your money go?</h2>
+      <p class="brx-answer">Every price is two parts: the boiler, and the fitting. The fitting is £1,070 whichever boiler you choose, so the only thing that changes the price is the boiler.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table sg-cmp stk">
+          <thead><tr><th>Boiler</th><th>The boiler</th><th>Fitting, parts and certificate</th><th>Total fitted</th></tr></thead>
+          <tbody>
+            {boilers.map((b) => <tr><td data-label="Boiler"><strong>{b.short}</strong></td><td data-label="The boiler">about {gbp(b.priceNum - FITTING)}</td><td data-label="Fitting">{gbp(FITTING)}</td><td data-label="Total fitted"><strong>{b.price}</strong></td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sg-split-h3">What the £1,070 covers</h3>
+      <p>A day's work by our Gas Safe engineers, plus everything that goes on the wall with the boiler: the flue, pipes and fittings, a smart control, a magnetic filter, a flush of the whole heating system, inhibitor, a carbon monoxide alarm, taking away the old boiler, commissioning, a gas safety certificate, the Benchmark checklist, registering the warranty and notifying Building Control. It is the same on the Wirral as in Liverpool.</p>
+      <h3 class="sg-split-h3">Why we show this</h3>
+      <p>The boiler part of our price is close to what the boiler alone costs at a UK merchant. When you compare Wirral boiler quotes, look at the fitting figure. A quote that looks cheap often leaves out the filter, the flush, the controls or the certificate, and adds them later.</p>
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="homes">
     <div class="brx-wrap">
       <h2>Which boiler does your Wirral home need?</h2>
       <p class="brx-answer">It depends on where you live and what you have now. Wirral homes vary a lot, so we check yours before we recommend a boiler.</p>
@@ -146,10 +169,25 @@ const faqs = [
     </div>
   </section>
 
+
+  <section class="brx-sec" id="landlords">
+    <div class="brx-wrap">
+      <h2>New boilers for Wirral landlords</h2>
+      <p class="brx-answer">Most landlords want a reliable boiler from a known brand, a fair price and a decent warranty, without paying for a top-of-the-range model the tenants do not need.</p>
+      <p>That is exactly what a landlord recently asked us for on a tenanted house. We quoted a Baxi 430 30kW combi for £1,950, fully fitted, with the magnetic filter, pipes and fittings, a smart control, a carbon monoxide alarm, a flush of the whole system, inhibitor, commissioning and a gas safety certificate. The same price applies anywhere on the Wirral.</p>
+      <h3 class="sg-split-h3">Baxi 430 or Ideal Logic Max for a rental?</h3>
+      <p>The Baxi 430 keeps the cost down, with 5 years of manufacturer cover. The Ideal Logic Max costs £500 more and doubles the cover to 10 years. On a property you plan to keep, the Ideal is often the better long-term buy.</p>
+      <h3 class="sg-split-h3">The gas safety certificate is included</h3>
+      <p>We issue a gas safety certificate when the new boiler is commissioned, so the property is covered from day one. After that, you need a new one every year. Our annual boiler service and <a href="/gas-safety-certificate-wirral">Wirral gas safety certificate</a> can be done in one visit for £199, which also keeps the boiler warranty valid.</p>
+      <h3 class="sg-split-h3">Fitting a boiler in a tenanted home</h3>
+      <p>A like-for-like combi swap is usually done in one day, so tenants are only without heating and hot water for that day. We can arrange access with you or directly with your tenant. In older Birkenhead and Wallasey terraces we test the mains pressure first, because a weak shower upstairs is a common tenant complaint.</p>
+    </div>
+  </section>
+
   <section class="brx-sec brx-tint" id="cost">
     <div class="brx-wrap">
       <h2>What can change the price?</h2>
-      <p class="brx-answer">The package prices cover a like-for-like combi swap. These extras are priced openly, so you know before the survey.</p>
+      <p class="brx-answer">The prices above cover a like-for-like combi swap. These extras are priced openly, so you know before the survey.</p>
       <div class="brx-table-wrap">
         <table class="brx-table">
           <thead><tr><th>Extra</th><th>Price</th></tr></thead>
@@ -169,14 +207,14 @@ const faqs = [
       <h2>What is included in the price?</h2>
       <p class="brx-answer">Everything needed for a safe, finished install. There are no hidden extras.</p>
       <ul class="sg-ticks">
-        <li><strong>The new boiler</strong>, A-rated and sized for your home.</li>
-        <li><strong>A smart thermostat</strong>, fitted and set up. It meets the Boiler Plus rules.</li>
+        <li><strong>The new boiler</strong>, your choice of the four above, sized for your home.</li>
+        <li><strong>The flue, pipes, valves and fittings.</strong></li>
+        <li><strong>A smart control</strong>, fitted and set up. It meets the Boiler Plus rules.</li>
         <li><strong>A carbon monoxide alarm</strong> near the boiler.</li>
         <li><strong>A magnetic filter</strong> to catch sludge before it reaches the boiler.</li>
-        <li><strong>A system clean and inhibitor.</strong> Boiler makers ask for this to keep the warranty valid.</li>
-        <li><strong>The flue, valves and fittings.</strong></li>
+        <li><strong>A flush of the whole system and inhibitor.</strong> Boiler makers ask for this to keep the warranty valid.</li>
         <li><strong>Old boiler removed</strong> and taken away. No skip needed.</li>
-        <li><strong>Commissioning.</strong> Gas and safety checks, radiators balanced, and we show you the controls.</li>
+        <li><strong>Commissioning and a gas safety certificate.</strong> Gas and safety checks, radiators balanced, a gas safety certificate issued, and we show you the controls.</li>
         <li><strong>Paperwork.</strong> Benchmark checklist, warranty registered for you, and the install notified to Gas Safe Register.</li>
       </ul>
       <figure class="sg-photo" style="max-width:360px;margin-top:1.25rem;">
@@ -211,9 +249,9 @@ const faqs = [
       <ol class="sg-steps">
         <li><strong>Free survey (about 45 minutes).</strong> An engineer checks your boiler, pipes, flue route, gas supply and water pressure. You get a written fixed price.</li>
         <li><strong>You choose a date.</strong> We book the install for a day that suits you. Boiler broken? Tell us and we give you our earliest slot.</li>
-        <li><strong>Clean the system.</strong> The heating is cleaned so old sludge does not harm the new boiler.</li>
+        <li><strong>Flush the system.</strong> The heating is flushed so old sludge does not harm the new boiler.</li>
         <li><strong>Fit and commission (usually one day).</strong> The old boiler comes out. The new boiler, flue, filter and controls go in. We test it and balance the radiators.</li>
-        <li><strong>Handover.</strong> We show you the controls, fill in the Benchmark checklist and register the warranty.</li>
+        <li><strong>Handover.</strong> We show you the controls, fill in the Benchmark checklist, register the warranty and give you the gas safety certificate.</li>
       </ol>
       <p style="margin-top:1rem;">After the install, Gas Safe Register posts you a Building Regulations Compliance Certificate. Keep it safe. You will need it if you sell. Then book a <a href="/boiler-service-wirral">boiler service</a> each year to keep the warranty valid.</p>
       <div class="brx-cta">
