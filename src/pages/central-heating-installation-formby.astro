@@ -1,12 +1,14 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
+import HeatingCalculator from '../components/HeatingCalculator.astro';
+import HeatingExtras from '../components/HeatingExtras.astro';
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/central-heating-installation-formby';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
 
 const packages = [
   { id: 'two-bed', tier: 'Flats and cottages', name: '2-bed home', price: '£4,495', from: true, unit: 'full system, inc VAT',
-    points: ['New A-rated combi boiler', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'Magnetic filter and inhibitor'] },
+    points: ['Baxi 430 combi as standard', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'Magnetic filter and inhibitor'] },
   { id: 'three-bed', tier: 'Family homes', name: '3-bed home', price: '£5,295', from: true, unit: 'full system, inc VAT',
     points: ['New A-rated boiler, combi or system', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'System cleaned to BS 7593', 'Old system taken away'] },
   { id: 'four-bed', tier: 'Larger Formby homes', popular: true, name: '4-bed home', price: '£6,295', from: true, unit: 'full system, inc VAT',
@@ -54,9 +56,11 @@ const faqs = [
   ]}
   toc={[
     ['cost', 'How much does it cost?'],
+    ['price-calculator', 'Work out your price'],
     ['bigger-homes', 'Larger Formby homes'],
     ['options', 'Which option is right for me?'],
     ['included', 'What is included?'],
+    ['extras', 'What costs extra?'],
     ['time', 'How long does it take?'],
     ['paperwork', 'Warranty and paperwork'],
   ]}
@@ -104,6 +108,15 @@ const faqs = [
       <p>A 4-bed detached with zones, a cylinder and underfloor heating in an extension is a very different job from a 3-bed combi swap. We design it at the free survey. The price we give you is the price you pay.</p>
     </div>
   </section>
+
+  <section class="brx-sec" id="price-calculator">
+    <div class="brx-wrap">
+      <h2>Work out your central heating price</h2>
+      <p class="brx-answer">Pick your home size, radiators, boiler and hot water. The price updates as you go, including VAT. It is the same price we fix in writing after the free survey, unless the survey finds something on the list below.</p>
+      <HeatingCalculator />
+    </div>
+  </section>
+
 
   <section class="brx-sec" id="bigger-homes">
     <div class="brx-wrap">
@@ -167,7 +180,7 @@ const faqs = [
       <h2>What is included in a new central heating system?</h2>
       <p class="brx-answer">Everything you need for a working system. There are no hidden extras.</p>
       <ul class="sg-ticks">
-        <li><strong>New A-rated boiler</strong> from Glow-worm, Baxi, Ideal, Worcester Bosch or Vaillant, sized for your home</li>
+        <li><strong>New A-rated boiler</strong>: a Baxi 430 combi as standard, or Ideal, Worcester Bosch or Vaillant as an upgrade</li>
         <li><strong>New radiators</strong>, each sized for its room, with TRVs</li>
         <li><strong>All new pipework</strong>, routed to keep it out of sight where we can</li>
         <li><strong>Zone valves and thermostats</strong> where your home needs zones</li>
@@ -180,6 +193,15 @@ const faqs = [
       </ul>
     </div>
   </section>
+
+  <section class="brx-sec brx-tint" id="extras">
+    <div class="brx-wrap">
+      <h2>What is included in the price, and what costs extra?</h2>
+      <p class="brx-answer">Everything for a working system is in the price. The only fixed extras are more radiators, a different boiler or a hot water cylinder. A few things depend on the house, so we price them at the free survey and tell you before we start.</p>
+      <HeatingExtras />
+    </div>
+  </section>
+
 
   <section class="brx-sec brx-tint" id="time">
     <div class="brx-wrap">

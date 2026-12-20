@@ -1,14 +1,16 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
+import HeatingCalculator from '../components/HeatingCalculator.astro';
+import HeatingExtras from '../components/HeatingExtras.astro';
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/central-heating-installation-liverpool';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
 
 const packages = [
   { id: 'two-bed', tier: 'Flats and small homes', name: '2-bed home', price: '£4,495', from: true, unit: 'full system, inc VAT',
-    points: ['New A-rated combi boiler', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'Magnetic filter and inhibitor'] },
+    points: ['Baxi 430 combi as standard', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'Magnetic filter and inhibitor'] },
   { id: 'three-bed', tier: 'Family homes', popular: true, name: '3-bed home', price: '£5,295', from: true, unit: 'full system, inc VAT',
-    points: ['New A-rated combi boiler', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'System cleaned to BS 7593', 'Old system taken away'] },
+    points: ['Baxi 430 combi as standard', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'System cleaned to BS 7593', 'Old system taken away'] },
   { id: 'four-bed', tier: 'Bigger homes', name: '4-bed home', price: '£6,295', from: true, unit: 'full system, inc VAT',
     points: ['Boiler sized for a bigger home', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'Benchmark and gas safety checks'] },
   { id: 'combi-conversion', tier: 'Tank to combi', name: 'Combi conversion', price: '£2,345', from: true, unit: 'fitted, inc VAT',
@@ -26,7 +28,7 @@ const faqs = [
   { q: 'Do I need Building Regulations approval?', a: 'A new boiler must be notified to Building Control. We do this through the Gas Safe Register. You then get a Building Regulations Compliance Certificate by post. Keep it with your Benchmark checklist.' },
   { q: 'Can you fit central heating in a Victorian house?', a: 'Yes. Many Liverpool homes are Victorian or Edwardian, with solid walls and tight floor spaces. We plan pipe routes at the survey to keep pipes out of sight where we can and protect period features.' },
   { q: 'Do you fit central heating for landlords?', a: 'Yes. We fit systems in rented homes and can work with your tenants or agent. Rented homes need a gas safety certificate every year, which we do from £100.' },
-  { q: 'Which boilers do you fit?', a: 'We fit five boilers: Glow-worm, Baxi, Ideal, Worcester Bosch and Vaillant. See our boiler installation page for each boiler, its price and its warranty.' },
+  { q: 'Which boilers do you fit?', a: 'A full system comes with a Baxi 430 combi as standard. You can choose an Ideal Logic Max or Worcester Bosch 4000 for £500 more, or a Vaillant ecoTEC plus for £700 more. For a new boiler only, we fit five boilers, including the Glow-worm Easicom 3 from £1,650.' },
   { q: 'Do you offer finance?', a: 'No, we do not offer finance. We give you a fixed written price, so you know the full cost before we start.' },
   { q: 'Is the survey really free?', a: 'Yes. We visit, look at your home and give you a fixed written price. There is no charge and no pressure to go ahead.' },
   { q: 'Are you Gas Safe registered?', a: 'Yes. All gas work is done by our Gas Safe registered engineers. You can check any engineer on the Gas Safe Register before they start.' },
@@ -58,7 +60,9 @@ const faqs = [
   ]}
   toc={[
     ['cost', 'How much does it cost?'],
+    ['price-calculator', 'Work out your price'],
     ['included', 'What is included?'],
+    ['extras', 'What costs extra?'],
     ['options', 'Which option is right for me?'],
     ['time', 'How long does it take?'],
     ['older-homes', 'Victorian and older homes'],
@@ -119,12 +123,21 @@ const faqs = [
     </div>
   </section>
 
+  <section class="brx-sec" id="price-calculator">
+    <div class="brx-wrap">
+      <h2>Work out your central heating price</h2>
+      <p class="brx-answer">Pick your home size, radiators, boiler and hot water. The price updates as you go, including VAT. It is the same price we fix in writing after the free survey, unless the survey finds something on the list below.</p>
+      <HeatingCalculator />
+    </div>
+  </section>
+
+
   <section class="brx-sec" id="included">
     <div class="brx-wrap">
       <h2>What is included in a new central heating system?</h2>
       <p class="brx-answer">Everything you need for a working system. The boiler, radiators, pipework, controls, water treatment, safety checks and paperwork are all in the price.</p>
       <ul class="sg-ticks">
-        <li><strong>New A-rated boiler</strong>, sized for your home and hot water use</li>
+        <li><strong>New A-rated boiler</strong>: a Baxi 430 combi as standard, or Ideal, Worcester Bosch or Vaillant as an upgrade</li>
         <li><strong>New radiators</strong>, each sized for its room, with thermostatic radiator valves (TRVs)</li>
         <li><strong>All new pipework</strong>, routed to keep it out of sight where we can</li>
         <li><strong>Smart or programmable controls</strong>, set up and shown to you</li>
@@ -139,6 +152,15 @@ const faqs = [
       </ul>
     </div>
   </section>
+
+  <section class="brx-sec brx-tint" id="extras">
+    <div class="brx-wrap">
+      <h2>What is included in the price, and what costs extra?</h2>
+      <p class="brx-answer">Everything for a working system is in the price. The only fixed extras are more radiators, a different boiler or a hot water cylinder. A few things depend on the house, so we price them at the free survey and tell you before we start.</p>
+      <HeatingExtras />
+    </div>
+  </section>
+
 
   <section class="brx-sec brx-tint" id="options">
     <div class="brx-wrap">
