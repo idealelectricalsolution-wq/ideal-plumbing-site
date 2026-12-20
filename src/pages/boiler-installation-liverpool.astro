@@ -160,9 +160,13 @@ const schemaCrumbs = {
       <p class="bi-pk-lede">Four fixed prices, fully fitted. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate.</p>
       <p class="bi-swipe" aria-hidden="true">Swipe to see all 4 boilers →</p>
       <div class="bi-pk-grid">
-        {packages.map((p) => (
+        {packages.map((p, i) => (
           <article class={`bi-pk${p.popular ? ' bi-pk-pop' : ''}`} id={p.id}>
             {p.popular ? <p class="bi-pk-badge">Most homes</p> : <p class="bi-pk-tier">{p.tier}</p>}
+            <picture>
+              <source type="image/webp" srcset={`/images/boilers/${p.img}-400.webp 400w, /images/boilers/${p.img}-800.webp 800w`} sizes="(max-width: 640px) 60vw, 220px" />
+              <img src={`/images/boilers/${p.img}-400.jpg`} alt={`${p.name} boiler`} width="400" height="400" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            </picture>
             <h3>{p.name}</h3>
             <p class="bi-pk-price">{p.price}<span>fully fitted</span></p>
             <dl class="bi-pk-specs">

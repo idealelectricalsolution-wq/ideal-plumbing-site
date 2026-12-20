@@ -9,6 +9,7 @@ const PHONE = '0151 558 0334';
 const boilers = allBoilers;
 const packages = boilers.map((b) => ({
   id: b.id, tier: b.tier, name: b.name, price: b.price, popular: b.popular, unit: 'fully fitted, inc VAT',
+  img: `boilers/${b.img}`, imgAlt: `${b.name} boiler`,
   specs: [['Size', b.size], ['Warranty', b.warranty], ['Best for', b.best]] as [string, string][],
   points: b.points,
 }));
