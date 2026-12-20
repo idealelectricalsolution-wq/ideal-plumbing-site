@@ -11,12 +11,12 @@ const packages = [
     points: ['New A-rated boiler, combi or system', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'System cleaned to BS 7593', 'Old system taken away'] },
   { id: 'four-bed', tier: 'Bigger homes', name: '4-bed home', price: '£6,295', from: true, unit: 'full system, inc VAT',
     points: ['Boiler sized for a bigger home', 'New radiators with TRVs', 'Zone controls where needed', 'All new pipework', 'Benchmark and gas safety checks'] },
-  { id: 'combi-conversion', tier: 'Tank to combi', name: 'Combi conversion', price: '£2,890', from: true, unit: 'fitted, inc VAT',
+  { id: 'combi-conversion', tier: 'Tank to combi', name: 'Combi conversion', price: '£2,345', from: true, unit: 'fitted, inc VAT',
     points: ['Cylinder system changed to a combi', 'Hot water cylinder and loft tanks removed', 'Keeps your radiators if they are sound', 'Usually 1 to 2 days'] },
 ];
 
 const faqs = [
-  { q: 'How much does central heating installation cost on the Wirral?', a: 'A full new system starts from £4,495 for a 2-bed home, £5,295 for a 3-bed and £6,295 for a 4-bed, including VAT. A combi conversion starts from £2,890. We give you a fixed written price after a free survey.' },
+  { q: 'How much does central heating installation cost on the Wirral?', a: 'A full new system starts from £4,495 for a 2-bed home, £5,295 for a 3-bed and £6,295 for a 4-bed, including VAT. A combi conversion starts from £2,345. We give you a fixed written price after a free survey.' },
   { q: 'Do you cover all CH postcodes?', a: 'Yes. We fit central heating across the whole Wirral, from Birkenhead CH41 and Wallasey CH44 to Hoylake CH47, West Kirby CH48, Heswall CH60 and Neston CH64. The survey is free wherever you are.' },
   { q: 'Will a combi work in my Birkenhead or Wallasey terrace?', a: 'Often, yes, but only if the mains water pressure is good enough. Some older terraces in Birkenhead and Wallasey have low pressure. We test it at every survey before we recommend a boiler. If it is low, a system boiler with a cylinder may be better.' },
   { q: 'What system suits a big house in Heswall or Neston?', a: 'Larger homes with two or more bathrooms usually suit a system boiler with an unvented cylinder. Upstairs and downstairs can run as separate zones. All our engineers are G3 qualified for unvented cylinders.' },
@@ -30,9 +30,10 @@ const faqs = [
 ---
 
 <ServiceGuide
+  openLayout
   url={URL_}
   title="Central Heating Installation Wirral | Free Survey, From £4,495"
-  description="Central heating installation on the Wirral from £4,495 inc VAT. New boiler, radiators, pipework and controls, matched to your home. Combi conversions from £2,890. All CH postcodes. Call 0151 558 0334."
+  description="Central heating installation on the Wirral from £4,495 inc VAT. New boiler, radiators, pipework and controls, matched to your home. Combi conversions from £2,345. All CH postcodes. Call 0151 558 0334."
   h1="Central Heating Installation Wirral"
   badge="All CH postcodes · free survey · fixed price"
   intro="A complete new central heating system from £4,495 including VAT. A Birkenhead terrace, a West Kirby period house and a Heswall detached all need different systems. Our Gas Safe registered engineers survey for free and give you a fixed written price."
@@ -44,7 +45,7 @@ const faqs = [
   pkNote="Every full system includes the boiler, radiators and TRVs, pipework, controls and a magnetic filter. It also includes a system clean and inhibitor to BS 7593, Benchmark, gas safety checks, making good and taking the old system away. Your final fixed price comes after a free survey."
   factsTitle="Wirral central heating at a glance"
   facts={[
-    ['Price', '2-bed from £4,495. 3-bed from £5,295. 4-bed from £6,295. Combi conversion from £2,890.'],
+    ['Price', '2-bed from £4,495. 3-bed from £5,295. 4-bed from £6,295. Combi conversion from £2,345.'],
     ['Time', 'Usually 3 to 5 days. Larger south Wirral homes 5 to 7 days.'],
     ['Survey', 'Free, with a mains pressure test and a fixed written price.'],
     ['Warranty', '3 to 10 years on the boiler from the maker, plus our 12-month workmanship guarantee.'],
@@ -86,7 +87,7 @@ const faqs = [
   <section class="brx-sec brx-tint" id="cost">
     <div class="brx-wrap">
       <h2>How much does central heating installation cost on the Wirral?</h2>
-      <p class="brx-answer">A full new system starts from £4,495 for a 2-bed home, £5,295 for a 3-bed and £6,295 for a 4-bed, including VAT. A combi conversion starts from £2,890.</p>
+      <p class="brx-answer">A full new system starts from £4,495 for a 2-bed home, £5,295 for a 3-bed and £6,295 for a 4-bed, including VAT. A combi conversion starts from £2,345.</p>
       <div class="brx-table-wrap">
         <table class="brx-table stk stk-price lbl3">
           <thead><tr><th>Home</th><th>Price, inc VAT</th><th>Typical radiators</th><th>Typical time</th></tr></thead>
@@ -94,12 +95,14 @@ const faqs = [
             <tr><td data-label="Home"><strong>2-bed flat or house</strong></td><td data-label="Price, inc VAT">from £4,495</td><td data-label="Radiators">Up to 6</td><td data-label="Typical time">2 to 3 days</td></tr>
             <tr><td data-label="Home"><strong>3-bed terrace or semi</strong></td><td data-label="Price, inc VAT">from £5,295</td><td data-label="Radiators">7 to 10</td><td data-label="Typical time">3 to 5 days</td></tr>
             <tr><td data-label="Home"><strong>4-bed detached</strong></td><td data-label="Price, inc VAT">from £6,295</td><td data-label="Radiators">11 or more</td><td data-label="Typical time">5 to 7 days</td></tr>
-            <tr><td data-label="Home"><strong>Combi conversion</strong></td><td data-label="Price, inc VAT">from £2,890</td><td data-label="Radiators">Keeps your radiators</td><td data-label="Typical time">1 to 2 days</td></tr>
+            <tr><td data-label="Home"><strong>Combi conversion</strong></td><td data-label="Price, inc VAT">from £2,345</td><td data-label="Radiators">Keeps your radiators</td><td data-label="Typical time">1 to 2 days</td></tr>
           </tbody>
         </table>
       </div>
       <p>The price depends on the number of radiators, the pipe runs, the walls and floors, and the boiler you choose. That is why we visit first. The survey is free, and the price we give you is fixed and in writing.</p>
-      <p>Need just one more radiator? See our <a href="/radiators-wirral">Wirral radiator prices</a>, from £245 supplied and fitted. Only the boiler failing? See <a href="/boiler-installation-wirral">boiler installation on the Wirral</a> from £1,650.</p>
+      <p>Need just one more radiator? Radiators start from £245 supplied and fitted. Only the boiler failing? A new boiler alone starts from £1,650.</p>
+      <a class="sg-linkcard" href="/radiators-wirral"><span><strong>Wirral radiator prices</strong><small>Supplied and fitted from £245</small></span><span aria-hidden="true">→</span></a>
+      <a class="sg-linkcard" href="/boiler-installation-wirral"><span><strong>Boiler installation on the Wirral</strong><small>Five fixed-price combi boilers from £1,650</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -124,7 +127,8 @@ const faqs = [
         </div>
         <div class="sg-box">
           <h3>Prenton, Moreton, Upton (CH43, CH46, CH49)</h3>
-          <p>Mostly post-war semis with central heating already. Often the system is tired, not broken. A new boiler with a <a href="/power-flushing-wirral">power flush</a> or an extra radiator can fix it for far less than a new system.</p>
+          <p>Mostly post-war semis with central heating already. Often the system is tired, not broken. A new boiler with a power flush or an extra radiator can fix it for far less than a new system.</p>
+          <a class="sg-linkcard" href="/power-flushing-wirral"><span><strong>Power flush</strong><small>From £395 for up to 6 radiators</small></span><span aria-hidden="true">→</span></a>
         </div>
       </div>
       <h3>Do you cover every CH postcode?</h3>
@@ -155,7 +159,8 @@ const faqs = [
       <h2>Should I have a combi or a system boiler on the Wirral?</h2>
       <p class="brx-answer">It depends on your mains water pressure and how many bathrooms you have. We test the pressure at every survey before we recommend a boiler.</p>
       <p>A combi heats water straight from the mains. It needs good pressure and flow to work well. In a low-pressure terrace, the upstairs shower can be weak. Fitting a combi in the wrong home is a costly mistake.</p>
-      <p>A system boiler stores hot water in a cylinder. It suits homes with two or more bathrooms used at once. In bigger Heswall and West Kirby homes, an unvented cylinder gives strong showers in every bathroom. See our <a href="/hot-water-cylinders-wirral">Wirral hot water cylinder prices</a>.</p>
+      <p>A system boiler stores hot water in a cylinder. It suits homes with two or more bathrooms used at once. In bigger Heswall and West Kirby homes, an unvented cylinder gives strong showers in every bathroom.</p>
+      <a class="sg-linkcard" href="/hot-water-cylinders-wirral"><span><strong>Wirral hot water cylinder prices</strong><small>Vented from £750, unvented from £1,450</small></span><span aria-hidden="true">→</span></a>
       <div class="brx-note"><p><strong>Bigger homes need zones.</strong> Under Building Regulations, a home over 150 square metres needs at least two heating zones with their own timing. We plan zones at the survey for larger south Wirral homes.</p></div>
     </div>
   </section>
@@ -165,7 +170,7 @@ const faqs = [
       <h2>What is included in a new central heating system?</h2>
       <p class="brx-answer">Everything you need for a working system. There are no hidden extras.</p>
       <ul class="sg-ticks">
-        <li><strong>New A-rated boiler</strong> from Baxi, Worcester Bosch or Vaillant, sized for your home</li>
+        <li><strong>New A-rated boiler</strong> from Glow-worm, Baxi, Ideal, Worcester Bosch or Vaillant, sized for your home</li>
         <li><strong>New radiators</strong>, each sized for its room, with TRVs</li>
         <li><strong>All new pipework</strong>, routed to keep it out of sight where we can</li>
         <li><strong>Smart or programmable controls</strong>, with zones for bigger homes</li>
@@ -204,7 +209,9 @@ const faqs = [
       <h2>What paperwork and warranty do I get?</h2>
       <p class="brx-answer">You get the maker's boiler warranty, our 12-month workmanship guarantee, the Benchmark checklist and a Building Regulations certificate.</p>
       <p>We register the boiler warranty for you and email your documents the same day. The new boiler is notified to Building Control through the Gas Safe Register. Your certificate then comes by post.</p>
-      <p>Keep the warranty valid with a yearly <a href="/boiler-service-wirral">boiler service</a>, £120 with us. Landlords need a <a href="/gas-safety-certificate-wirral">gas safety certificate</a> every 12 months, from £100.</p>
+      <p>Keep the warranty valid with a yearly boiler service, £120 with us. Landlords need a gas safety certificate every 12 months, from £100.</p>
+      <a class="sg-linkcard" href="/boiler-service-wirral"><span><strong>Boiler service</strong><small>£120 fixed price, keeps your warranty valid</small></span><span aria-hidden="true">→</span></a>
+      <a class="sg-linkcard" href="/gas-safety-certificate-wirral"><span><strong>Gas safety certificate</strong><small>Landlord certificate from £100</small></span><span aria-hidden="true">→</span></a>
       <div class="brx-danger"><p><strong>Smell gas?</strong> Call the National Gas Emergency line on 0800 111 999 first. Then call us.</p></div>
     </div>
   </section>

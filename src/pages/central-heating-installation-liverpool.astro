@@ -11,12 +11,12 @@ const packages = [
     points: ['New A-rated combi boiler', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'System cleaned to BS 7593', 'Old system taken away'] },
   { id: 'four-bed', tier: 'Bigger homes', name: '4-bed home', price: '£6,295', from: true, unit: 'full system, inc VAT',
     points: ['Boiler sized for a bigger home', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'Benchmark and gas safety checks'] },
-  { id: 'combi-conversion', tier: 'Tank to combi', name: 'Combi conversion', price: '£2,890', from: true, unit: 'fitted, inc VAT',
+  { id: 'combi-conversion', tier: 'Tank to combi', name: 'Combi conversion', price: '£2,345', from: true, unit: 'fitted, inc VAT',
     points: ['Cylinder system changed to a combi', 'Hot water cylinder and loft tanks removed', 'Keeps your radiators if they are sound', 'Usually 1 to 2 days'] },
 ];
 
 const faqs = [
-  { q: 'How much does central heating installation cost in Liverpool?', a: 'With us, a full new system starts from £4,495 for a 2-bed home, £5,295 for a 3-bed home and £6,295 for a 4-bed home, including VAT. A combi conversion starts from £2,890. Every price covers the boiler, radiators, pipework, controls and paperwork. Your final fixed price comes after a free survey.' },
+  { q: 'How much does central heating installation cost in Liverpool?', a: 'With us, a full new system starts from £4,495 for a 2-bed home, £5,295 for a 3-bed home and £6,295 for a 4-bed home, including VAT. A combi conversion starts from £2,345. Every price covers the boiler, radiators, pipework, controls and paperwork. Your final fixed price comes after a free survey.' },
   { q: 'How long does central heating installation take in Liverpool?', a: 'A full system usually takes 3 to 5 days. A small flat can be quicker, and a big home with lots of radiators can take longer. A combi conversion takes 1 to 2 days. We agree the dates with you at the survey.' },
   { q: 'What is the difference between a boiler installation and a central heating installation?', a: 'A boiler installation replaces just the boiler and keeps your radiators and pipes. It starts from £1,650. A central heating installation is the whole system: boiler, radiators, pipework and controls. It starts from £4,495. The free survey tells you which one your home needs.' },
   { q: 'Will you lift my floors?', a: 'We lift some floorboards to run the pipes, then put them back. We use dust sheets and clean up each day. We plan pipe routes at the survey to keep disruption low.' },
@@ -26,7 +26,7 @@ const faqs = [
   { q: 'Do I need Building Regulations approval?', a: 'A new boiler must be notified to Building Control. We do this through the Gas Safe Register. You then get a Building Regulations Compliance Certificate by post. Keep it with your Benchmark checklist.' },
   { q: 'Can you fit central heating in a Victorian house?', a: 'Yes. Many Liverpool homes are Victorian or Edwardian, with solid walls and tight floor spaces. We plan pipe routes at the survey to keep pipes out of sight where we can and protect period features.' },
   { q: 'Do you fit central heating for landlords?', a: 'Yes. We fit systems in rented homes and can work with your tenants or agent. Rented homes need a gas safety certificate every year, which we do from £100.' },
-  { q: 'Which boilers do you fit?', a: 'We fit Baxi, Worcester Bosch and Vaillant boilers. See our boiler installation page for each boiler, its price and its warranty.' },
+  { q: 'Which boilers do you fit?', a: 'We fit five boilers: Glow-worm, Baxi, Ideal, Worcester Bosch and Vaillant. See our boiler installation page for each boiler, its price and its warranty.' },
   { q: 'Do you offer finance?', a: 'No, we do not offer finance. We give you a fixed written price, so you know the full cost before we start.' },
   { q: 'Is the survey really free?', a: 'Yes. We visit, look at your home and give you a fixed written price. There is no charge and no pressure to go ahead.' },
   { q: 'Are you Gas Safe registered?', a: 'Yes. All gas work is done by our Gas Safe registered engineers. You can check any engineer on the Gas Safe Register before they start.' },
@@ -34,9 +34,10 @@ const faqs = [
 ---
 
 <ServiceGuide
+  openLayout
   url={URL_}
   title="Central Heating Installation Liverpool | From £4,495 | Free Survey"
-  description="Central heating installation in Liverpool from £4,495 inc VAT for a 2-bed home. New boiler, radiators, pipework and smart controls. Combi conversions from £2,890. Gas Safe registered. Call 0151 558 0334."
+  description="Central heating installation in Liverpool from £4,495 inc VAT for a 2-bed home. New boiler, radiators, pipework and smart controls. Combi conversions from £2,345. Gas Safe registered. Call 0151 558 0334."
   h1="Central Heating Installation Liverpool"
   badge="Full systems · free survey · fixed price"
   intro="A complete new central heating system from £4,495 including VAT. We fit the boiler, radiators, pipework and controls in 3 to 5 days. Our Gas Safe registered engineers survey for free and give you a fixed written price."
@@ -48,7 +49,7 @@ const faqs = [
   pkNote="Every full system includes the boiler, radiators and TRVs, pipework, controls and a magnetic filter. It also includes a system clean and inhibitor to BS 7593, Benchmark, gas safety checks, making good and taking the old system away. Your final fixed price comes after a free survey."
   factsTitle="Central heating at a glance"
   facts={[
-    ['Price', '2-bed from £4,495. 3-bed from £5,295. 4-bed from £6,295. Combi conversion from £2,890.'],
+    ['Price', '2-bed from £4,495. 3-bed from £5,295. 4-bed from £6,295. Combi conversion from £2,345.'],
     ['Time', 'Usually 3 to 5 days for a full system. 1 to 2 days for a combi conversion.'],
     ['Warranty', '3 to 10 years on the boiler from the maker, plus our 12-month workmanship guarantee.'],
     ['Survey', 'Free, with a fixed written price.'],
@@ -99,7 +100,7 @@ const faqs = [
   <section class="brx-sec brx-tint" id="cost">
     <div class="brx-wrap">
       <h2>How much does central heating installation cost in Liverpool?</h2>
-      <p class="brx-answer">A full new system starts from £4,495 for a 2-bed home, £5,295 for a 3-bed and £6,295 for a 4-bed, including VAT. A combi conversion starts from £2,890.</p>
+      <p class="brx-answer">A full new system starts from £4,495 for a 2-bed home, £5,295 for a 3-bed and £6,295 for a 4-bed, including VAT. A combi conversion starts from £2,345.</p>
       <div class="brx-table-wrap">
         <table class="brx-table stk stk-price lbl3">
           <thead><tr><th>Home</th><th>Price, inc VAT</th><th>Typical radiators</th><th>Typical time</th></tr></thead>
@@ -107,12 +108,14 @@ const faqs = [
             <tr><td data-label="Home"><strong>2-bed flat or house</strong></td><td data-label="Price, inc VAT">from £4,495</td><td data-label="Radiators">Up to 6</td><td data-label="Typical time">About 3 days</td></tr>
             <tr><td data-label="Home"><strong>3-bed house</strong></td><td data-label="Price, inc VAT">from £5,295</td><td data-label="Radiators">7 to 10</td><td data-label="Typical time">3 to 5 days</td></tr>
             <tr><td data-label="Home"><strong>4-bed house</strong></td><td data-label="Price, inc VAT">from £6,295</td><td data-label="Radiators">11 or more</td><td data-label="Typical time">5 to 7 days</td></tr>
-            <tr><td data-label="Home"><strong>Combi conversion</strong></td><td data-label="Price, inc VAT">from £2,890</td><td data-label="Radiators">Keeps your radiators</td><td data-label="Typical time">1 to 2 days</td></tr>
+            <tr><td data-label="Home"><strong>Combi conversion</strong></td><td data-label="Price, inc VAT">from £2,345</td><td data-label="Radiators">Keeps your radiators</td><td data-label="Typical time">1 to 2 days</td></tr>
           </tbody>
         </table>
       </div>
       <p>The price depends on the number of radiators, the length of the pipe runs and the boiler you choose. Solid walls and tight floor spaces can add time. That is why we survey every home first. The survey is free, and the price we give you is fixed and in writing.</p>
-      <p>Only need a new boiler? See our <a href="/boiler-installation-liverpool">boiler installation packages</a> from £1,650. Need one or two extra radiators? See our <a href="/radiators-liverpool">radiator prices</a>, from £245 supplied and fitted.</p>
+      <p>Only need a new boiler? Fixed prices start from £1,650. Need one or two extra radiators? They start from £245 supplied and fitted.</p>
+      <a class="sg-linkcard" href="/boiler-installation-liverpool"><span><strong>Boiler installation packages</strong><small>Five fixed-price combi boilers from £1,650</small></span><span aria-hidden="true">→</span></a>
+      <a class="sg-linkcard" href="/radiators-liverpool"><span><strong>Radiator prices</strong><small>Supplied and fitted from £245</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -148,21 +151,24 @@ const faqs = [
         </div>
         <div class="sg-box">
           <h3>A combi conversion</h3>
-          <p>Best if you have a hot water cylinder and loft tanks, and want hot water on demand. We fit a combi, remove the tanks and keep your radiators if they are sound. From £2,890.</p>
+          <p>Best if you have a hot water cylinder and loft tanks, and want hot water on demand. We fit a combi, remove the tanks and keep your radiators if they are sound. From £2,345.</p>
         </div>
       </div>
       <div class="sg-cols" style="margin-top:1rem;">
         <div class="sg-box">
           <h3>A new boiler only</h3>
-          <p>Best if your radiators and pipes work well and only the boiler is failing. This is the cheapest choice. See our <a href="/boiler-installation-liverpool">boiler packages</a> from £1,650.</p>
+          <p>Best if your radiators and pipes work well and only the boiler is failing. This is the cheapest choice. Fixed boiler prices start from £1,650.</p>
+          <a class="sg-linkcard" href="/boiler-installation-liverpool"><span><strong>Boiler packages</strong><small>Five fixed-price combi boilers from £1,650</small></span><span aria-hidden="true">→</span></a>
         </div>
         <div class="sg-box">
           <h3>An upgrade</h3>
-          <p>Best if some rooms are cold or you need a radiator in a new room. We can add or replace <a href="/radiators-liverpool">radiators</a> and clean the system without starting again.</p>
+          <p>Best if some rooms are cold or you need a radiator in a new room. We can add or replace radiators and clean the system without starting again.</p>
+          <a class="sg-linkcard" href="/radiators-liverpool"><span><strong>Radiators</strong><small>Supplied and fitted from £245</small></span><span aria-hidden="true">→</span></a>
         </div>
       </div>
       <h3>Should I keep a cylinder?</h3>
-      <p>A combi suits most flats and homes with one bathroom. If you have two bathrooms used at the same time, a system boiler with an unvented cylinder may suit you better. See our <a href="/hot-water-cylinders-liverpool">hot water cylinder prices</a>.</p>
+      <p>A combi suits most flats and homes with one bathroom. If you have two bathrooms used at the same time, a system boiler with an unvented cylinder may suit you better.</p>
+      <a class="sg-linkcard" href="/hot-water-cylinders-liverpool"><span><strong>Hot water cylinder prices</strong><small>Vented from £750, unvented from £1,450</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -215,7 +221,8 @@ const faqs = [
       <h2>Do I need a power flush with new central heating?</h2>
       <p class="brx-answer">Not if every radiator and pipe is new. If we keep any old parts, a power flush is usually needed first to protect the new boiler.</p>
       <p>Sludge in old radiators moves into a new boiler fast. It can block the heat exchanger and void the warranty. Boiler makers ask for a clean system, treated to BS 7593.</p>
-      <p>A brand new system is still cleaned, filled with inhibitor and fitted with a magnetic filter. That is in the price. If we keep old radiators, a <a href="/power-flushing-liverpool">power flush</a> costs £350 when added to a new boiler. We tell you at the survey if you need one.</p>
+      <p>A brand new system is still cleaned, filled with inhibitor and fitted with a magnetic filter. That is in the price. If we keep old radiators, a power flush costs £350 when added to a new boiler. We tell you at the survey if you need one.</p>
+      <a class="sg-linkcard" href="/power-flushing-liverpool"><span><strong>Power flush</strong><small>From £395 for up to 6 radiators</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -234,9 +241,11 @@ const faqs = [
           </tbody>
         </table>
       </div>
-      <p>Keep the boiler warranty valid with a yearly <a href="/boiler-service-liverpool">boiler service</a>, £120 with us.</p>
+      <p>Keep the boiler warranty valid with a yearly boiler service, £120 with us.</p>
+      <a class="sg-linkcard" href="/boiler-service-liverpool"><span><strong>Boiler service</strong><small>£120 fixed price, keeps your warranty valid</small></span><span aria-hidden="true">→</span></a>
       <h3>Landlords</h3>
-      <p>We fit central heating in rented homes and can arrange access with your tenant or agent. Rented homes need a <a href="/gas-safety-certificate-liverpool">gas safety certificate</a> every 12 months, from £100 with us.</p>
+      <p>We fit central heating in rented homes and can arrange access with your tenant or agent. Rented homes need a gas safety certificate every 12 months, from £100 with us.</p>
+      <a class="sg-linkcard" href="/gas-safety-certificate-liverpool"><span><strong>Gas safety certificate</strong><small>Landlord certificate from £100</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 </ServiceGuide>

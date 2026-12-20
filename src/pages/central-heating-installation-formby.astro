@@ -11,7 +11,7 @@ const packages = [
     points: ['New A-rated boiler, combi or system', 'New radiators with TRVs', 'All new pipework', 'Smart or programmable controls', 'System cleaned to BS 7593', 'Old system taken away'] },
   { id: 'four-bed', tier: 'Larger Formby homes', popular: true, name: '4-bed home', price: '£6,295', from: true, unit: 'full system, inc VAT',
     points: ['System boiler sized for a bigger home', 'Upstairs and downstairs zones', 'New radiators with TRVs', 'Smart zone controls', 'Unvented cylinder priced at survey', 'Benchmark and gas safety checks'] },
-  { id: 'combi-conversion', tier: 'Tank to combi', name: 'Combi conversion', price: '£2,890', from: true, unit: 'fitted, inc VAT',
+  { id: 'combi-conversion', tier: 'Tank to combi', name: 'Combi conversion', price: '£2,345', from: true, unit: 'fitted, inc VAT',
     points: ['Cylinder system changed to a combi', 'Hot water cylinder and loft tanks removed', 'Keeps your radiators if they are sound', 'Usually 1 to 2 days'] },
 ];
 
@@ -30,6 +30,7 @@ const faqs = [
 ---
 
 <ServiceGuide
+  openLayout
   url={URL_}
   title="Central Heating Installation Formby | Free Survey, From £4,495"
   description="Central heating installation in Formby from £4,495 inc VAT. Zone heating, system boilers and unvented cylinders for larger L37 homes. G3 qualified, Gas Safe registered engineers. Call 0151 558 0334."
@@ -44,7 +45,7 @@ const faqs = [
   pkNote="Every full system includes the boiler, radiators and TRVs, pipework, controls and a magnetic filter. It also includes a system clean and inhibitor to BS 7593, Benchmark, gas safety checks, making good and taking the old system away. Cylinders, extra zones and underfloor circuits are priced at the free survey."
   factsTitle="Formby central heating at a glance"
   facts={[
-    ['Price', '2-bed from £4,495. 3-bed from £5,295. 4-bed from £6,295. Combi conversion from £2,890.'],
+    ['Price', '2-bed from £4,495. 3-bed from £5,295. 4-bed from £6,295. Combi conversion from £2,345.'],
     ['Bigger homes', 'Zones, unvented cylinders and underfloor circuits priced at the free survey.'],
     ['Time', '3 to 5 days for a standard home. 5 to 7 days with zones and a cylinder.'],
     ['Warranty', '3 to 10 years on the boiler from the maker, plus our 12-month workmanship guarantee.'],
@@ -94,11 +95,12 @@ const faqs = [
             <tr><td data-label="Home"><strong>2-bed flat or cottage</strong></td><td data-label="Price, inc VAT">from £4,495</td><td data-label="Radiators">Up to 6</td><td data-label="Typical time">2 to 3 days</td></tr>
             <tr><td data-label="Home"><strong>3-bed semi</strong></td><td data-label="Price, inc VAT">from £5,295</td><td data-label="Radiators">7 to 10</td><td data-label="Typical time">3 to 5 days</td></tr>
             <tr><td data-label="Home"><strong>4-bed detached</strong></td><td data-label="Price, inc VAT">from £6,295</td><td data-label="Radiators">11 or more</td><td data-label="Typical time">5 to 7 days</td></tr>
-            <tr><td data-label="Home"><strong>Combi conversion</strong></td><td data-label="Price, inc VAT">from £2,890</td><td data-label="Radiators">Keeps your radiators</td><td data-label="Typical time">1 to 2 days</td></tr>
+            <tr><td data-label="Home"><strong>Combi conversion</strong></td><td data-label="Price, inc VAT">from £2,345</td><td data-label="Radiators">Keeps your radiators</td><td data-label="Typical time">1 to 2 days</td></tr>
           </tbody>
         </table>
       </div>
-      <p>An unvented cylinder adds from £1,450 for 150 litres, or from £1,695 for 210 litres. Bigger homes may need 250 to 300 litres, from £1,995. See our <a href="/hot-water-cylinders-formby">Formby cylinder prices</a>.</p>
+      <p>An unvented cylinder adds from £1,450 for 150 litres, or from £1,695 for 210 litres. Bigger homes may need 250 to 300 litres, from £1,995.</p>
+      <a class="sg-linkcard" href="/hot-water-cylinders-formby"><span><strong>Formby cylinder prices</strong><small>Vented from £750, unvented from £1,450</small></span><span aria-hidden="true">→</span></a>
       <p>A 4-bed detached with zones, a cylinder and underfloor heating in an extension is a very different job from a 3-bed combi swap. We design it at the free survey. The price we give you is the price you pay.</p>
     </div>
   </section>
@@ -139,11 +141,14 @@ const faqs = [
       <div class="sg-cols" style="margin-top:1rem;">
         <div class="sg-box">
           <h3>A new boiler only</h3>
-          <p>Best if your radiators and pipes work well. See <a href="/boiler-installation-formby">boiler installation in Formby</a> from £1,650.</p>
+          <p>Best if your radiators and pipes work well. A new boiler alone starts from £1,650.</p>
+          <a class="sg-linkcard" href="/boiler-installation-formby"><span><strong>Boiler installation in Formby</strong><small>Five fixed-price combi boilers from £1,650</small></span><span aria-hidden="true">→</span></a>
         </div>
         <div class="sg-box">
           <h3>An upgrade</h3>
-          <p>Best if some rooms are cold. Add <a href="/radiators-formby">radiators</a>, zones or a <a href="/power-flushing-formby">power flush</a> without starting again.</p>
+          <p>Best if some rooms are cold. Add radiators, zones or a power flush without starting again.</p>
+          <a class="sg-linkcard" href="/radiators-formby"><span><strong>Radiators</strong><small>Supplied and fitted from £245</small></span><span aria-hidden="true">→</span></a>
+          <a class="sg-linkcard" href="/power-flushing-formby"><span><strong>Power flush</strong><small>From £395 for up to 6 radiators</small></span><span aria-hidden="true">→</span></a>
         </div>
       </div>
       <h3>Signs your home needs new central heating</h3>
@@ -162,7 +167,7 @@ const faqs = [
       <h2>What is included in a new central heating system?</h2>
       <p class="brx-answer">Everything you need for a working system. There are no hidden extras.</p>
       <ul class="sg-ticks">
-        <li><strong>New A-rated boiler</strong> from Baxi, Worcester Bosch or Vaillant, sized for your home</li>
+        <li><strong>New A-rated boiler</strong> from Glow-worm, Baxi, Ideal, Worcester Bosch or Vaillant, sized for your home</li>
         <li><strong>New radiators</strong>, each sized for its room, with TRVs</li>
         <li><strong>All new pipework</strong>, routed to keep it out of sight where we can</li>
         <li><strong>Zone valves and thermostats</strong> where your home needs zones</li>
@@ -195,7 +200,8 @@ const faqs = [
       <h2>What paperwork and warranty do I get?</h2>
       <p class="brx-answer">You get the maker's boiler warranty, our 12-month workmanship guarantee, the Benchmark checklist and a Building Regulations certificate.</p>
       <p>We register the boiler warranty for you and email your documents the same day. If we fit an unvented cylinder, you get its commissioning record too. The new boiler is notified to Building Control through the Gas Safe Register. Your certificate comes by post.</p>
-      <p>Keep it all running with a yearly <a href="/boiler-service-formby">boiler service</a> at £120. An unvented cylinder service is £120.</p>
+      <p>Keep it all running with a yearly boiler service at £120. An unvented cylinder service is £120.</p>
+      <a class="sg-linkcard" href="/boiler-service-formby"><span><strong>Boiler service</strong><small>£120 fixed price, keeps your warranty valid</small></span><span aria-hidden="true">→</span></a>
       <h3>Which areas near Formby do you cover?</h3>
       <div class="brx-table-wrap">
         <table class="brx-table defl">
