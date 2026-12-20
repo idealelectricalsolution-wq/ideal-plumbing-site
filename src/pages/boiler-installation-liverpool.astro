@@ -22,7 +22,7 @@ const extras = [
 ];
 
 const included = [
-  ['The new boiler', 'Your choice of the four boilers above, sized for your home.'],
+  ['The new boiler', 'Your choice of the five boilers above, sized for your home.'],
   ['Pipes, flue and fittings', 'All the flue parts, valves, pipework and fittings for a safe, finished install.'],
   ['Smart control', 'Fitted and set up for you. It meets the Boiler Plus rules for new combi boilers.'],
   ['Magnetic filter', 'Fitted on the return pipe to catch sludge before it reaches the new boiler.'],
@@ -66,7 +66,7 @@ const reviews = [
 
 // Short answers shown in the page body (not dropdowns), and used for FAQPage schema.
 const answers = [
-  { q: 'How much does a new boiler cost in Liverpool?', a: `Our four fixed-price combi packages run from ${BOILER_FROM} for a Baxi 430 to ${BOILER_TO} for a Vaillant ecoTEC plus, fully fitted. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush, inhibitor, a carbon monoxide alarm, removal of the old boiler and a gas safety certificate. The fitting part is £1,070 on every boiler; the rest is the boiler itself.` },
+  { q: 'How much does a new boiler cost in Liverpool?', a: `Our five fixed-price combi packages run from ${BOILER_FROM} for a Glow-worm Easicom 3 to ${BOILER_TO} for a Vaillant ecoTEC plus, fully fitted. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450, and the Baxi 430 is £1,950. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush, inhibitor, a carbon monoxide alarm, removal of the old boiler and a gas safety certificate. The fitting part is £1,070 on every boiler; the rest is the boiler itself.` },
   { q: 'How long does it take to fit a new boiler?', a: 'A like-for-like combi swap is usually done in one day. Moving the boiler, converting from a regular or system boiler to a combi, or adding a cylinder can take 2 to 3 days. We tell you how long at the survey.' },
   { q: 'What warranty do I get?', a: '5 years on the Baxi 430, 10 years on the Ideal Logic Max, and up to 10 years on the Worcester Bosch 4000 and the Vaillant ecoTEC plus. We register the boiler with the manufacturer on the day. It then needs a service every year to keep the warranty valid. On top of that, our own workmanship is guaranteed for 12 months.' },
   { q: 'Do you offer finance?', a: 'No. You get one fixed price, agreed in writing before any work starts.' },
@@ -104,7 +104,7 @@ const schemaService = {
   '@context': 'https://schema.org', '@type': 'Service',
   name: 'Boiler Installation Liverpool', serviceType: 'Gas boiler installation and replacement', url: URL_,
   alternateName: ['New boiler Liverpool', 'Boiler replacement Liverpool'],
-  description: `Four fixed-price combi boiler packages from ${BOILER_FROM} to ${BOILER_TO} fully fitted: Baxi 430, Ideal Logic Max, Worcester Bosch Greenstar 4000 and Vaillant ecoTEC plus, fitted across Liverpool and Merseyside by Gas Safe registered engineers. Free survey, written fixed price, gas safety certificate included.`,
+  description: `Five fixed-price combi boiler packages from ${BOILER_FROM} to ${BOILER_TO} fully fitted: Glow-worm Easicom 3, Baxi 430, Ideal Logic Max, Worcester Bosch Greenstar 4000 and Vaillant ecoTEC plus, fitted across Liverpool and Merseyside by Gas Safe registered engineers. Free survey, written fixed price, gas safety certificate included.`,
   provider: { '@id': 'https://liverpoolemergencyplumber.co.uk/#business' },
   areaServed: [{ '@type': 'City', name: 'Liverpool' }, { '@type': 'City', name: 'Wirral' }, { '@type': 'City', name: 'St Helens' }, { '@type': 'City', name: 'Formby' }],
   offers: packages.map((p) => ({ '@type': 'Offer', name: `${p.name}, fully fitted (${p.tier} package)`, price: String(p.priceNum), priceCurrency: 'GBP', url: `${URL_}#${p.id}` })),
@@ -125,8 +125,8 @@ const schemaCrumbs = {
 ---
 
 <BaseLayout
-  title="New Boiler Liverpool | Boiler Installation From £1,950 Fitted"
-  description="New boiler in Liverpool from £1,950 fully fitted. Four fixed prices: Baxi 430, Ideal Logic Max, Worcester Bosch 4000 and Vaillant, with filter, smart control and gas safety certificate. Call 0151 558 0334."
+  title="New Boiler Liverpool | Boiler Installation From £1,650 Fitted"
+  description="New boiler in Liverpool from £1,650 fully fitted. Five fixed prices: Glow-worm, Baxi, Ideal, Worcester Bosch and Vaillant, with filter, smart control and gas safety certificate. Call 0151 558 0334."
   canonical={URL_}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schemaService)} />
@@ -139,14 +139,14 @@ const schemaCrumbs = {
     <div class="container">
       <div class="page-hero-badge"><span class="badge-dot"></span>New boilers fitted across Merseyside</div>
       <h1>New Boiler Installation in Liverpool</h1>
-      <p class="page-hero-sub">Need a new boiler in Liverpool? Choose from four fixed-price combi boilers, from a Baxi 430 at £1,950 to a Vaillant ecoTEC plus at £2,650. Every price is fully fitted, with a gas safety certificate, and you get a written fixed price before any work starts. Our team of Gas Safe registered engineers is led by James.</p>
+      <p class="page-hero-sub">Need a new boiler in Liverpool? Choose from five fixed-price combi boilers, from a Glow-worm Easicom 3 at £1,650 to a Vaillant ecoTEC plus at £2,650. Every price is fully fitted, with a gas safety certificate, and you get a written fixed price before any work starts. Our team of Gas Safe registered engineers is led by James.</p>
       <div class="bi-stats">
-        <div class="br-stat"><div class="br-stat-n">£1,950</div><div class="br-stat-l">Fully fitted, from</div></div>
+        <div class="br-stat"><div class="br-stat-n">£1,650</div><div class="br-stat-l">Fully fitted, from</div></div>
         <div class="br-stat"><div class="br-stat-n">10 yr</div><div class="br-stat-l">Warranty, up to</div></div>
       </div>
       <div class="bi-ctas">
         <a href={TEL} class="btn btn-orange btn-lg btn-full">CALL {PHONE}</a>
-        <a href="#packages" class="btn btn-lg btn-full bi-btn-navy">See the 4 boilers</a>
+        <a href="#packages" class="btn btn-lg btn-full bi-btn-navy">See the 5 boilers</a>
       </div>
       <div class="sg-hero-ticks">
         <span class="br-tick"><span>✓</span> Gas Safe Registered</span>
@@ -161,16 +161,18 @@ const schemaCrumbs = {
   <section class="bi-pk-sec" id="packages">
     <div class="bi-pk-wrap">
       <h2>Choose your new boiler</h2>
-      <p class="bi-pk-lede">Four fixed prices, fully fitted. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate.</p>
-      <p class="bi-swipe" aria-hidden="true">Swipe to see all 4 boilers →</p>
+      <p class="bi-pk-lede">Five fixed prices, fully fitted. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate.</p>
+      <p class="bi-swipe" aria-hidden="true">Swipe to see all 5 boilers →</p>
       <div class="bi-pk-grid">
         {packages.map((p, i) => (
           <article class={`bi-pk${p.popular ? ' bi-pk-pop' : ''}`} id={p.id}>
             {p.popular ? <p class="bi-pk-badge">Most homes</p> : <p class="bi-pk-tier">{p.tier}</p>}
-            <picture>
-              <source type="image/webp" srcset={`/images/boilers/${p.img}-400.webp 400w, /images/boilers/${p.img}-800.webp 800w`} sizes="(max-width: 640px) 60vw, 220px" />
-              <img src={`/images/boilers/${p.img}-400.jpg`} alt={`${p.name} boiler`} width="400" height="400" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-            </picture>
+            {p.img && (
+              <picture>
+                <source type="image/webp" srcset={`/images/boilers/${p.img}-400.webp 400w, /images/boilers/${p.img}-800.webp 800w`} sizes="(max-width: 640px) 60vw, 220px" />
+                <img src={`/images/boilers/${p.img}-400.jpg`} alt={`${p.name} boiler`} width="400" height="400" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              </picture>
+            )}
             <h3>{p.name}</h3>
             <p class="bi-pk-price">{p.price}<span>fully fitted</span></p>
             <dl class="bi-pk-specs">
@@ -202,7 +204,7 @@ const schemaCrumbs = {
   <section class="brx-sec brx-tint" id="prices">
     <div class="brx-wrap">
       <h2>New boiler prices in Liverpool at a glance</h2>
-      <p class="brx-answer">A new combi boiler with us costs £1,950 to £2,650, fully fitted. The price depends on the boiler you choose. Everything else in the job is the same.</p>
+      <p class="brx-answer">A new combi boiler with us costs £1,650 to £2,650, fully fitted. The price depends on the boiler you choose. Everything else in the job is the same.</p>
       <div class="brx-table-wrap">
         <table class="brx-table bi-cmp stk">
           <thead><tr><th>Boiler</th><th>Fitted price</th><th>Warranty</th><th>Best for</th></tr></thead>
@@ -214,10 +216,10 @@ const schemaCrumbs = {
       <div class="brx-facts">
         <p class="brx-facts-h">A new boiler with us, in short</p>
         <dl>
-          <div><dt>Price</dt><dd>£1,950 to £2,650 fully fitted, for a like-for-like combi swap</dd></div>
+          <div><dt>Price</dt><dd>£1,650 to £2,650 fully fitted, for a like-for-like combi swap</dd></div>
           <div><dt>Quote</dt><dd>Free survey, then a written fixed price. No finance, no add-ons on the day.</dd></div>
           <div><dt>Time</dt><dd>A like-for-like combi swap is usually done in one day</dd></div>
-          <div><dt>Warranty</dt><dd>5 to 10 years from the manufacturer, plus our 12-month workmanship guarantee</dd></div>
+          <div><dt>Warranty</dt><dd>3 to 10 years from the manufacturer, plus our 12-month workmanship guarantee</dd></div>
           <div><dt>Certificate</dt><dd>Gas safety certificate issued on the day, included in the price</dd></div>
           <div><dt>Covered</dt><dd>Every Liverpool postcode, the Wirral, Sefton, Knowsley and St Helens</dd></div>
         </dl>
@@ -253,7 +255,7 @@ const schemaCrumbs = {
   <section class="brx-sec brx-tint" id="compare">
     <div class="brx-wrap">
       <h2>Is a cheaper boiler quote really cheaper?</h2>
-      <p class="brx-answer">Often not. Many installers advertise a new combi from about £1,300 to £1,550. Add the filter and smart control that those quotes often charge extra for, and the total is close to our £1,950, which includes both and more.</p>
+      <p class="brx-answer">Often not. Many installers advertise a new combi from about £1,300 to £1,550. Add the filter and smart control those quotes often charge extra for, and the total is about £1,525 to £1,925. Our Glow-worm Easicom 3 is £1,650 with both included, plus the flush, carbon monoxide alarm and gas safety certificate.</p>
       <QuoteCompare />
     </div>
   </section>
@@ -265,11 +267,15 @@ const schemaCrumbs = {
       <h2>Which boiler should you choose?</h2>
       <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-rated brand. Here is how to decide.</p>
       <div class="bi-quick">
-        <a class="q-link" href="#pk-landlord"><span><small>Rental, flat or tight budget?</small><strong>Baxi 430, £1,950</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-entry"><span><small>Flat or small home, lowest price?</small><strong>Glow-worm Easicom 3, £1,650</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-landlord"><span><small>Rental or a tight budget?</small><strong>Baxi 430, £1,950</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
         <a class="q-link" href="#pk-value"><span><small>Want 10 years of cover?</small><strong>Ideal Logic Max, £2,450</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
         <a class="q-link" href="#pk-popular"><span><small>Most 2 to 4 bed homes</small><strong>Worcester Bosch 4000, £2,450</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
         <a class="q-link" href="#pk-premium"><span><small>Two bathrooms or lots of hot water?</small><strong>Vaillant ecoTEC plus, £2,650</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
       </div>
+
+      <h3>Glow-worm Easicom 3 or Baxi 430: is the extra £300 worth it?</h3>
+      <p>The Easicom 3 is our lowest price at £1,650, and it suits a flat or a small 1 to 2 bed home with one bathroom. It only comes in 24kW here, which gives about 10 litres of hot water a minute, and it has a 3-year manufacturer warranty. For £300 more, the Baxi 430 30kW gives more hot water and 5 years of cover. If you have a bigger home, or plan to stay more than a few years, the Baxi is usually the better buy.</p>
 
       <h3>Baxi 430 or Ideal Logic Max: is the extra £500 worth it?</h3>
       <p>The main difference is the warranty. The Baxi 430 comes with 5 years of manufacturer cover. The Ideal Logic Max comes with 10. If you plan to keep the boiler for 10 years or more, the Ideal costs £50 per extra year of cover, which is less than a single repair visit. If you are a landlord who wants a reliable boiler at a fair price, or you expect to sell within 5 years, the Baxi 430 is the sensible buy.</p>
@@ -382,7 +388,7 @@ const schemaCrumbs = {
       <h2>Which boiler do you need: combi, system or regular?</h2>
       <p class="brx-answer">It depends on how many bathrooms you have, your water pressure and the system you already have.</p>
       <div class="brx-types">
-        <div><h3>Combi</h3><p>Heats water straight from the mains when you turn a tap on. No cylinder or loft tanks. Best for most homes with one bathroom. <strong>From £1,950.</strong></p></div>
+        <div><h3>Combi</h3><p>Heats water straight from the mains when you turn a tap on. No cylinder or loft tanks. Best for most homes with one bathroom. <strong>From £1,650.</strong></p></div>
         <div><h3>System</h3><p>Stores hot water in a cylinder, with no tank in the loft. Good for homes with two or more bathrooms in use at once. <strong>Priced at the free survey.</strong></p></div>
         <div><h3>Regular</h3><p>Also called conventional or heat-only. Uses a cylinder and a cold water tank in the loft. Often the simplest swap in older homes. <strong>Priced at the free survey.</strong></p></div>
       </div>
@@ -409,8 +415,9 @@ const schemaCrumbs = {
   <section class="brx-sec brx-tint" id="brands">
     <div class="brx-wrap">
       <h2>Which boiler brands do you fit, and what warranty do you get?</h2>
-      <p class="brx-answer">We fit four of the most popular UK brands. Every boiler we fit is A-rated.</p>
+      <p class="brx-answer">We fit five of the most popular UK brands. Every boiler we fit is A-rated.</p>
       <div class="brx-parts">
+        <div class="brx-part"><h3>Glow-worm Easicom 3: 3 years</h3><p>Our lowest price. A simple 24kW combi for flats and small homes.</p></div>
         <div class="brx-part"><h3>Baxi 430: 5 years</h3><p>A reliable option when budget matters most. Popular for rental homes.</p></div>
         <div class="brx-part"><h3>Ideal Logic Max: 10 years</h3><p>Built in Hull. Good value, and popular with landlords for the long cover.</p></div>
         <div class="brx-part"><h3>Worcester Bosch 4000: up to 10 years</h3><p>A common choice in Liverpool homes, with good parts availability.</p></div>
@@ -533,7 +540,7 @@ const schemaCrumbs = {
   <section class="brx-final" id="final-cta">
     <div class="brx-wrap">
       <h2>Book your free boiler survey</h2>
-      <p>Four fixed prices from £1,950, fully fitted. Free survey. Written fixed price. Gas Safe registered.</p>
+      <p>Five fixed prices from £1,650, fully fitted. Free survey. Written fixed price. Gas Safe registered.</p>
       <a href={TEL} class="brx-btn brx-btn-big">Call {PHONE}</a>
       <p class="bi-gas">Smell gas? Call the National Gas Emergency line on 0800 111 999 first.</p>
     </div>
@@ -599,7 +606,7 @@ const schemaCrumbs = {
   .bi-pk-lede { font-size: 1.08rem; line-height: 1.6; color: #1e293b; margin: 0 0 1.5rem; max-width: 760px; }
   .bi-pk-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
   @media (min-width: 640px) { .bi-pk-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .bi-pk-grid { grid-template-columns: repeat(4, 1fr); gap: 0.85rem; } }
+  @media (min-width: 1100px) { .bi-pk-grid { grid-template-columns: repeat(5, 1fr); gap: 0.85rem; } }
   .bi-swipe { display: none; }
   .bi-qa > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .bi-qa > summary::-webkit-details-marker { display: none; }

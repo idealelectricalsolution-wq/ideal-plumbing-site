@@ -16,14 +16,20 @@ export type Boiler = {
   best: string;
   points: string[];
   popular?: boolean;
-  img: string; // public/images/boilers/{img}-400/800.(jpg|webp), manufacturer product photos
+  img?: string; // public/images/boilers/{img}-400/800.(jpg|webp), manufacturer product photos
 };
 
 export const boilers: Boiler[] = [
   {
-    id: 'pk-landlord', img: 'baxi-430-combi', tier: 'Landlord and budget', name: 'Baxi 430 Combi', short: 'Baxi 430', price: '£1,950', priceNum: 1950,
+    // Owner confirmed 21 Dec 2026: Easicom 3 24kW only, £1,650, 3-year standard Glow-worm guarantee (not myREWARDS).
+    id: 'pk-entry', img: 'glow-worm-easicom-3', tier: 'Entry', name: 'Glow-worm Easicom 3 Combi', short: 'Glow-worm Easicom 3', price: '£1,650', priceNum: 1650,
+    size: '24kW only', warranty: '3 years', best: 'Flats and small 1 to 2 bed homes with one bathroom',
+    points: ['Our lowest fitted price', 'About 10 litres of hot water a minute', 'Made by Glow-worm, part of the Vaillant group'],
+  },
+  {
+    id: 'pk-landlord', img: 'baxi-430-combi', tier: 'Landlord', name: 'Baxi 430 Combi', short: 'Baxi 430', price: '£1,950', priceNum: 1950,
     size: '30kW (24kW is £40 less)', warranty: '5 years', best: 'Rental homes, flats and small terraces',
-    points: ['Reliable, simple and easy to service', 'Parts widely available, so repairs are quick', 'Our lowest price for a named brand'],
+    points: ['Reliable, simple and easy to service', 'Parts widely available, so repairs are quick', '30kW, so more hot water than the Easicom'],
   },
   {
     id: 'pk-value', img: 'ideal-logic-max-combi', tier: 'Value', name: 'Ideal Logic Max Combi', short: 'Ideal Logic Max', price: '£2,450', priceNum: 2450,
@@ -42,9 +48,9 @@ export const boilers: Boiler[] = [
   },
 ];
 
-export const BOILER_FROM = '£1,950';
+export const BOILER_FROM = '£1,650';
 export const BOILER_TO = '£2,650';
-export const BOILER_COUNT = 'four';
+export const BOILER_COUNT = 'five';
 
 // Price changes used by the instant price calculator (same figures as the "What can change the price?" tables).
 export const BAXI_24_SAVING = 40;

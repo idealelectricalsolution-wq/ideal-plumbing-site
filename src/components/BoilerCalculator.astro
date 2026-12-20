@@ -71,11 +71,14 @@ const data = { boilers: boilers.map((b) => ({ id: b.id, name: b.name, price: b.p
   function val(n) { var el = f.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; }
   function run() {
     var b = data.boilers.filter(function (x) { return x.id === val('boiler'); })[0] || data.boilers[0];
-    var isBaxi = b.id === 'pk-landlord';
-    q('[data-size-std]').textContent = isBaxi ? '30kW. Right for most homes' : b.size + '. Right for most homes';
+    var isBaxi = b.id === 'pk-landlord', isEntry = b.id === 'pk-entry';
+    var alt = f.querySelector('[data-size-alt]'), altIn = alt.querySelector('input');
+    alt.hidden = isEntry; altIn.disabled = isEntry;
+    if (isEntry && altIn.checked) { altIn.checked = false; f.querySelector('input[name="size"][value="std"]').checked = true; }
+    q('[data-size-std]').textContent = isEntry ? '24kW only. For flats and small homes' : (isBaxi ? '30kW. Right for most homes' : b.size + '. Right for most homes');
     q('[data-size-alt-h]').textContent = isBaxi ? 'Smaller 24kW' : 'Next size up';
     q('[data-size-alt-t]').textContent = isBaxi ? 'For flats and small homes, ' + gbp(data.BAXI_24_SAVING) + ' less' : 'For bigger homes, +' + gbp(data.NEXT_SIZE_UP);
-    var lines = [[b.name + (isBaxi ? (val('size') === 'alt' ? ', 24kW' : ', 30kW') : ''), b.price]];
+    var lines = [[b.name + (isBaxi ? (val('size') === 'alt' ? ', 24kW' : ', 30kW') : (isEntry ? ', 24kW' : '')), b.price]];
     var total = b.price;
     if (val('size') === 'alt') {
       var d = isBaxi ? -data.BAXI_24_SAVING : data.NEXT_SIZE_UP;
@@ -92,7 +95,7 @@ const data = { boilers: boilers.map((b) => ({ id: b.id, name: b.name, price: b.p
       var v = typeof l[1] === 'number' ? (i === 0 ? gbp(l[1]) : (l[1] < 0 ? '−' + gbp(-l[1]) : '+' + gbp(l[1]))) : l[1];
       return '<li><span>' + l[0] + '</span><span>' + v + '</span></li>';
     }).join('');
-    var sizeTxt = val('size') === 'alt' ? (isBaxi ? '24kW' : 'next size up') : 'standard size';
+    var sizeTxt = isEntry ? '24kW' : (val('size') === 'alt' ? (isBaxi ? '24kW' : 'next size up') : 'standard size');
     var moveTxt = { same: 'same place', room: 'same room', floor: 'another room', up: 'another floor' }[val('move')];
     var nowTxt = { combi: 'combi now', tank: 'tank system now', back: 'back boiler now', unsure: 'not sure what I have' }[now];
     q('[data-ref]').textContent = b.name.replace(' Combi', '') + ', ' + sizeTxt + ', ' + moveTxt + ', ' + nowTxt;
@@ -108,8 +111,9 @@ const data = { boilers: boilers.map((b) => ({ id: b.id, name: b.name, price: b.p
   .bq-n { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #c2410c; color: #fff; font-size: 0.95rem; }
   .bq-opts { display: grid; gap: 0.5rem; grid-template-columns: 1fr; }
   @media (min-width: 560px) { .bq-opts { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 900px) { .bq-opts-4 { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 900px) { .bq-opts-4 { grid-template-columns: repeat(5, 1fr); } }
   .bq-opt { position: relative; display: block; cursor: pointer; }
+  .bq-opt[hidden] { display: none; }
   .bq-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .bq-opt > span { display: block; height: 100%; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 0.7rem 0.9rem; transition: border-color .15s, background .15s; }
   .bq-opt strong { display: block; color: var(--navy, #1e3a5f); font-size: 1rem; line-height: 1.3; }

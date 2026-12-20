@@ -8,11 +8,11 @@ const URL_ = 'https://liverpoolemergencyplumber.co.uk/boiler-installation-formby
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
 
-// Same four boilers and prices as /boiler-installation-liverpool (src/data/boilers.ts).
+// Same five boilers and prices as /boiler-installation-liverpool (src/data/boilers.ts).
 const boilers = allBoilers;
 const packages = boilers.map((b) => ({
   id: b.id, tier: b.tier, name: b.name, price: b.price, popular: b.popular, unit: 'fully fitted, inc VAT',
-  img: `boilers/${b.img}`, imgAlt: `${b.name} boiler`,
+  img: b.img ? `boilers/${b.img}` : undefined, imgAlt: `${b.name} boiler`,
   specs: [['Size', b.size], ['Warranty', b.warranty], ['Best for', b.best]] as [string, string][],
   points: b.points,
 }));
@@ -36,7 +36,7 @@ const sizes = [
 ];
 
 const faqs = [
-  { q: 'How much does a new boiler cost in Formby?', a: 'We have four fixed-price combi boilers. They run from £1,950 for a Baxi 430 to £2,650 for a Vaillant ecoTEC plus, fully fitted and including VAT. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450. Every price includes a gas safety certificate. The fitting part is £1,070 on every boiler; the rest is the boiler itself. System and regular boilers are priced at a free survey.' },
+  { q: 'How much does a new boiler cost in Formby?', a: 'We have five fixed-price combi boilers. They run from £1,650 for a Glow-worm Easicom 3 to £2,650 for a Vaillant ecoTEC plus, fully fitted and including VAT. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450, and the Baxi 430 is £1,950. Every price includes a gas safety certificate. The fitting part is £1,070 on every boiler; the rest is the boiler itself. System and regular boilers are priced at a free survey.' },
   { q: 'Do you cover all of L37?', a: 'Yes. We cover Formby, Freshfield and Little Altcar in L37, plus Hightown, Ince Blundell, Ainsdale and Woodvale. We also cover Crosby, Thornton, Maghull and Lydiate. The prices are the same as in Liverpool.' },
   { q: 'How long does a boiler installation take?', a: 'A like-for-like combi swap is usually done in one day. A system boiler with a new cylinder takes about 2 days. Larger homes with several heating zones can take 2 to 3 days. We tell you how long at the survey.' },
   { q: 'Why is my hot water weak upstairs?', a: 'In larger Formby homes, a combi that is too small for the house is a common cause. It cannot heat enough water for more than one tap at once. A bigger combi, or a system boiler with a cylinder, fixes it. We test your mains pressure too, so we know the real cause.' },
@@ -48,25 +48,25 @@ const faqs = [
 
 <ServiceGuide
   url={URL_}
-  title="Boiler Installation Formby | Combi & System Boilers | From £1,950"
-  description="New boiler installation in Formby from £1,950 fully fitted, inc VAT. Four combi boilers, plus system boilers and unvented cylinders by G3 qualified engineers. Free survey across L37. Call 0151 558 0334."
+  title="Boiler Installation Formby | Combi & System Boilers | From £1,650"
+  description="New boiler installation in Formby from £1,650 fully fitted, inc VAT. Five combi boilers, plus system boilers and unvented cylinders by G3 qualified engineers. Free survey across L37. Call 0151 558 0334."
   h1="New Boiler Installation Formby"
   badge="Combi and system boilers fitted across L37"
-  intro="Four fixed-price combi boilers, from a Baxi 430 at £1,950 to a Vaillant ecoTEC plus at £2,650, fully fitted and including VAT. Many larger Formby homes need a system boiler instead. We check yours at a free survey and give you a written fixed price."
-  stats={[['£1,950', 'Fully fitted, from'], ['G3', 'Qualified engineers']]}
+  intro="Five fixed-price combi boilers, from a Glow-worm Easicom 3 at £1,650 to a Vaillant ecoTEC plus at £2,650, fully fitted and including VAT. Many larger Formby homes need a system boiler instead. We check yours at a free survey and give you a written fixed price."
+  stats={[['£1,650', 'Fully fitted, from'], ['G3', 'Qualified engineers']]}
   ticks={['Gas Safe Registered', 'G3 Qualified', 'Free Survey', '5.0 on Google']}
-  secondaryCta={{ href: '#prices', label: 'See the 4 boilers' }}
+  secondaryCta={{ href: '#prices', label: 'See the 5 boilers' }}
   pkTitle="New boiler prices in Formby"
-  pkLede="Four fixed prices, including VAT. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate."
+  pkLede="Five fixed prices, including VAT. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate."
   packages={packages}
   pkNote="The 24kW Baxi 430 is £40 less. On the other boilers, the next size up is £200 more. Warranties are the manufacturer's: 'up to' means the longest cover, which needs the boiler registered (we do it on the day) and serviced every year. System and regular boilers, with or without a new cylinder, are priced after a free survey."
   openLayout
   factsTitle="A new Formby boiler at a glance"
   facts={[
-    ['Price', 'Four combi boilers from £1,950 to £2,650, fully fitted, inc VAT.'],
+    ['Price', 'Five combi boilers from £1,650 to £2,650, fully fitted, inc VAT.'],
     ['Larger homes', 'System boilers and cylinders priced at a free survey.'],
     ['Time', 'A combi swap is usually one day. A system boiler and cylinder about 2 days.'],
-    ['Warranty', '5 to 10 years from the maker, plus our 12-month workmanship guarantee.'],
+    ['Warranty', '3 to 10 years from the maker, plus our 12-month workmanship guarantee.'],
     ['Certificate', 'Gas safety certificate issued on the day, included in every price.'],
     ['Who', 'Gas Safe registered, G3 qualified engineers, part of our team led by James.'],
     ['Area', 'Formby, Freshfield, Hightown, Ainsdale and the Sefton coast.'],
@@ -102,10 +102,10 @@ const faqs = [
     { href: '/emergency-plumber-formby', title: 'Emergency plumber Formby', text: 'From £120 for the first hour, no call-out fee' },
   ]}
   finalTitle="Book your free Formby boiler survey"
-  finalText="Four fixed prices from £1,950, inc VAT. System boilers for larger homes. Smell gas? Call the National Gas Emergency line on 0800 111 999 first."
+  finalText="Five fixed prices from £1,650, inc VAT. System boilers for larger homes. Smell gas? Call the National Gas Emergency line on 0800 111 999 first."
   serviceName="Boiler Installation Formby"
   serviceType="Gas boiler installation and replacement"
-  serviceDesc="Four fixed-price combi boilers from £1,950 to £2,650 fully fitted, plus system boilers and unvented cylinders by G3 qualified engineers, across Formby and the Sefton coast. Free survey and written fixed price."
+  serviceDesc="Five fixed-price combi boilers from £1,650 to £2,650 fully fitted, plus system boilers and unvented cylinders by G3 qualified engineers, across Formby and the Sefton coast. Free survey and written fixed price."
   areaServed={['Formby', 'Freshfield', 'Little Altcar', 'Hightown', 'Ince Blundell', 'Ainsdale', 'Woodvale', 'Crosby', 'Maghull']}
 >
   <section class="brx-sec brx-tint" id="price-calculator">
@@ -121,7 +121,8 @@ const faqs = [
       <h2>Which boiler is right for you?</h2>
       <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-known brand or design. Here is a quick guide.</p>
       <div class="sg-quick">
-        <a class="q-link" href="#pk-landlord"><span><small>Rental, flat or tight budget?</small><strong>Baxi 430, £1,950</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-entry"><span><small>Flat or small home, lowest price?</small><strong>Glow-worm Easicom 3, £1,650</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-landlord"><span><small>Rental or a tight budget?</small><strong>Baxi 430, £1,950</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
         <a class="q-link" href="#pk-value"><span><small>Want 10 years of cover?</small><strong>Ideal Logic Max, £2,450</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
         <a class="q-link" href="#pk-popular"><span><small>Most 2 to 4 bed homes</small><strong>Worcester Bosch 4000, £2,450</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
         <a class="q-link" href="#pk-premium"><span><small>Two bathrooms or lots of hot water?</small><strong>Vaillant ecoTEC plus, £2,650</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
@@ -134,6 +135,9 @@ const faqs = [
           </tbody>
         </table>
       </div>
+      <h3>Glow-worm Easicom 3 or Baxi 430: is the extra £300 worth it?</h3>
+      <p>The Easicom 3 is our lowest price at £1,650, and it suits a flat or a small 1 to 2 bed home with one bathroom. It only comes in 24kW here, which gives about 10 litres of hot water a minute, and it has a 3-year manufacturer warranty. For £300 more, the Baxi 430 30kW gives more hot water and 5 years of cover. If you have a bigger home, or plan to stay more than a few years, the Baxi is usually the better buy.</p>
+
       <h3>Is the Ideal Logic Max worth £500 more than the Baxi 430?</h3>
       <p>If you are keeping the boiler for 10 years or more, usually yes. The Baxi 430 has 5 years of manufacturer cover and the Ideal has 10, so the extra cover costs £50 a year. Landlords who want a reliable boiler at a fair price, or anyone moving within 5 years, can save with the Baxi 430.</p>
       <h3>Ideal Logic Max or Worcester Bosch 4000?</h3>
@@ -163,7 +167,7 @@ const faqs = [
   <section class="brx-sec" id="compare">
     <div class="brx-wrap">
       <h2>Is a cheaper boiler quote really cheaper?</h2>
-      <p class="brx-answer">Often not. Many installers advertise a new combi from about £1,300 to £1,550. Add the filter and smart control that those quotes often charge extra for, and the total is close to our £1,950, which includes both and more.</p>
+      <p class="brx-answer">Often not. Many installers advertise a new combi from about £1,300 to £1,550. Add the filter and smart control those quotes often charge extra for, and the total is about £1,525 to £1,925. Our Glow-worm Easicom 3 is £1,650 with both included, plus the flush, carbon monoxide alarm and gas safety certificate.</p>
       <QuoteCompare />
     </div>
   </section>
@@ -237,7 +241,7 @@ const faqs = [
       <h2>What is included in the price?</h2>
       <p class="brx-answer">Everything needed for a safe, finished install. There are no hidden extras.</p>
       <ul class="sg-ticks">
-        <li><strong>The new boiler</strong>, your choice of the four above, sized for your home.</li>
+        <li><strong>The new boiler</strong>, your choice of the five above, sized for your home.</li>
         <li><strong>The flue, pipes, valves and fittings.</strong></li>
         <li><strong>A smart control</strong>, fitted and set up. It meets the Boiler Plus rules.</li>
         <li><strong>A carbon monoxide alarm</strong> near the boiler.</li>
