@@ -1,0 +1,46 @@
+// The four fixed-price combi boiler packages. One source for every page that shows boiler prices.
+// Prices agreed with the owner on 21 Dec 2026, built from a real landlord quote:
+// Baxi 430 30kW, fully fitted with filter, smart control, CO alarm, system flush, inhibitor and gas safety certificate = £1,950.
+// Owner OK'd showing the split (21 Dec 2026): fitting is the same £1,070 on every boiler; the boiler part is about merchant retail price.
+export const FITTING = 1070;
+
+export type Boiler = {
+  id: string;
+  tier: string;
+  name: string;
+  short: string;
+  price: string;
+  priceNum: number;
+  size: string;
+  warranty: string;
+  best: string;
+  points: string[];
+  popular?: boolean;
+};
+
+export const boilers: Boiler[] = [
+  {
+    id: 'pk-landlord', tier: 'Landlord and budget', name: 'Baxi 430 Combi', short: 'Baxi 430', price: '£1,950', priceNum: 1950,
+    size: '30kW (24kW is £40 less)', warranty: '5 years', best: 'Rental homes, flats and small terraces',
+    points: ['Reliable, simple and easy to service', 'Parts widely available, so repairs are quick', 'Our lowest price for a named brand'],
+  },
+  {
+    id: 'pk-value', tier: 'Value', name: 'Ideal Logic Max Combi', short: 'Ideal Logic Max', price: '£2,450', priceNum: 2450,
+    size: '24kW, 30kW or 35kW', warranty: '10 years', best: 'Homeowners and landlords who want longer cover',
+    points: ['Built in Hull', '10 years of cover, twice the Baxi 430', 'Popular with landlords for the long warranty'],
+  },
+  {
+    id: 'pk-popular', tier: 'Most homes', popular: true, name: 'Worcester Bosch Greenstar 4000', short: 'Worcester Bosch 4000', price: '£2,450', priceNum: 2450,
+    size: '25kW or 30kW', warranty: 'Up to 10 years', best: 'Most 2 to 4 bed homes',
+    points: ['Top-rated brand in the 2025 Which? owner survey', 'Quiet, at 45dB', 'Ticks over gently on mild days, so it switches on and off less'],
+  },
+  {
+    id: 'pk-premium', tier: 'Premium', name: 'Vaillant ecoTEC plus', short: 'Vaillant ecoTEC plus', price: '£2,650', priceNum: 2650,
+    size: '26kW or 32kW', warranty: 'Up to 10 years', best: 'Busier homes and two bathrooms',
+    points: ['More hot water at each size', 'Quality German brand', 'Works with Vaillant smart controls'],
+  },
+];
+
+export const BOILER_FROM = '£1,950';
+export const BOILER_TO = '£2,650';
+export const BOILER_COUNT = 'four';

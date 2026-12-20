@@ -1,26 +1,15 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
+import { boilers as allBoilers } from '../data/boilers';
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/boiler-installation-st-helens';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
 
-// Same five packages and prices as /boiler-installation-liverpool.
-const boilers = [
-  { id: 'pk-essential', tier: 'Essential', name: 'Baxi 600 Combi 2', img: 'baxi-600-combi-2', price: '£2,195', size: '24kW or 30kW', flow: '10.2 to 12.2', warranty: '7 years', best: 'Flats, small terraces and rental homes',
-    points: ['Stainless steel heat exchanger', 'Simple, reliable and easy to service', 'Our lowest price for a named brand'] },
-  { id: 'pk-value', tier: 'Value', name: 'Baxi 800 Combi 2', img: 'baxi-800-combi-2', price: '£2,495', size: '24kW or 30kW', flow: '10.2 to 12.2', warranty: '10 years', best: '2 to 3 bed homes, if you are staying put',
-    points: ['The same boiler as the Baxi 600', 'Magnetic filter in the box', '3 more years of cover for £300 more'] },
-  { id: 'pk-popular', tier: 'Mid range', popular: true, name: 'Worcester Bosch Greenstar 4000', img: 'worcester-greenstar-4000', price: '£2,695', size: '25kW or 30kW', flow: '12.3 (30kW)', warranty: 'Up to 10 years', best: 'Most 2 to 4 bed homes',
-    points: ['A trusted brand with easy-to-get parts', 'Quiet, at 45dB', 'Ticks over gently on mild days, so it switches on and off less'] },
-  { id: 'pk-premium', tier: 'Premium', name: 'Vaillant ecoTEC plus', img: 'vaillant-ecotec-plus', price: '£2,995', size: '26kW or 32kW', flow: '10.6 to 13.0', warranty: 'Up to 10 years', best: 'Busier homes and two bathrooms',
-    points: ['More hot water at each size', 'Quality German brand', 'Works with Vaillant smart controls'] },
-  { id: 'pk-flagship', tier: 'Flagship', name: 'Worcester Bosch Greenstar 8000+ Style', img: 'worcester-greenstar-8000-style', imgAlt: 'Worcester Bosch Greenstar 8000 Style boiler in gloss black', price: '£3,295', size: '32kW', flow: '13.7', warranty: 'Up to 12 years', best: 'Larger homes, or a boiler on show in the kitchen',
-    points: ['Gloss black with a colour touchscreen', 'Optional auto-fill tops up its own pressure', 'The longest cover in our range'] },
-];
+// Same four boilers and prices as /boiler-installation-liverpool (src/data/boilers.ts).
+const boilers = allBoilers;
 const packages = boilers.map((b) => ({
   id: b.id, tier: b.tier, name: b.name, price: b.price, popular: b.popular, unit: 'fully fitted, inc VAT',
-  img: `boilers/${b.img}`, imgAlt: b.imgAlt || `${b.name} combi boiler`,
-  specs: [['Size', b.size], ['Hot water', `${b.flow} litres a minute`], ['Warranty', b.warranty], ['Best for', b.best]] as [string, string][],
+  specs: [['Size', b.size], ['Warranty', b.warranty], ['Best for', b.best]] as [string, string][],
   points: b.points,
 }));
 
@@ -30,18 +19,18 @@ const extras = [
   ['Move the boiler to another room on the same floor', '+£750'],
   ['Move the boiler to another floor, the loft or the garage', '+£850'],
   ['Swap a tank system (regular or system boiler) for a combi', '+£695'],
-  ['Power flush instead of a chemical clean', '£350'],
+  ['Power flush instead of a standard system flush', '£350'],
   ['Back boiler removal, vertical flue or a gas pipe upgrade', 'Priced at the free survey'],
 ];
 
 const faqs = [
-  { q: 'How much does a new boiler cost in St Helens?', a: 'We have five fixed-price combi packages. They run from £2,195 for a Baxi 600 to £3,295 for a Worcester Bosch Greenstar 8000+ Style, fully fitted and including VAT. The pick for most homes is the Worcester Bosch Greenstar 4000 at £2,695. Back boiler removal, and system or regular boilers, are priced at a free survey.' },
+  { q: 'How much does a new boiler cost in St Helens?', a: 'We have four fixed-price combi boilers. They run from £1,950 for a Baxi 430 to £2,650 for a Vaillant ecoTEC plus, fully fitted and including VAT. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450. Every price includes a gas safety certificate. Back boiler removal, and system or regular boilers, are priced at a free survey.' },
   { q: 'Can you replace my back boiler in St Helens?', a: 'Yes. We take out the back boiler and the gas fire in front of it, cap the old flue and make the fireplace safe. Then we fit a new combi on a wall, with its own flue. It usually takes 2 days. The removal work is priced at the free survey, on top of the combi package you choose.' },
   { q: 'Can you service or repair my back boiler instead?', a: 'No. We do not service or repair back boilers. Parts for many of them are now hard to get. We remove them and fit a modern combi.' },
   { q: 'Do you cover all WA postcodes in St Helens?', a: 'Yes. We cover St Helens town and the wider borough: WA9, WA10 and WA11, Newton-le-Willows and Earlestown in WA12, and Billinge in WN5. The prices are the same as in Liverpool.' },
   { q: 'How long does a boiler installation take?', a: 'A like-for-like combi swap is usually done in one day. A back boiler swap, a boiler move, or a change from a tank system to a combi takes about 2 to 3 days. We tell you how long at the survey.' },
-  { q: 'Can you fit boilers in my St Helens rental homes?', a: 'Yes. We fit boilers for landlords and letting agents across St Helens. The Baxi 600 at £2,195 is a popular choice for rentals. We can also do the landlord gas safety certificate (CP12) from £100.' },
-  { q: 'What warranty do I get?', a: 'It depends on the boiler: 7 years on the Baxi 600, 10 years on the Baxi 800, up to 10 years on the Worcester Bosch 4000 and Vaillant ecoTEC plus, and up to 12 years on the Worcester Bosch 8000+ Style. We register it on the day. It needs a service every year to stay valid. Our own work is guaranteed for 12 months.' },
+  { q: 'Can you fit boilers in my St Helens rental homes?', a: 'Yes. We fit boilers for landlords and letting agents across St Helens. The Baxi 430 at £1,950 is a popular choice for rentals, or the Ideal Logic Max at £2,450 for 10 years of cover. We can also do the landlord gas safety certificate (CP12) from £100.' },
+  { q: 'What warranty do I get?', a: 'It depends on the boiler: 5 years on the Baxi 430, 10 years on the Ideal Logic Max, and up to 10 years on the Worcester Bosch 4000 and Vaillant ecoTEC plus. We register it on the day. It needs a service every year to stay valid. Our own work is guaranteed for 12 months.' },
   { q: 'Can I still get a gas boiler?', a: 'Yes. You can replace a gas boiler in an existing home with a new gas boiler. The rules that limit gas boilers apply to newly built homes.' },
   { q: 'Is my boiler worth repairing instead?', a: 'Often it is. If a modern boiler is under 10 years old and one part has failed, a repair is usually better value. A repair visit is from £120 for the first hour, with no call-out fee. We will tell you honestly which makes sense.' },
   { q: 'Are you Gas Safe registered?', a: 'Yes. Every boiler is fitted by our Gas Safe registered engineers. By law, only a Gas Safe registered engineer can fit a gas boiler. You can check any engineer on the Gas Safe Register website.' },
@@ -50,24 +39,24 @@ const faqs = [
 
 <ServiceGuide
   url={URL_}
-  title="Boiler Installation St Helens | Back Boiler Swaps | From £2,195"
-  description="New boiler installation in St Helens from £2,195 fully fitted, inc VAT. Five fixed-price packages, back boilers removed and replaced with a combi. Free survey, WA9 to WA12. Call 0151 558 0334."
+  title="Boiler Installation St Helens | Back Boiler Swaps | From £1,950"
+  description="New boiler installation in St Helens from £1,950 fully fitted, inc VAT. Four fixed prices, back boilers removed and replaced with a combi. Free survey, WA9 to WA12. Call 0151 558 0334."
   h1="New Boiler Installation St Helens"
   badge="New boilers and back boiler swaps in St Helens"
-  intro="Five fixed-price combi packages, from a Baxi 600 at £2,195 to a Worcester Bosch 8000+ Style at £3,295, fully fitted and including VAT. Still on a back boiler? We take it out and fit a modern combi. Free survey and a written fixed price."
-  stats={[['£2,195', 'Fully fitted, from'], ['12 yr', 'Warranty, up to']]}
+  intro="Four fixed-price combi boilers, from a Baxi 430 at £1,950 to a Vaillant ecoTEC plus at £2,650, fully fitted and including VAT. Still on a back boiler? We take it out and fit a modern combi. Free survey and a written fixed price."
+  stats={[['£1,950', 'Fully fitted, from'], ['10 yr', 'Warranty, up to']]}
   ticks={['Gas Safe Registered', 'Free Survey', 'Back Boilers Replaced', '5.0 on Google']}
-  secondaryCta={{ href: '#prices', label: 'See the 5 packages' }}
+  secondaryCta={{ href: '#prices', label: 'See the 4 boilers' }}
   pkTitle="New boiler prices in St Helens"
-  pkLede="Five fixed-price combi packages, including VAT. Every price includes a smart thermostat, magnetic filter, system clean, carbon monoxide alarm and removal of your old boiler."
+  pkLede="Four fixed prices, including VAT. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate."
   packages={packages}
-  pkNote="Need a bigger boiler? The next size up is £200 more. Ideal Logic Max is also available, at £2,695. Hot water is at a 35°C rise. Warranties are the manufacturer's: 'up to' means the longest cover, which needs the boiler registered (we do it on the day) and serviced every year. Back boiler removal, and system and regular boilers, are priced after a free survey."
+  pkNote="The 24kW Baxi 430 is £40 less. On the other boilers, the next size up is £200 more. Warranties are the manufacturer's: 'up to' means the longest cover, which needs the boiler registered (we do it on the day) and serviced every year. Back boiler removal, and system and regular boilers, are priced after a free survey."
   factsTitle="A new St Helens boiler at a glance"
   facts={[
-    ['Price', 'Five combi packages from £2,195 to £3,295, fully fitted, inc VAT.'],
+    ['Price', 'Four combi boilers from £1,950 to £2,650, fully fitted, inc VAT.'],
     ['Back boilers', 'Removed and replaced with a combi. Removal priced at the free survey.'],
     ['Time', 'A combi swap is usually one day. A back boiler swap is usually 2 days.'],
-    ['Warranty', '7 to 12 years from the maker, plus our 12-month workmanship guarantee.'],
+    ['Warranty', '5 to 10 years from the maker, plus our 12-month workmanship guarantee.'],
     ['Who', 'Gas Safe registered engineers, part of our team led by James.'],
     ['Area', 'St Helens, Haydock, Rainford, Newton-le-Willows and Billinge.'],
   ]}
@@ -98,10 +87,10 @@ const faqs = [
     { href: '/emergency-plumber-st-helens', title: 'Emergency plumber St Helens', text: 'From £120 for the first hour, no call-out fee' },
   ]}
   finalTitle="Book your free St Helens boiler survey"
-  finalText="Five fixed-price packages from £2,195, inc VAT. Back boilers removed and replaced. Smell gas? Call the National Gas Emergency line on 0800 111 999 first."
+  finalText="Four fixed prices from £1,950, inc VAT. Back boilers removed and replaced. Smell gas? Call the National Gas Emergency line on 0800 111 999 first."
   serviceName="Boiler Installation St Helens"
   serviceType="Gas boiler installation and back boiler replacement"
-  serviceDesc="Five fixed-price combi boiler packages from £2,195 fully fitted, plus back boiler removal and replacement with a combi, across St Helens by Gas Safe registered engineers. Free survey and written fixed price."
+  serviceDesc="Four fixed-price combi boilers from £1,950 to £2,650 fully fitted, plus back boiler removal and replacement with a combi, across St Helens by Gas Safe registered engineers. Free survey and written fixed price."
   areaServed={['St Helens', 'Eccleston', 'Sutton', 'Thatto Heath', 'Clock Face', 'Haydock', 'Rainford', 'Billinge', 'Newton-le-Willows', 'Earlestown']}
 >
   <section class="brx-sec brx-tint" id="back-boiler">
@@ -123,7 +112,7 @@ const faqs = [
         <li><strong>Choose the new spot.</strong> We agree with you where the combi goes, often the kitchen.</li>
         <li><strong>Fit the combi.</strong> We run new pipes, cut a new flue through an outside wall, then fit and test the boiler.</li>
       </ol>
-      <div class="brx-note"><p><strong>Price and time.</strong> You pick any of the five combi packages. The back boiler removal is priced at the free survey, because every house is laid out differently. Most back boiler swaps take 2 days. We do not service or repair back boilers.</p></div>
+      <div class="brx-note"><p><strong>Price and time.</strong> You pick any of our four combi boilers. The back boiler removal is priced at the free survey, because every house is laid out differently. Most back boiler swaps take 2 days. We do not service or repair back boilers.</p></div>
     </div>
   </section>
 
@@ -132,22 +121,23 @@ const faqs = [
       <h2>Which boiler package is right for you?</h2>
       <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-known brand or design. Here is a quick guide.</p>
       <div class="sg-quick">
-        <a class="q-link" href="#pk-essential"><span><small>Flat, small terrace or rental?</small><strong>Essential, Baxi 600</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
-        <a class="q-link" href="#pk-value"><span><small>Staying put, on a budget?</small><strong>Value, Baxi 800</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
-        <a class="q-link" href="#pk-popular"><span><small>Most 2 to 4 bed homes</small><strong>Most homes, Worcester Bosch 4000</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
-        <a class="q-link" href="#pk-premium"><span><small>Two bathrooms or lots of hot water?</small><strong>Premium, Vaillant ecoTEC plus</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
-        <a class="q-link" href="#pk-flagship"><span><small>Boiler on show in the kitchen?</small><strong>Flagship, Worcester Bosch 8000+ Style</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-landlord"><span><small>Rental, flat or tight budget?</small><strong>Baxi 430, £1,950</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-value"><span><small>Want 10 years of cover?</small><strong>Ideal Logic Max, £2,450</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-popular"><span><small>Most 2 to 4 bed homes</small><strong>Worcester Bosch 4000, £2,450</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-premium"><span><small>Two bathrooms or lots of hot water?</small><strong>Vaillant ecoTEC plus, £2,650</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
       </div>
       <div class="brx-table-wrap">
         <table class="brx-table sg-cmp stk">
-          <thead><tr><th>Package</th><th>Price</th><th>Hot water (litres a minute)</th><th>Warranty</th></tr></thead>
+          <thead><tr><th>Package</th><th>Price</th><th>Size</th><th>Warranty</th></tr></thead>
           <tbody>
-            {boilers.map((b) => <tr><td data-label="Package"><a href={`#${b.id}`}><strong>{b.tier}</strong></a><br />{b.name}</td><td data-label="Price"><strong>{b.price}</strong></td><td data-label="Hot water (litres a minute)">{b.flow}</td><td data-label="Warranty">{b.warranty}</td></tr>)}
+            {boilers.map((b) => <tr><td data-label="Package"><a href={`#${b.id}`}><strong>{b.tier}</strong></a><br />{b.name}</td><td data-label="Price"><strong>{b.price}</strong></td><td data-label="Size">{b.size}</td><td data-label="Warranty">{b.warranty}</td></tr>)}
           </tbody>
         </table>
       </div>
-      <h3>Is the Baxi 800 worth £300 more than the Baxi 600?</h3>
-      <p>If you are staying in the house, yes. It is the same boiler, with a magnetic filter in the box and 10 years of cover instead of 7. Landlords, or anyone moving within 5 years, can save with the Baxi 600.</p>
+      <h3>Is the Ideal Logic Max worth £500 more than the Baxi 430?</h3>
+      <p>If you are keeping the boiler for 10 years or more, usually yes. The Baxi 430 has 5 years of manufacturer cover and the Ideal has 10, so the extra cover costs £50 a year. Landlords who want a reliable boiler at a fair price, or anyone moving within 5 years, can save with the Baxi 430.</p>
+      <h3>Ideal Logic Max or Worcester Bosch 4000?</h3>
+      <p>They are the same price, £2,450 fitted, with up to 10 years of cover. The Worcester is the brand homeowners rate highest and is very quiet. The Ideal is built in Hull and is a favourite with landlords. If you live in the house and have no preference, we recommend the Worcester.</p>
       <h3>Do I need the extra hot water?</h3>
       <p>Only if two showers, or a bath and a tap, often run at once. With one bathroom, the Worcester Bosch 4000 is the better value. A bigger combi only gives more hot water if your mains can supply it. We test that at the survey.</p>
     </div>

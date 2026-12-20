@@ -1,43 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { boilers as packages, BOILER_FROM, BOILER_TO, FITTING } from '../data/boilers';
+const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
 
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/boiler-installation-liverpool';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
-const UPDATED = '26 November 2026';
-
-const packages = [
-  { id: 'pk-essential', tier: 'Essential', name: 'Baxi 600 Combi 2', img: 'baxi-600-combi-2', price: '2,195', size: '24kW or 30kW', flow: '10.2 to 12.2', warranty: '7 years', best: 'Flats, small terraces and rental homes',
-    points: ['Stainless steel heat exchanger', 'Simple, reliable and easy to service', 'Our lowest price for a named brand'] },
-  { id: 'pk-value', tier: 'Value', name: 'Baxi 800 Combi 2', img: 'baxi-800-combi-2', price: '2,495', size: '24kW or 30kW', flow: '10.2 to 12.2', warranty: '10 years', best: '2 to 3 bed homes, if you are staying put',
-    points: ['The same boiler as the Baxi 600', 'Magnetic filter in the box', '3 more years of cover for £300 more'] },
-  { id: 'pk-popular', tier: 'Most homes', popular: true, name: 'Worcester Bosch Greenstar 4000', img: 'worcester-greenstar-4000', price: '2,695', size: '25kW or 30kW', flow: '12.3 (30kW)', warranty: 'Up to 10 years', best: 'Most 2 to 4 bed homes',
-    points: ['Top-rated brand in the 2025 Which? owner survey', 'Quiet, at 45dB', 'Ticks over gently on mild days, so it switches on and off less'] },
-  { id: 'pk-premium', tier: 'Premium', name: 'Vaillant ecoTEC plus', img: 'vaillant-ecotec-plus', price: '2,995', size: '26kW or 32kW', flow: '10.6 to 13.0', warranty: 'Up to 10 years', best: 'Busier homes and two bathrooms',
-    points: ['More hot water at each size', 'Quality German brand', 'Works with Vaillant smart controls'] },
-  { id: 'pk-flagship', tier: 'Flagship', name: 'Worcester Bosch Greenstar 8000+ Style', img: 'worcester-greenstar-8000-style', imgAlt: 'Worcester Bosch Greenstar 8000 Style boiler in gloss black', price: '3,295', size: '32kW', flow: '13.7', warranty: 'Up to 12 years', best: 'Larger homes, or a boiler on show in the kitchen',
-    points: ['Gloss black with a colour touchscreen', 'Optional auto-fill tops up its own pressure', 'The longest cover in our range'] },
-];
+const UPDATED = '21 December 2026';
 
 const extras = [
-  ['Next size up (for example 30kW to 36kW)', '+£200'],
+  ['Smaller 24kW Baxi 430 instead of 30kW', '£40 less'],
+  ['Next size up on other boilers (for example 30kW to 35kW)', '+£200'],
   ['Move the boiler within the same room', '+£450'],
   ['Move the boiler to another room on the same floor', '+£750'],
   ['Move the boiler to another floor, the loft or the garage', '+£850'],
   ['Swap a tank system (regular or system boiler) for a combi', '+£695'],
-  ['Power flush instead of a chemical clean', '£350'],
+  ['Power flush instead of a standard system flush', '£350'],
   ['Back boiler removal, vertical flue or a gas pipe upgrade', 'Priced at the free survey'],
 ];
 
 const included = [
-  ['The new boiler', 'A-rated combi, system or regular boiler from Worcester Bosch, Vaillant, Ideal or Baxi, sized for your home.'],
-  ['Smart thermostat', 'Fitted and set up for you. It meets the Boiler Plus rules for new combi boilers.'],
-  ['Carbon monoxide alarm', 'Fitted near the boiler.'],
+  ['The new boiler', 'Your choice of the four boilers above, sized for your home.'],
+  ['Pipes, flue and fittings', 'All the flue parts, valves, pipework and fittings for a safe, finished install.'],
+  ['Smart control', 'Fitted and set up for you. It meets the Boiler Plus rules for new combi boilers.'],
   ['Magnetic filter', 'Fitted on the return pipe to catch sludge before it reaches the new boiler.'],
-  ['System clean and inhibitor', 'The heating system is cleaned and dosed with inhibitor. Boiler makers ask for this to keep the warranty valid.'],
-  ['Flue and fittings', 'All flue parts, valves and fittings for a safe, compliant install.'],
+  ['Full system flush and inhibitor', 'The whole heating system is flushed, then dosed with inhibitor to protect it. Boiler makers ask for this to keep the warranty valid.'],
+  ['Carbon monoxide alarm', 'Fitted near the boiler.'],
   ['Old boiler taken away', 'We disconnect it, remove it and dispose of it. No skip needed.'],
-  ['Commissioning and handover', 'Gas pressure and combustion checked, radiators balanced, and we show you how the controls work.'],
+  ['Commissioning and a gas safety certificate', 'Gas pressure and combustion checked, radiators balanced, and a gas safety certificate issued on the day.'],
   ['Paperwork', 'Benchmark checklist filled in, the manufacturer warranty registered for you, and the install notified to Gas Safe Register.'],
 ];
 
@@ -47,11 +37,7 @@ const signs = [
   ['A major part has failed', 'A cracked heat exchanger on an older boiler usually costs more to fix than the boiler is worth.'],
   ['The flame is yellow or orange', 'Or there are soot marks around the boiler. Stop using it and call us. If you smell gas, call 0800 111 999 first.'],
   ['Your gas bills keep rising', 'With no change in how you use the heating. An old non-condensing boiler wastes far more gas than a modern one.'],
-  ['It takes ages to heat up', 'If the radiators take much longer to warm than they used to, the boiler or the system is struggling. Sludge is often the cause, which a power flush can fix if the boiler is otherwise sound.'],
-  ['Some rooms never get warm', 'Common in homes that have been extended. The boiler was sized for a smaller house and now cannot keep up.'],
-  ['It bangs, whistles or kettles', 'Kettling is limescale in the heat exchanger making the water boil. On a younger boiler it can be cleared. On an old boiler it often means the heat exchanger is close to failing.'],
-  ['The pilot light keeps going out', 'On older boilers this is usually a thermocouple or gas valve. Fixable on its own, but on an old boiler with other faults it is a sign it is near the end.'],
-  ['You want to change the system', 'For example, swapping a tank-fed system for a combi to free up the airing cupboard and loft.'],
+  ['It bangs, whistles or kettles', 'Kettling is limescale in the heat exchanger making the water boil. On an old boiler it often means the heat exchanger is close to failing.'],
 ];
 
 const sizes = [
@@ -61,20 +47,13 @@ const sizes = [
   ['Two or more bathrooms used at once', 'System or regular boiler with a cylinder'],
 ];
 
-const brands = [
-  ['Worcester Bosch', 'Greenstar range. A common choice in Liverpool homes, with good parts availability.'],
-  ['Vaillant', 'ecoTEC range. Quiet, well built and a good fit for larger homes.'],
-  ['Ideal', 'Logic and Vogue ranges. Built in Hull. Good value, popular with landlords.'],
-  ['Baxi', 'A reliable option when budget matters most.'],
-];
-
 const steps = [
   ['Free survey', 'An engineer visits, looks at your boiler, pipework, flue route, gas supply and water pressure, and asks how you use your hot water. You get a written fixed price.'],
   ['You choose a date', 'Once you are happy with the quote, we book the install for a day that suits you. Boiler broken and need it urgently? Tell us and we will give you our earliest slot.'],
-  ['Clean the system', 'Before the new boiler goes on, the heating system is cleaned so old sludge does not damage it.'],
+  ['Flush the system', 'Before the new boiler goes on, the heating system is flushed so old sludge does not damage it.'],
   ['Out with the old', 'The old boiler and any old controls or pipework being replaced are taken out and taken away.'],
   ['Fit and commission', 'The new boiler, flue, filter and controls are fitted. Gas pressure, combustion and safety devices are checked, and the radiators are balanced.'],
-  ['Handover', 'We show you how to use the boiler and controls, fill in the Benchmark checklist and register the warranty. A like-for-like combi swap is usually done in one day.'],
+  ['Handover', 'We show you how to use the boiler and controls, fill in the Benchmark checklist, register the warranty and give you the gas safety certificate. A like-for-like combi swap is usually done in one day.'],
 ];
 
 const reviews = [
@@ -83,59 +62,53 @@ const reviews = [
   { n: 'David H', t: 'Amazing service James was very professional. Fixed my boiler and leaking tap very knowledgeable very fast and polite great company 100% recommended' },
 ];
 
-const faqs = [
-  { q: 'How much does a new boiler cost in Liverpool?', a: 'Our five fixed-price combi packages run from £2,195 for a Baxi 600 to £3,295 for a Worcester Bosch Greenstar 8000+ Style, fully fitted. The pick for most homes, the Worcester Bosch Greenstar 4000, is £2,695. Every package includes a smart thermostat, magnetic filter, system clean, carbon monoxide alarm and removal of your old boiler. System and regular boilers are priced after a free survey.' },
-  { q: 'Which boiler package should I choose?', a: 'For a flat, a small terrace or a rental, the Baxi 600 (£2,195). If you are staying put, the Baxi 800 (£2,495) adds a filter and 3 more years of cover. For most 2 to 4 bed homes, the Worcester Bosch Greenstar 4000 (£2,695). For two bathrooms or heavy hot water use, the Vaillant ecoTEC plus (£2,995). For a boiler on show in a kitchen, the Worcester Bosch 8000+ Style (£3,295).' },
-  { q: 'Why does a Worcester Bosch cost more than a Baxi?', a: 'You pay for the brand homeowners rate highest, a quieter boiler that runs more gently on mild days, and up to 10 years of cover against 7 on the Baxi 600. The Baxi 800 closes the warranty gap for £200 less than the Worcester.' },
+// Short answers shown in the page body (not dropdowns), and used for FAQPage schema.
+const answers = [
+  { q: 'How much does a new boiler cost in Liverpool?', a: `Our four fixed-price combi packages run from ${BOILER_FROM} for a Baxi 430 to ${BOILER_TO} for a Vaillant ecoTEC plus, fully fitted. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush, inhibitor, a carbon monoxide alarm, removal of the old boiler and a gas safety certificate. The fitting part is £1,070 on every boiler; the rest is the boiler itself.` },
   { q: 'How long does it take to fit a new boiler?', a: 'A like-for-like combi swap is usually done in one day. Moving the boiler, converting from a regular or system boiler to a combi, or adding a cylinder can take 2 to 3 days. We tell you how long at the survey.' },
-  { q: 'What warranty do I get?', a: 'It depends on the boiler: 7 years on the Baxi 600, 10 years on the Baxi 800, up to 10 years on the Worcester Bosch 4000 and Vaillant ecoTEC plus, and up to 12 years on the Worcester Bosch 8000+ Style. We register the boiler with the manufacturer on the day. It then needs a service every year to keep the warranty valid. On top of that, our own workmanship is guaranteed for 12 months.' },
-  { q: 'Can I swap my old tank system for a combi?', a: 'Usually, yes. A combi heats water straight from the mains, so we check your water pressure and flow at the survey. If they are good enough, we can remove the cylinder and the loft tanks and fit a combi. In homes with two or more bathrooms used at the same time, a system boiler with a cylinder often works better.' },
-  { q: 'Can you move my boiler to a different room?', a: 'Yes. Moving a boiler means new gas, water and condensate pipes and a new flue route, so it costs more than a straight swap. We price it at the survey.' },
-  { q: 'Do I need a power flush with a new boiler?', a: 'The system has to be clean before the new boiler goes on, because boiler makers make it a warranty condition. A system clean is included in our price. If the radiators are badly sludged, cold at the bottom for example, a full power flush is the better option. Power flushing is from £395.' },
-  { q: 'Can I still get a gas boiler?', a: 'Yes. You can replace a gas boiler in an existing home with a new gas boiler. The rules that limit gas boilers apply to newly built homes.' },
-  { q: 'Can I fit a boiler myself?', a: 'No. By law, gas boilers must be fitted by a Gas Safe registered engineer. A badly fitted boiler can leak gas or carbon monoxide. You can check any engineer on the Gas Safe Register website.' },
-  { q: 'Do you offer finance?', a: 'No, we do not offer finance. You get one fixed price, agreed in writing before any work starts.' },
-  { q: 'Do I need new radiators with a new boiler?', a: 'Usually not. Most radiators work fine with a new boiler. We check them on the survey and only suggest replacing one if it is leaking, badly corroded or too small for the room. The system is cleaned before the new boiler goes on.' },
-  { q: 'Will a new boiler lower my gas bill?', a: 'It can. Older boilers, especially ones over 15 years old, waste more gas than a modern A-rated condensing boiler. How much you save depends on your old boiler, your home and how you use the heating. Good controls, such as a smart thermostat, help too.' },
-  { q: 'Do you do like-for-like boiler replacement?', a: 'Yes. Replacing an old combi with a new combi in the same place is our most common job, and it is usually done in one day. We also replace system and regular boilers, and convert tank systems to a combi.' },
+  { q: 'What warranty do I get?', a: '5 years on the Baxi 430, 10 years on the Ideal Logic Max, and up to 10 years on the Worcester Bosch 4000 and the Vaillant ecoTEC plus. We register the boiler with the manufacturer on the day. It then needs a service every year to keep the warranty valid. On top of that, our own workmanship is guaranteed for 12 months.' },
+  { q: 'Do you offer finance?', a: 'No. You get one fixed price, agreed in writing before any work starts.' },
+  { q: 'Do I need new radiators with a new boiler?', a: 'Usually not. Most radiators work fine with a new boiler. We check them on the survey and only suggest replacing one if it is leaking, badly corroded or too small for the room.' },
   { q: 'How long does a boiler last?', a: 'Most gas boilers last 10 to 15 years. One that is serviced every year usually lasts longer. After about 10 years, parts get harder to find and breakdowns become more frequent.' },
-  { q: 'Is my boiler worth repairing instead?', a: 'Often it is. If the boiler is under 10 years old and the fault is a single part, a repair is usually the better value. A repair visit is from £120 for the first hour, including diagnosis, and we will tell you honestly whether to repair or replace.' },
   { q: 'Are there free boiler grants in Liverpool?', a: 'Some households on certain benefits may qualify for a free boiler through the government ECO4 scheme. We do not install under ECO4. Our ECO4 guide explains who qualifies and how to apply.' },
+  { q: 'Can I still get a gas boiler?', a: 'Yes. You can replace a gas boiler in an existing home with a new gas boiler. The rules that limit gas boilers apply to newly built homes.' },
 ];
 
 const toc = [
-  ['choose', 'Which package is right for me?'],
-  ['compare', 'Compare all five'],
-  ['cost', 'What can change the price?'],
+  ['prices', 'Prices at a glance'],
+  ['split', 'Where your money goes'],
+  ['choose', 'Which boiler should I choose?'],
+  ['landlords', 'New boilers for landlords'],
   ['included', 'What is included?'],
+  ['cost', 'What can change the price?'],
   ['replace', 'Do you need a new boiler?'],
   ['type', 'Combi, system or regular?'],
   ['size', 'What size boiler?'],
-  ['brands', 'Which brands?'],
+  ['brands', 'Brands and warranties'],
   ['install-day', 'What happens on the day?'],
   ['older-homes', 'Older Liverpool homes'],
   ['rules', 'The rules'],
+  ['answers', 'Quick answers'],
   ['reviews', 'Reviews'],
-  ['faq', 'More questions'],
 ];
 
 const schemaFaq = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: answers.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 const schemaService = {
   '@context': 'https://schema.org', '@type': 'Service',
   name: 'Boiler Installation Liverpool', serviceType: 'Gas boiler installation and replacement', url: URL_,
   alternateName: ['New boiler Liverpool', 'Boiler replacement Liverpool'],
-  description: 'Five fixed-price combi boiler packages from £2,195 fully fitted, from Baxi, Worcester Bosch and Vaillant, fitted across Liverpool and Merseyside by Gas Safe registered engineers. Free survey, written fixed price, up to 12-year manufacturer warranty.',
+  description: `Four fixed-price combi boiler packages from ${BOILER_FROM} to ${BOILER_TO} fully fitted: Baxi 430, Ideal Logic Max, Worcester Bosch Greenstar 4000 and Vaillant ecoTEC plus, fitted across Liverpool and Merseyside by Gas Safe registered engineers. Free survey, written fixed price, gas safety certificate included.`,
   provider: { '@id': 'https://liverpoolemergencyplumber.co.uk/#business' },
   areaServed: [{ '@type': 'City', name: 'Liverpool' }, { '@type': 'City', name: 'Wirral' }, { '@type': 'City', name: 'St Helens' }, { '@type': 'City', name: 'Formby' }],
-  offers: packages.map((p) => ({ '@type': 'Offer', name: `${p.name} combi boiler, fully fitted (${p.tier} package)`, price: p.price.replace(/,/g, ''), priceCurrency: 'GBP', url: `${URL_}#${p.id}` })),
+  offers: packages.map((p) => ({ '@type': 'Offer', name: `${p.name}, fully fitted (${p.tier} package)`, price: String(p.priceNum), priceCurrency: 'GBP', url: `${URL_}#${p.id}` })),
 };
 const schemaPage = {
   '@context': 'https://schema.org', '@type': 'WebPage', '@id': URL_ + '#webpage', url: URL_,
   name: 'Boiler Installation Liverpool: new boiler prices, types, sizes and what to expect',
-  dateModified: '2026-11-26', inLanguage: 'en-GB',
+  dateModified: '2026-12-21', inLanguage: 'en-GB',
   about: { '@id': 'https://liverpoolemergencyplumber.co.uk/#business' },
 };
 const schemaCrumbs = {
@@ -148,8 +121,8 @@ const schemaCrumbs = {
 ---
 
 <BaseLayout
-  title="New Boiler Liverpool | Boiler Installation From £2,195 Fitted"
-  description="Need a new boiler in Liverpool? Boiler replacement with five fixed-price packages from £2,195 fully fitted. Baxi, Worcester Bosch and Vaillant, up to 12-year warranty, free survey. Call 0151 558 0334."
+  title="New Boiler Liverpool | Boiler Installation From £1,950 Fitted"
+  description="New boiler in Liverpool from £1,950 fully fitted. Four fixed prices: Baxi 430, Ideal Logic Max, Worcester Bosch 4000 and Vaillant, with filter, smart control and gas safety certificate. Call 0151 558 0334."
   canonical={URL_}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schemaService)} />
@@ -162,14 +135,14 @@ const schemaCrumbs = {
     <div class="container">
       <div class="page-hero-badge"><span class="badge-dot"></span>New boilers fitted across Merseyside</div>
       <h1>New Boiler Installation in Liverpool</h1>
-      <p class="page-hero-sub">Need a new boiler in Liverpool? Choose from five fixed-price combi boiler packages, from a Baxi 600 at £2,195 to a Worcester Bosch 8000+ Style at £3,295. Every price is fully fitted, with a free survey and a written fixed price before any work starts. Our team of Gas Safe registered engineers is led by James.</p>
+      <p class="page-hero-sub">Need a new boiler in Liverpool? Choose from four fixed-price combi boilers, from a Baxi 430 at £1,950 to a Vaillant ecoTEC plus at £2,650. Every price is fully fitted, with a gas safety certificate, and you get a written fixed price before any work starts. Our team of Gas Safe registered engineers is led by James.</p>
       <div class="bi-stats">
-        <div class="br-stat"><div class="br-stat-n">£2,195</div><div class="br-stat-l">Fully fitted, from</div></div>
-        <div class="br-stat"><div class="br-stat-n">12 yr</div><div class="br-stat-l">Warranty, up to</div></div>
+        <div class="br-stat"><div class="br-stat-n">£1,950</div><div class="br-stat-l">Fully fitted, from</div></div>
+        <div class="br-stat"><div class="br-stat-n">10 yr</div><div class="br-stat-l">Warranty, up to</div></div>
       </div>
       <div class="bi-ctas">
         <a href={TEL} class="btn btn-orange btn-lg btn-full">CALL {PHONE}</a>
-        <a href="#packages" class="btn btn-lg btn-full bi-btn-navy">See the 5 packages</a>
+        <a href="#packages" class="btn btn-lg btn-full bi-btn-navy">See the 4 boilers</a>
       </div>
       <div class="sg-hero-ticks">
         <span class="br-tick"><span>✓</span> Gas Safe Registered</span>
@@ -184,21 +157,16 @@ const schemaCrumbs = {
   <section class="bi-pk-sec" id="packages">
     <div class="bi-pk-wrap">
       <h2>Choose your new boiler</h2>
-      <p class="bi-pk-lede">Five fixed-price combi packages. Every price is fully fitted and includes a smart thermostat, magnetic filter, system clean, carbon monoxide alarm and removal of your old boiler.</p>
-      <p class="bi-swipe" aria-hidden="true">Swipe to see all 5 boilers →</p>
+      <p class="bi-pk-lede">Four fixed prices, fully fitted. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate.</p>
+      <p class="bi-swipe" aria-hidden="true">Swipe to see all 4 boilers →</p>
       <div class="bi-pk-grid">
-        {packages.map((p, i) => (
+        {packages.map((p) => (
           <article class={`bi-pk${p.popular ? ' bi-pk-pop' : ''}`} id={p.id}>
             {p.popular ? <p class="bi-pk-badge">Most homes</p> : <p class="bi-pk-tier">{p.tier}</p>}
-            <picture>
-              <source type="image/webp" srcset={`/images/boilers/${p.img}-400.webp 400w, /images/boilers/${p.img}-800.webp 800w`} sizes="(max-width: 640px) 60vw, 220px" />
-              <img src={`/images/boilers/${p.img}-400.jpg`} alt={p.imgAlt || `${p.name} combi boiler`} width="400" height="400" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
-            </picture>
             <h3>{p.name}</h3>
-            <p class="bi-pk-price">£{p.price}<span>fully fitted</span></p>
+            <p class="bi-pk-price">{p.price}<span>fully fitted</span></p>
             <dl class="bi-pk-specs">
               <div><dt>Size</dt><dd>{p.size}</dd></div>
-              <div><dt>Hot water</dt><dd>{p.flow} litres a minute</dd></div>
               <div><dt>Warranty</dt><dd>{p.warranty}</dd></div>
               <div><dt>Best for</dt><dd>{p.best}</dd></div>
             </dl>
@@ -208,120 +176,109 @@ const schemaCrumbs = {
           </article>
         ))}
       </div>
-      <p class="bi-pk-note">Need a bigger boiler? The next size up is £200 more. Ideal Logic Max is also available, at £2,695. Hot water is at a 35°C rise. Warranties are the manufacturer's: "up to" means the longest cover, which needs the boiler registered (we do it on the day) and serviced every year. System and regular boilers are priced after a free survey.</p>
+      <p class="bi-pk-note">Warranties are the manufacturer's. "Up to" means the longest cover, which needs the boiler registered (we do it on the day) and serviced every year. System and regular boilers are priced after a free survey.</p>
     </div>
   </section>
 
   <div class="brx">
 
-  <!-- CHOOSE -->
-  <section class="brx-sec" id="choose">
+  <!-- PRICES AT A GLANCE -->
+  <section class="brx-sec" id="prices">
     <div class="brx-wrap">
-      <h2>Which boiler package is right for you?</h2>
-      <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-rated brand or design. Here is how to decide.</p>
-      <div class="bi-quick">
-        <a class="q-link" href="#pk-essential"><span><small>Flat, small terrace or rental?</small><strong>Essential, Baxi 600</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
-        <a class="q-link" href="#pk-value"><span><small>Staying put, on a budget?</small><strong>Value, Baxi 800</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
-        <a class="q-link" href="#pk-popular"><span><small>Most 2 to 4 bed homes</small><strong>Most homes, Worcester Bosch 4000</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
-        <a class="q-link" href="#pk-premium"><span><small>Two bathrooms or lots of hot water?</small><strong>Premium, Vaillant ecoTEC plus</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
-        <a class="q-link" href="#pk-flagship"><span><small>Boiler on show in the kitchen?</small><strong>Flagship, Worcester Bosch 8000+ Style</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
-      </div>
-      <details class="bi-qa" data-mcollapse open>
-        <summary><h3>Baxi 600 or Baxi 800: is the extra £300 worth it?</h3><span class="brx-chev" aria-hidden="true"></span></summary>
-        <p>They are the same boiler. The Baxi 800 adds a magnetic filter in the box and 3 more years of manufacturer cover: 10 years instead of 7. If you are staying in the house, it is worth it. Spread over the warranty, it works out cheaper per year of cover. If you are a landlord or expect to move within 5 years, the Baxi 600 is the sensible buy.</p>
-      </details>
-      <details class="bi-qa" data-mcollapse open>
-        <summary><h3>Baxi 800 or Worcester Bosch 4000: why pay £200 more?</h3><span class="brx-chev" aria-hidden="true"></span></summary>
-        <p>Both give about the same hot water and up to 10 years of cover. The Worcester is the brand homeowners rate highest: it was the only five-star brand in the 2025 Which? owner survey, with 92% satisfied against Baxi's 83%. It is also quiet, and turns down to a tenth of its power, so on mild days it ticks over gently instead of switching on and off. The Baxi keeps the price down and has a stainless steel heat exchanger.</p>
-      </details>
-      <details class="bi-qa" data-mcollapse open>
-        <summary><h3>Worcester Bosch 4000 or Vaillant ecoTEC plus: do you need the extra hot water?</h3><span class="brx-chev" aria-hidden="true"></span></summary>
-        <p>The Vaillant 832 gives about 13 litres of hot water a minute, against about 12.3 from the 30kW Worcester. That helps if two showers or a bath and a tap run at once. With one bathroom used at a time, you would not notice the difference, so the Worcester is better value.</p>
-      </details>
-      <details class="bi-qa" data-mcollapse open>
-        <summary><h3>Vaillant or Worcester Bosch 8000+ Style: what does the flagship add?</h3><span class="brx-chev" aria-hidden="true"></span></summary>
-        <p>Looks, extra features and the longest cover. The 8000+ Style is gloss black with a colour touchscreen. It can be fitted to top up its own pressure, and it carries up to 12 years of cover. If the boiler lives in a cupboard, the Vaillant gives you the performance for £300 less.</p>
-      </details>
-      <details class="bi-qa" data-mcollapse open>
-        <summary><h3>Is it worth paying more at all?</h3><span class="brx-chev" aria-hidden="true"></span></summary>
-        <p>If you are staying 10 years or more, usually yes, up to the Worcester Bosch 4000. Longer cover protects you from the most expensive repairs, and big brands keep parts easy to get. Above that, you are paying for hot water and design, which is worth it in bigger or busier homes. One limit: a bigger combi only gives more hot water if your mains can supply it. Many older Liverpool terraces have limited flow, so we test it at the survey before recommending a size.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- COMPARE -->
-  <section class="brx-sec brx-tint" id="compare">
-    <div class="brx-wrap">
-      <h2>Compare all five boilers</h2>
+      <h2>New boiler prices in Liverpool at a glance</h2>
+      <p class="brx-answer">A new combi boiler with us costs £1,950 to £2,650, fully fitted. The price depends on the boiler you choose. Everything else in the job is the same.</p>
       <div class="brx-table-wrap">
         <table class="brx-table bi-cmp stk">
-          <thead><tr><th>Package</th><th>Price</th><th>Hot water (litres a minute)</th><th>Warranty</th><th>Best for</th></tr></thead>
+          <thead><tr><th>Boiler</th><th>Fitted price</th><th>Warranty</th><th>Best for</th></tr></thead>
           <tbody>
-            {packages.map((p) => <tr><td data-label="Package"><a href={`#${p.id}`}><strong>{p.tier}</strong></a><br />{p.name}</td><td data-label="Price"><strong>£{p.price}</strong></td><td data-label="Hot water (litres a minute)">{p.flow}</td><td data-label="Warranty">{p.warranty}</td><td data-label="Best for">{p.best}</td></tr>)}
+            {packages.map((p) => <tr><td data-label="Boiler"><a href={`#${p.id}`}><strong>{p.name}</strong></a><br />{p.tier}</td><td data-label="Fitted price"><strong>{p.price}</strong></td><td data-label="Warranty">{p.warranty}</td><td data-label="Best for">{p.best}</td></tr>)}
           </tbody>
         </table>
       </div>
-      <div class="brx-cta">
-        <p><strong>Not sure which?</strong> Ring us. We'll ask a few questions and recommend one, then confirm it at the free survey.</p>
-        <a href={TEL} class="brx-btn">Call {PHONE}</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- AT A GLANCE -->
-  <section class="brx-sec" id="key-facts">
-    <div class="brx-wrap">
-      <details class="brx-facts m-acc" open>
-        <summary><h2 class="brx-facts-h">A new boiler with us at a glance</h2></summary>
+      <div class="brx-facts">
+        <p class="brx-facts-h">A new boiler with us, in short</p>
         <dl>
-          <div><dt>Price</dt><dd>Five combi packages from £2,195 to £3,295, fully fitted</dd></div>
+          <div><dt>Price</dt><dd>£1,950 to £2,650 fully fitted, for a like-for-like combi swap</dd></div>
           <div><dt>Quote</dt><dd>Free survey, then a written fixed price. No finance, no add-ons on the day.</dd></div>
           <div><dt>Time</dt><dd>A like-for-like combi swap is usually done in one day</dd></div>
-          <div><dt>Warranty</dt><dd>7 to 12 years from the manufacturer, depending on the boiler, plus our 12-month workmanship guarantee</dd></div>
-          <div><dt>Brands</dt><dd>Baxi, Worcester Bosch and Vaillant, with Ideal on request</dd></div>
+          <div><dt>Warranty</dt><dd>5 to 10 years from the manufacturer, plus our 12-month workmanship guarantee</dd></div>
+          <div><dt>Certificate</dt><dd>Gas safety certificate issued on the day, included in the price</dd></div>
           <div><dt>Covered</dt><dd>Every Liverpool postcode, the Wirral, Sefton, Knowsley and St Helens</dd></div>
         </dl>
-      </details>
+      </div>
       <nav class="brx-toc" aria-label="On this page">
         <p class="brx-toc-h">On this page</p>
         <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
       </nav>
-      <p class="brx-updated">Updated {UPDATED}</p>
+      <p class="brx-updated">Prices updated {UPDATED}</p>
     </div>
   </section>
 
-  <!-- COST -->
-  <section class="brx-sec brx-tint" id="cost">
+  <!-- SPLIT -->
+  <section class="brx-sec brx-tint" id="split">
     <div class="brx-wrap">
-      <h2>What can change the price?</h2>
-      <p class="brx-answer">The package prices cover a like-for-like combi swap. These extras are priced openly, so you know before the survey.</p>
+      <h2>Where does your money go?</h2>
+      <p class="brx-answer">Every price is two parts: the boiler itself, and the fitting. The fitting is £1,070 whichever boiler you choose. The only thing that changes the price is the boiler.</p>
       <div class="brx-table-wrap">
-        <table class="brx-table">
-          <thead><tr><th>Extra</th><th>Price</th></tr></thead>
-          <tbody>{extras.map(([h, p]) => <tr><td>{h}</td><td><strong>{p}</strong></td></tr>)}</tbody>
+        <table class="brx-table bi-split stk">
+          <thead><tr><th>Boiler</th><th>The boiler</th><th>Fitting, parts and certificate</th><th>Total fitted</th></tr></thead>
+          <tbody>
+            {packages.map((p) => <tr><td data-label="Boiler"><strong>{p.short}</strong></td><td data-label="The boiler">about {gbp(p.priceNum - FITTING)}</td><td data-label="Fitting">{gbp(FITTING)}</td><td data-label="Total fitted"><strong>{p.price}</strong></td></tr>)}
+          </tbody>
         </table>
       </div>
-      <h3>Why might a job cost more?</h3>
-      <ul class="brx-list">
-        <li><strong>Moving the boiler</strong> to another room, which needs new pipes and a new flue.</li>
-        <li><strong>Changing the system</strong>, for example from a tank-fed regular boiler to a combi.</li>
-        <li><strong>A bigger gas pipe.</strong> Modern boilers need enough gas, and some older homes need the pipe upgrading.</li>
-        <li><strong>A longer or vertical flue</strong> through the roof instead of straight out of a wall.</li>
-        <li><strong>The boiler model</strong> and its output.</li>
-      </ul>
-      <p>All of this is checked at the survey and included in your fixed price, so there are no surprises on the day.</p>
-      <h3>How do you compare boiler quotes?</h3>
-      <ul class="brx-list">
-        <li><strong>Check what is included.</strong> A fair quote names the boiler model and output and says whether the flue, controls, magnetic filter, system clean and inhibitor are included. Some quotes leave these out and add them later.</li>
-        <li><strong>Check the warranty</strong>: how many years, and what you have to do to keep it.</li>
-        <li><strong>Check the engineer</strong> on the <a href="https://www.gassaferegister.co.uk/" target="_blank" rel="noopener">Gas Safe Register</a> before any work starts.</li>
-        <li><strong>Get it in writing.</strong> A written fixed price protects you if anything changes on the day.</li>
-        <li><strong>Plan ahead if you can.</strong> Replacing an old boiler before it fails means you choose the date, rather than going without heating in the middle of winter.</li>
-      </ul>
+      <h3>What the £1,070 covers</h3>
+      <p>A day's work by our Gas Safe engineers, plus everything that goes on the wall with the boiler: the flue, pipes and fittings, a smart control, a magnetic filter, a flush of the whole heating system, inhibitor, a carbon monoxide alarm, taking away the old boiler, commissioning, a gas safety certificate, the Benchmark checklist, registering the warranty and notifying Building Control.</p>
+      <h3>Why we show this</h3>
+      <p>The boiler part of our price is close to what the boiler alone costs at a UK merchant. So when you compare quotes, look at the fitting figure. A quote that looks cheap often leaves out the filter, the flush, the controls or the certificate, and adds them later.</p>
+    </div>
+  </section>
+
+  <!-- CHOOSE -->
+  <section class="brx-sec" id="choose">
+    <div class="brx-wrap">
+      <h2>Which boiler should you choose?</h2>
+      <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-rated brand. Here is how to decide.</p>
+      <div class="bi-quick">
+        <a class="q-link" href="#pk-landlord"><span><small>Rental, flat or tight budget?</small><strong>Baxi 430, £1,950</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-value"><span><small>Want 10 years of cover?</small><strong>Ideal Logic Max, £2,450</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-popular"><span><small>Most 2 to 4 bed homes</small><strong>Worcester Bosch 4000, £2,450</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+        <a class="q-link" href="#pk-premium"><span><small>Two bathrooms or lots of hot water?</small><strong>Vaillant ecoTEC plus, £2,650</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
+      </div>
+
+      <h3>Baxi 430 or Ideal Logic Max: is the extra £500 worth it?</h3>
+      <p>The main difference is the warranty. The Baxi 430 comes with 5 years of manufacturer cover. The Ideal Logic Max comes with 10. If you plan to keep the boiler for 10 years or more, the Ideal costs £50 per extra year of cover, which is less than a single repair visit. If you are a landlord who wants a reliable boiler at a fair price, or you expect to sell within 5 years, the Baxi 430 is the sensible buy.</p>
+
+      <h3>Ideal Logic Max or Worcester Bosch 4000: they cost the same, so which?</h3>
+      <p>Both are £2,450 fitted and both carry up to 10 years of cover. The Worcester Bosch is the brand homeowners rate highest: it was the only five-star brand in the 2025 Which? owner survey, with 92% satisfied against Baxi's 83%. It is quiet, and turns down to a tenth of its power, so on mild days it ticks over gently instead of switching on and off. The Ideal is built in Hull and is a long-standing favourite with landlords. If you have no preference, we recommend the Worcester for a home you live in.</p>
+
+      <h3>Worcester Bosch 4000 or Vaillant ecoTEC plus: do you need the extra hot water?</h3>
+      <p>The Vaillant 832 gives about 13 litres of hot water a minute, against about 12.3 from the 30kW Worcester. That helps if two showers or a bath and a tap run at once. With one bathroom used at a time, you would not notice the difference, so the Worcester is the better value.</p>
+
+      <h3>Is it worth paying more at all?</h3>
+      <p>If you are staying 10 years or more, usually yes, up to the £2,450 boilers. Longer cover protects you from the most expensive repairs, and big brands keep parts easy to get. Above that, you are paying for more hot water, which is worth it in bigger or busier homes. One limit: a bigger combi only gives more hot water if your mains can supply it. Many older Liverpool terraces have limited flow, so we test it at the survey before recommending a size.</p>
       <div class="brx-cta">
-        <p><strong>Want an exact price?</strong> The survey is free and there is no obligation.</p>
+        <p><strong>Not sure which?</strong> Ring us. We will ask a few questions and recommend one, then confirm it at the free survey.</p>
         <a href={TEL} class="brx-btn">Call {PHONE}</a>
       </div>
+    </div>
+  </section>
+
+  <!-- LANDLORDS -->
+  <section class="brx-sec brx-tint" id="landlords">
+    <div class="brx-wrap">
+      <h2>New boilers for landlords in Liverpool</h2>
+      <p class="brx-answer">Most landlords want the same thing: a reliable boiler from a known brand, a fair price and a decent warranty, without paying for a flagship model the tenants do not need.</p>
+      <p>A recent example. A Liverpool landlord with a tenanted house asked us for exactly that. She did not want a top-of-the-range Worcester or Vaillant, and she did not want the cheapest boiler on the market. We quoted a Baxi 430 30kW combi for £1,950, fully fitted. That price included the magnetic filter, pipes and fittings, a smart control, a carbon monoxide alarm, a flush of the whole system, inhibitor to protect it, commissioning and a gas safety certificate. The smaller 24kW version would have been £40 less.</p>
+      <h3>Why landlords choose the Baxi 430 or the Ideal Logic Max</h3>
+      <ul class="brx-list">
+        <li><strong>The Baxi 430</strong> keeps the cost down, with 5 years of manufacturer cover. Parts are easy to get, so repairs are quick.</li>
+        <li><strong>The Ideal Logic Max</strong> costs £500 more and doubles the cover to 10 years. On a property you plan to keep, that is often the better long-term buy.</li>
+      </ul>
+      <h3>The gas safety certificate is included</h3>
+      <p>We issue a gas safety certificate when the new boiler is commissioned, so the property is covered from day one. After that, landlords need a new certificate every year. Our annual boiler service and <a href="/gas-safety-certificate-liverpool">gas safety certificate</a> can be done in one visit for £199, which also keeps the boiler warranty valid.</p>
+      <h3>Fitting a boiler in a tenanted home</h3>
+      <p>A like-for-like combi swap is usually done in one day, so tenants are only without heating and hot water for that day. We can arrange access with you or directly with your tenant.</p>
     </div>
   </section>
 
@@ -330,7 +287,7 @@ const schemaCrumbs = {
     <div class="brx-wrap bi-inc">
       <div>
         <h2>What is included in the price?</h2>
-        <p class="brx-answer">Everything needed for a safe, finished install. Our fitted price includes:</p>
+        <p class="brx-answer">Everything needed for a safe, finished install. Every fitted price includes:</p>
         <ul class="bi-checks">
           {included.map(([h, t]) => <li><strong>{h}.</strong> {t}</li>)}
         </ul>
@@ -346,13 +303,47 @@ const schemaCrumbs = {
     </div>
   </section>
 
+  <!-- COST -->
+  <section class="brx-sec brx-tint" id="cost">
+    <div class="brx-wrap">
+      <h2>What can change the price?</h2>
+      <p class="brx-answer">The prices above cover a like-for-like combi swap. These extras are priced openly, so you know before the survey.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table">
+          <thead><tr><th>Extra</th><th>Price</th></tr></thead>
+          <tbody>{extras.map(([h, p]) => <tr><td>{h}</td><td><strong>{p}</strong></td></tr>)}</tbody>
+        </table>
+      </div>
+      <h3>Why might a job cost more?</h3>
+      <ul class="brx-list">
+        <li><strong>Moving the boiler</strong> to another room, which needs new pipes and a new flue.</li>
+        <li><strong>Changing the system</strong>, for example from a tank-fed regular boiler to a combi.</li>
+        <li><strong>A bigger gas pipe.</strong> Modern boilers need enough gas, and some older homes need the pipe upgrading.</li>
+        <li><strong>A longer or vertical flue</strong> through the roof instead of straight out of a wall.</li>
+      </ul>
+      <p>All of this is checked at the survey and included in your fixed price, so there are no surprises on the day.</p>
+      <h3>How do you compare boiler quotes?</h3>
+      <ul class="brx-list">
+        <li><strong>Check what is included.</strong> A fair quote names the boiler model and output and says whether the flue, controls, magnetic filter, system flush, inhibitor and gas safety certificate are included. Some quotes leave these out and add them later.</li>
+        <li><strong>Check the warranty</strong>: how many years, and what you have to do to keep it.</li>
+        <li><strong>Check the engineer</strong> on the <a href="https://www.gassaferegister.co.uk/" target="_blank" rel="noopener">Gas Safe Register</a> before any work starts.</li>
+        <li><strong>Get it in writing.</strong> A written fixed price protects you if anything changes on the day.</li>
+        <li><strong>Plan ahead if you can.</strong> Replacing an old boiler before it fails means you choose the date, rather than going without heating in the middle of winter.</li>
+      </ul>
+      <div class="brx-cta">
+        <p><strong>Want an exact price?</strong> The survey is free and there is no obligation.</p>
+        <a href={TEL} class="brx-btn">Call {PHONE}</a>
+      </div>
+    </div>
+  </section>
+
   <!-- REPLACE OR REPAIR -->
-  <section class="brx-sec brx-tint" id="replace">
+  <section class="brx-sec" id="replace">
     <div class="brx-wrap">
       <h2>Do you need a new boiler, or just a repair?</h2>
       <p class="brx-answer">Not every broken boiler needs replacing. These are the signs that a new one is the better buy:</p>
       <div class="brx-parts">
-        {signs.map(([h, t]) => <details class="brx-part m-acc" open><summary><h3>{h}</h3></summary><p>{t}</p></details>)}
+        {signs.map(([h, t]) => <div class="brx-part"><h3>{h}</h3><p>{t}</p></div>)}
       </div>
       <div class="brx-note">
         <p><strong>Not sure?</strong> Most boilers last 10 to 15 years. The age is on the data label, often inside the front cover, or on the Benchmark checklist. A common rule of thumb: if one repair would cost more than half the price of a new boiler, replace it. If the boiler is under 10 years old and one part has failed, a repair is usually better value. Book a <a href="/boiler-repair-liverpool">boiler repair</a> visit (from £120 for the first hour, including diagnosis) and we will tell you honestly which makes sense.</p>
@@ -361,12 +352,12 @@ const schemaCrumbs = {
   </section>
 
   <!-- TYPES -->
-  <section class="brx-sec" id="type">
+  <section class="brx-sec brx-tint" id="type">
     <div class="brx-wrap">
       <h2>Which boiler do you need: combi, system or regular?</h2>
       <p class="brx-answer">It depends on how many bathrooms you have, your water pressure and the system you already have.</p>
       <div class="brx-types">
-        <div><h3>Combi</h3><p>Heats water straight from the mains when you turn a tap on. No cylinder or loft tanks. Best for most homes with one bathroom. <strong>From £2,195.</strong></p></div>
+        <div><h3>Combi</h3><p>Heats water straight from the mains when you turn a tap on. No cylinder or loft tanks. Best for most homes with one bathroom. <strong>From £1,950.</strong></p></div>
         <div><h3>System</h3><p>Stores hot water in a cylinder, with no tank in the loft. Good for homes with two or more bathrooms in use at once. <strong>Priced at the free survey.</strong></p></div>
         <div><h3>Regular</h3><p>Also called conventional or heat-only. Uses a cylinder and a cold water tank in the loft. Often the simplest swap in older homes. <strong>Priced at the free survey.</strong></p></div>
       </div>
@@ -375,7 +366,7 @@ const schemaCrumbs = {
   </section>
 
   <!-- SIZE -->
-  <section class="brx-sec brx-tint" id="size">
+  <section class="brx-sec" id="size">
     <div class="brx-wrap">
       <h2>What size boiler do you need?</h2>
       <p class="brx-answer">Boiler size is its output in kilowatts (kW). For a combi, size depends mostly on how much hot water you need at once, not the number of radiators.</p>
@@ -390,22 +381,23 @@ const schemaCrumbs = {
   </section>
 
   <!-- BRANDS -->
-  <section class="brx-sec" id="brands">
+  <section class="brx-sec brx-tint" id="brands">
     <div class="brx-wrap">
-      <h2>Which boiler brands do you fit?</h2>
-      <p class="brx-answer">We fit four of the most popular UK brands. Every boiler we fit is A-rated, with 7 to 12 years of manufacturer cover depending on the model.</p>
+      <h2>Which boiler brands do you fit, and what warranty do you get?</h2>
+      <p class="brx-answer">We fit four of the most popular UK brands. Every boiler we fit is A-rated.</p>
       <div class="brx-parts">
-        {brands.map(([h, t]) => <div class="brx-part"><h3>{h}</h3><p>{t}</p></div>)}
+        <div class="brx-part"><h3>Baxi 430: 5 years</h3><p>A reliable option when budget matters most. Popular for rental homes.</p></div>
+        <div class="brx-part"><h3>Ideal Logic Max: 10 years</h3><p>Built in Hull. Good value, and popular with landlords for the long cover.</p></div>
+        <div class="brx-part"><h3>Worcester Bosch 4000: up to 10 years</h3><p>A common choice in Liverpool homes, with good parts availability.</p></div>
+        <div class="brx-part"><h3>Vaillant ecoTEC plus: up to 10 years</h3><p>Quiet, well built and a good fit for busier homes.</p></div>
       </div>
       <h3 style="margin-top:1.5rem;">What keeps the warranty valid?</h3>
       <p>Two things. The boiler must be registered with the manufacturer, which we do for you on install day. And it must be serviced every year by a Gas Safe registered engineer. Miss a service and the maker can refuse a claim. Our <a href="/boiler-service-liverpool">annual boiler service</a> is £120 and updates your Benchmark record.</p>
-      <h3>Is a big-name brand worth paying more for?</h3>
-      <p>For most homeowners planning to stay 10 years or more, yes. You get a longer warranty, and parts stay easy to get as the boiler ages, so repairs are quicker. All four brands we fit are well supported in Liverpool. Lesser-known brands can be cheaper to buy, but parts can be harder to find later. We will talk you through the options at the survey.</p>
     </div>
   </section>
 
   <!-- INSTALL DAY -->
-  <section class="brx-sec brx-tint" id="install-day">
+  <section class="brx-sec" id="install-day">
     <div class="brx-wrap">
       <h2>What happens when you book a new boiler?</h2>
       <ol class="bi-steps">
@@ -419,21 +411,21 @@ const schemaCrumbs = {
   </section>
 
   <!-- OLDER HOMES -->
-  <section class="brx-sec" id="older-homes">
+  <section class="brx-sec brx-tint" id="older-homes">
     <div class="brx-wrap">
       <h2>What if you live in an older Liverpool house?</h2>
       <p class="brx-answer">Many Liverpool homes are Victorian, Edwardian or 1930s, and their heating has often been changed several times. That is fine, but it needs checking first.</p>
       <ul class="brx-list">
         <li><strong>Back boilers</strong> behind a gas fire are still found in older terraces. They are taken out and replaced with a wall-mounted boiler, and the fireplace is made good or capped.</li>
         <li><strong>Gravity-fed systems</strong> with tanks in the loft can be kept with a new regular boiler, or converted to a combi or system boiler if the water pressure allows.</li>
-        <li><strong>Old pipework and radiators</strong> often hold years of sludge. They are cleaned before the new boiler goes on, or <a href="/power-flushing-liverpool">power flushed</a> if they are badly blocked.</li>
+        <li><strong>Old pipework and radiators</strong> often hold years of sludge. They are flushed before the new boiler goes on, or <a href="/power-flushing-liverpool">power flushed</a> if they are badly blocked.</li>
         <li><strong>Condensate pipes</strong> that run outside can freeze in a cold snap and stop the boiler. We route and insulate them to reduce the risk.</li>
       </ul>
     </div>
   </section>
 
   <!-- RULES -->
-  <section class="brx-sec brx-tint" id="rules">
+  <section class="brx-sec" id="rules">
     <div class="brx-wrap">
       <h2>What are the rules for fitting a new boiler?</h2>
       <div class="brx-two">
@@ -443,16 +435,28 @@ const schemaCrumbs = {
         </div>
         <div>
           <h3>Controls</h3>
-          <p>New boilers in England must be fitted with time and temperature controls. Combi boilers also need an extra energy-saving feature, such as a smart thermostat with automation and optimisation. That is included in our price.</p>
+          <p>New boilers in England must be fitted with time and temperature controls. Combi boilers also need an extra energy-saving feature, such as a smart control with automation and optimisation. That is included in our price.</p>
         </div>
         <div>
           <h3>Notifying Building Control</h3>
           <p>A new boiler has to be notified to Building Control. We do that through Gas Safe Register, and you get the certificate by post.</p>
         </div>
         <div>
-          <h3>Gas boilers are still allowed</h3>
-          <p>You can replace a gas boiler in an existing home with a new gas boiler. The rules that limit gas boilers apply to newly built homes.</p>
+          <h3>You cannot fit it yourself</h3>
+          <p>A badly fitted boiler can leak gas or carbon monoxide, which is why the law only allows registered engineers to fit one.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ANSWERS (visible, not dropdowns) -->
+  <section class="brx-sec brx-tint" id="answers">
+    <div class="brx-wrap">
+      <h2>Quick answers about new boilers</h2>
+      <div class="bi-answers">
+        {answers.map((f) => (
+          <div class="bi-ans"><h3>{f.q}</h3><p>{f.a}{f.q.includes('grants') && <> <a href="/blog/eco4-scheme-liverpool-free-boiler">Read the ECO4 guide</a>.</>}</p></div>
+        ))}
       </div>
     </div>
   </section>
@@ -484,23 +488,14 @@ const schemaCrumbs = {
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="brx-sec" id="faq">
-    <div class="brx-wrap">
-      <h2>More new boiler questions</h2>
-      {faqs.map((f) => (
-        <details class="brx-faq"><summary>{f.q}</summary><p>{f.a}{f.q.includes('grants') && <> <a href="/blog/eco4-scheme-liverpool-free-boiler">Read the ECO4 guide</a>.</>}</p></details>
-      ))}
-    </div>
-  </section>
-
   <!-- RELATED -->
-  <section class="brx-sec brx-tint" id="related">
+  <section class="brx-sec" id="related">
     <div class="brx-wrap">
       <h2>Related heating services</h2>
       <ul class="brx-jump">
         <li><a href="/boiler-repair-liverpool">Boiler repair</a></li>
         <li><a href="/boiler-service-liverpool">Boiler service</a></li>
+        <li><a href="/gas-safety-certificate-liverpool">Gas safety certificates</a></li>
         <li><a href="/power-flushing-liverpool">Power flushing</a></li>
         <li><a href="/central-heating-installation-liverpool">Central heating installation</a></li>
         <li><a href="/radiators-liverpool">Radiators</a></li>
@@ -513,7 +508,7 @@ const schemaCrumbs = {
   <section class="brx-final" id="final-cta">
     <div class="brx-wrap">
       <h2>Book your free boiler survey</h2>
-      <p>Five fixed-price packages from £2,195. Free survey. Written fixed price. Gas Safe registered.</p>
+      <p>Four fixed prices from £1,950, fully fitted. Free survey. Written fixed price. Gas Safe registered.</p>
       <a href={TEL} class="brx-btn brx-btn-big">Call {PHONE}</a>
       <p class="bi-gas">Smell gas? Call the National Gas Emergency line on 0800 111 999 first.</p>
     </div>
@@ -521,13 +516,6 @@ const schemaCrumbs = {
 
   </div>
 </BaseLayout>
-
-<script>
-  // Phones: comparison answers start closed (tap to open). Desktop and no-JS: all open.
-  if (window.matchMedia('(max-width: 639px)').matches) {
-    document.querySelectorAll<HTMLDetailsElement>('details[data-mcollapse]').forEach((d) => { d.open = false; });
-  }
-</script>
 
 <style>
   .bi-stats { display: flex; gap: 1rem; max-width: 340px; margin: 1.25rem 0; }
@@ -586,7 +574,7 @@ const schemaCrumbs = {
   .bi-pk-lede { font-size: 1.08rem; line-height: 1.6; color: #1e293b; margin: 0 0 1.5rem; max-width: 760px; }
   .bi-pk-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
   @media (min-width: 640px) { .bi-pk-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .bi-pk-grid { grid-template-columns: repeat(5, 1fr); gap: 0.85rem; } }
+  @media (min-width: 1100px) { .bi-pk-grid { grid-template-columns: repeat(4, 1fr); gap: 0.85rem; } }
   .bi-swipe { display: none; }
   .bi-qa > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .bi-qa > summary::-webkit-details-marker { display: none; }
@@ -627,6 +615,13 @@ const schemaCrumbs = {
   .bi-pk-note { margin: 1.25rem 0 0; font-size: 0.92rem; line-height: 1.55; color: #475569; max-width: 900px; }
   .bi-quick { display: grid; gap: 0.5rem; margin: 0 0 1.75rem; }
   .bi-cmp td a { color: #c2410c; }
+  .brx-facts { margin-top: 0.5rem; }
+  .brx-facts-h { font: 900 clamp(1.5rem, 4.5vw, 1.9rem)/1.1 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; color: var(--navy); margin: 0 0 0.75rem !important; }
+  #choose h3, #landlords h3, #split h3 { margin-top: 1.5rem; }
+  .bi-answers { display: grid; gap: 0.75rem; }
+  .bi-ans { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--navy); border-radius: 12px; padding: 1rem 1.2rem; }
+  .bi-ans p { margin: 0 !important; }
+  @media (min-width: 760px) { .bi-answers { grid-template-columns: 1fr 1fr; } }
 
   .bi-inc { max-width: 960px; display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start; }
   .bi-checks { list-style: none; padding: 0; margin: 0 0 1rem; }
