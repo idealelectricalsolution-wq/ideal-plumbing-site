@@ -1,6 +1,7 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
-import { boilers as allBoilers } from '../data/boilers';
+import { boilers as allBoilers, FITTING } from '../data/boilers';
+const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/boiler-installation-formby';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
@@ -15,7 +16,8 @@ const packages = boilers.map((b) => ({
 }));
 
 const extras = [
-  ['Next size up (for example 30kW to 36kW)', '+£200'],
+  ['Smaller 24kW Baxi 430 instead of 30kW', '£40 less'],
+  ['Next size up on other boilers (for example 30kW to 35kW)', '+£200'],
   ['Move the boiler within the same room', '+£450'],
   ['Move the boiler to another room on the same floor', '+£750'],
   ['Move the boiler to another floor, the loft or the garage', '+£850'],
@@ -32,9 +34,7 @@ const sizes = [
 ];
 
 const faqs = [
-  { q: 'How much does a new boiler cost in Formby?', a: 'We have four fixed-price combi boilers. They run from £1,950 for a Baxi 430 to £2,650 for a Vaillant ecoTEC plus, fully fitted and including VAT. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450. Every price includes a gas safety certificate. System and regular boilers are priced at a free survey.' },
-  { q: 'Do Formby homes need a system boiler rather than a combi?', a: 'Many do. A combi heats water as it flows, so two showers at once can run weak. For a Formby home with two or more bathrooms in use at the same time, a system boiler with a cylinder is often better. Smaller homes and bungalows usually suit a combi. We check at the free survey.' },
-  { q: 'Are you G3 qualified for unvented cylinder work in Formby?', a: 'Yes. All our engineers are G3 qualified. By law, an unvented cylinder must be fitted and serviced by someone with this qualification. Unvented cylinders are common in larger Formby and Freshfield homes.' },
+  { q: 'How much does a new boiler cost in Formby?', a: 'We have four fixed-price combi boilers. They run from £1,950 for a Baxi 430 to £2,650 for a Vaillant ecoTEC plus, fully fitted and including VAT. The Ideal Logic Max and the Worcester Bosch Greenstar 4000 are both £2,450. Every price includes a gas safety certificate. The fitting part is £1,070 on every boiler; the rest is the boiler itself. System and regular boilers are priced at a free survey.' },
   { q: 'Do you cover all of L37?', a: 'Yes. We cover Formby, Freshfield and Little Altcar in L37, plus Hightown, Ince Blundell, Ainsdale and Woodvale. We also cover Crosby, Thornton, Maghull and Lydiate. The prices are the same as in Liverpool.' },
   { q: 'How long does a boiler installation take?', a: 'A like-for-like combi swap is usually done in one day. A system boiler with a new cylinder takes about 2 days. Larger homes with several heating zones can take 2 to 3 days. We tell you how long at the survey.' },
   { q: 'Why is my hot water weak upstairs?', a: 'In larger Formby homes, a combi that is too small for the house is a common cause. It cannot heat enough water for more than one tap at once. A bigger combi, or a system boiler with a cylinder, fixes it. We test your mains pressure too, so we know the real cause.' },
@@ -58,19 +58,23 @@ const faqs = [
   pkLede="Four fixed prices, including VAT. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate."
   packages={packages}
   pkNote="The 24kW Baxi 430 is £40 less. On the other boilers, the next size up is £200 more. Warranties are the manufacturer's: 'up to' means the longest cover, which needs the boiler registered (we do it on the day) and serviced every year. System and regular boilers, with or without a new cylinder, are priced after a free survey."
+  openLayout
   factsTitle="A new Formby boiler at a glance"
   facts={[
     ['Price', 'Four combi boilers from £1,950 to £2,650, fully fitted, inc VAT.'],
     ['Larger homes', 'System boilers and cylinders priced at a free survey.'],
     ['Time', 'A combi swap is usually one day. A system boiler and cylinder about 2 days.'],
     ['Warranty', '5 to 10 years from the maker, plus our 12-month workmanship guarantee.'],
+    ['Certificate', 'Gas safety certificate issued on the day, included in every price.'],
     ['Who', 'Gas Safe registered, G3 qualified engineers, part of our team led by James.'],
     ['Area', 'Formby, Freshfield, Hightown, Ainsdale and the Sefton coast.'],
   ]}
   toc={[
-    ['choose', 'Which package is right for me?'],
+    ['choose', 'Which boiler is right for me?'],
+    ['split', 'Where does the money go?'],
     ['system', 'Combi or system boiler?'],
     ['unvented', 'Unvented cylinders and G3'],
+    ['landlords', 'Landlords'],
     ['cost', 'What can change the price?'],
     ['included', 'What is included?'],
     ['how', 'How does it work?'],
@@ -102,7 +106,7 @@ const faqs = [
 >
   <section class="brx-sec brx-tint" id="choose">
     <div class="brx-wrap">
-      <h2>Which boiler package is right for you?</h2>
+      <h2>Which boiler is right for you?</h2>
       <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-known brand or design. Here is a quick guide.</p>
       <div class="sg-quick">
         <a class="q-link" href="#pk-landlord"><span><small>Rental, flat or tight budget?</small><strong>Baxi 430, £1,950</strong></span><span class="lc-arr" aria-hidden="true">→</span></a>
@@ -125,7 +129,27 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="system">
+  <section class="brx-sec" id="split">
+    <div class="brx-wrap">
+      <h2>Where does your money go?</h2>
+      <p class="brx-answer">Every price is two parts: the boiler, and the fitting. The fitting is £1,070 whichever boiler you choose, so the only thing that changes the price is the boiler.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table sg-cmp stk">
+          <thead><tr><th>Boiler</th><th>The boiler</th><th>Fitting, parts and certificate</th><th>Total fitted</th></tr></thead>
+          <tbody>
+            {boilers.map((b) => <tr><td data-label="Boiler"><strong>{b.short}</strong></td><td data-label="The boiler">about {gbp(b.priceNum - FITTING)}</td><td data-label="Fitting">{gbp(FITTING)}</td><td data-label="Total fitted"><strong>{b.price}</strong></td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sg-split-h3">What the £1,070 covers</h3>
+      <p>A day's work by our Gas Safe engineers, plus everything that goes on the wall with the boiler: the flue, pipes and fittings, a smart control, a magnetic filter, a flush of the whole heating system, inhibitor, a carbon monoxide alarm, taking away the old boiler, commissioning, a gas safety certificate, the Benchmark checklist, registering the warranty and notifying Building Control. It is the same in Formby as in Liverpool.</p>
+      <h3 class="sg-split-h3">Why we show this</h3>
+      <p>The boiler part of our price is close to what the boiler alone costs at a UK merchant. When you compare boiler quotes, look at the fitting figure. A quote that looks cheap often leaves out the filter, the flush, the controls or the certificate, and adds them later.</p>
+    </div>
+  </section>
+
+
+  <section class="brx-sec brx-tint" id="system">
     <div class="brx-wrap">
       <h2>Does your Formby home need a combi or a system boiler?</h2>
       <p class="brx-answer">Smaller homes and bungalows usually suit a combi. Many Formby homes have three or more bedrooms and two bathrooms. For those, a big combi or a system boiler with a cylinder is often better.</p>
@@ -141,7 +165,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="unvented">
+  <section class="brx-sec" id="unvented">
     <div class="brx-wrap">
       <h2>What about unvented cylinders?</h2>
       <p class="brx-answer">Unvented cylinders are common in larger Formby homes. They give strong, mains-pressure hot water to several bathrooms. By law, only a G3 qualified engineer can fit or service one.</p>
@@ -155,10 +179,24 @@ const faqs = [
     </div>
   </section>
 
+  <section class="brx-sec brx-tint" id="landlords">
+    <div class="brx-wrap">
+      <h2>New boilers for Formby landlords</h2>
+      <p class="brx-answer">Most landlords want a reliable boiler from a known brand, a fair price and a decent warranty, without paying for a top-of-the-range model the tenants do not need.</p>
+      <p>That is exactly what a landlord recently asked us for on a tenanted house. We quoted a Baxi 430 30kW combi for £1,950, fully fitted, with the magnetic filter, pipes and fittings, a smart control, a carbon monoxide alarm, a flush of the whole system, inhibitor, commissioning and a gas safety certificate. The same price applies in Formby.</p>
+      <h3 class="sg-split-h3">Baxi 430 or Ideal Logic Max for a rental?</h3>
+      <p>The Baxi 430 keeps the cost down, with 5 years of manufacturer cover. The Ideal Logic Max costs £500 more and doubles the cover to 10 years. On a property you plan to keep, the Ideal is often the better long-term buy.</p>
+      <h3 class="sg-split-h3">The gas safety certificate is included</h3>
+      <p>We issue a gas safety certificate when the new boiler is commissioned, so the property is covered from day one. After that, you need a new one every year. Our annual boiler service and <a href="/gas-safety-certificate-formby">Formby gas safety certificate</a> can be done in one visit for £199, which also keeps the boiler warranty valid.</p>
+      <h3 class="sg-split-h3">Fitting a boiler in a tenanted home</h3>
+      <p>A like-for-like combi swap is usually done in one day, so tenants are only without heating and hot water for that day. We can arrange access with you or directly with your tenant. Formby rentals range from flats and cottages in the village to larger family homes. For a home with two or more bathrooms used at once, we may recommend a system boiler with a cylinder instead, priced at the free survey.</p>
+    </div>
+  </section>
+
   <section class="brx-sec" id="cost">
     <div class="brx-wrap">
       <h2>What can change the price?</h2>
-      <p class="brx-answer">The package prices cover a like-for-like combi swap. These extras are priced openly, so you know before the survey.</p>
+      <p class="brx-answer">The prices above cover a like-for-like combi swap. These extras are priced openly, so you know before the survey.</p>
       <div class="brx-table-wrap">
         <table class="brx-table">
           <thead><tr><th>Extra</th><th>Price</th></tr></thead>
@@ -178,14 +216,14 @@ const faqs = [
       <h2>What is included in the price?</h2>
       <p class="brx-answer">Everything needed for a safe, finished install. There are no hidden extras.</p>
       <ul class="sg-ticks">
-        <li><strong>The new boiler</strong>, A-rated and sized for your home.</li>
-        <li><strong>A smart thermostat</strong>, fitted and set up. It meets the Boiler Plus rules.</li>
+        <li><strong>The new boiler</strong>, your choice of the four above, sized for your home.</li>
+        <li><strong>The flue, pipes, valves and fittings.</strong></li>
+        <li><strong>A smart control</strong>, fitted and set up. It meets the Boiler Plus rules.</li>
         <li><strong>A carbon monoxide alarm</strong> near the boiler.</li>
         <li><strong>A magnetic filter</strong> to catch sludge before it reaches the boiler.</li>
-        <li><strong>A system clean and inhibitor.</strong> Boiler makers ask for this to keep the warranty valid.</li>
-        <li><strong>The flue, valves and fittings.</strong></li>
+        <li><strong>A flush of the whole system and inhibitor.</strong> Boiler makers ask for this to keep the warranty valid.</li>
         <li><strong>Old boiler removed</strong> and taken away. No skip needed.</li>
-        <li><strong>Commissioning.</strong> Gas and safety checks, radiators balanced, and we show you the controls.</li>
+        <li><strong>Commissioning and a gas safety certificate.</strong> Gas and safety checks, radiators balanced, a gas safety certificate issued, and we show you the controls.</li>
         <li><strong>Paperwork.</strong> Benchmark checklist, warranty registered for you, and the install notified to Gas Safe Register.</li>
       </ul>
       <figure class="sg-photo" style="max-width:360px;margin-top:1.25rem;">
@@ -204,9 +242,9 @@ const faqs = [
       <ol class="sg-steps">
         <li><strong>Free survey (about 45 minutes).</strong> An engineer checks your boiler, cylinder, pipes, flue route and water pressure. We ask how many bathrooms you use at once. You get a written fixed price.</li>
         <li><strong>You choose a date.</strong> We book the install for a day that suits you. Boiler broken? Tell us and we give you our earliest slot.</li>
-        <li><strong>Clean the system.</strong> The heating is cleaned so old sludge does not harm the new boiler.</li>
+        <li><strong>Flush the system.</strong> The heating is flushed so old sludge does not harm the new boiler.</li>
         <li><strong>Fit and commission.</strong> The old boiler comes out. The new boiler, and cylinder if needed, go in. We test it and balance the radiators. A combi swap is usually one day.</li>
-        <li><strong>Handover.</strong> We show you the controls, fill in the Benchmark checklist and register the warranty.</li>
+        <li><strong>Handover.</strong> We show you the controls, fill in the Benchmark checklist, register the warranty and give you the gas safety certificate.</li>
       </ol>
       <p style="margin-top:1rem;">Signs it is time to replace: the boiler is over 10 to 15 years old, repairs keep adding up, or hot water is weak upstairs. Not sure? A <a href="/boiler-service-formby">boiler service</a> or repair visit will tell you. Repairs are from £120 for the first hour, with no call-out fee.</p>
       <div class="brx-cta">
