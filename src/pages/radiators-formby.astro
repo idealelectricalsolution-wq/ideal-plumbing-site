@@ -16,7 +16,7 @@ const packages = [
 ];
 
 const faqs = [
-  { q: 'How much does a new radiator cost in Formby?', a: 'A standard double panel radiator supplied and fitted is from £245 including VAT. Five radiators are from £1,195. Column and designer radiators are from £250 to fit. Fitting one you bought is from £95.' },
+  { q: 'How much does a new radiator cost in Formby?', a: 'A standard double panel radiator supplied and fitted is from £245 including VAT. Five radiators are from £1,195. Column and designer radiators are from £250 to fit. Changing one you bought is from £120, or £100 each for 4 or more.' },
   { q: 'Do you cover all of Formby?', a: 'Yes. We cover all of L37, including Formby Village and Freshfield. We also cover Hightown, Ainsdale, Crosby and Maghull. The price is the same everywhere, with no call-out fee.' },
   { q: 'My Formby sitting room has always been cold. Is the radiator too small?', a: 'Very often, yes. Large rooms with high ceilings and bay windows need a lot of heat. Many have a radiator sized for an average room. We work out the heat the room needs and tell you if yours falls short.' },
   { q: 'Can you fit column radiators in a Freshfield period house?', a: 'Yes. Column radiators suit high ceilings and bay windows. We size the height and number of columns for the heat the room needs, not just the look. Styles up to 1800mm tall are available.' },
@@ -30,18 +30,19 @@ const faqs = [
 ---
 
 <ServiceGuide
+  openLayout
   url={URL_}
-  title="Radiators Formby | Supply and Fit From £245 | Column Radiators"
-  description="Radiators Formby: new radiators supplied and fitted from £245 inc VAT. Five from £1,195, column radiators from £250 to fit, extensions from £325. Free quote. All L37. Call 0151 558 0334."
+  title="Radiators Formby | Changed From £120, 4+ £100 Each"
+  description="Radiators changed in Formby from £120 inc VAT when you supply them, or £100 each for 4 or more. New radiators supplied and fitted from £245. Column radiators, repairs. Call 0151 558 0334."
   h1="Radiators Formby"
   badge="New radiators · Formby L37"
   intro="New radiators supplied and fitted in Formby from £245 including VAT. Big rooms and bay windows need the right size radiator, so we work out the heat each room needs first. The quote visit is free, and the written price is fixed."
-  stats={[['£245', 'Supplied and fitted, inc VAT'], ['Free', 'Quote visit']]}
+  stats={[['£120', 'Radiator changed, £100 each for 4+'], ['£245', 'Supplied and fitted, inc VAT']]}
   ticks={['Gas Safe Registered', 'Free Quote Visit', 'System Balanced', '5.0 on Google']}
   pkTitle="Radiator prices in Formby"
   pkLede="Fixed prices, including VAT. No call-out fee and no charge for the quote visit."
   packages={packages}
-  pkNote="Fit your own radiator from £95. Moving a radiator from £225. TRVs £65 each or up to six for £295. Repairs and leaks are charged by the hour."
+  pkNote="Radiators changed from £120 (you supply them), or £100 each for 4 or more. Moving a radiator from £225. TRVs £65 each or up to six for £295. Repairs and leaks are charged by the hour."
   factsTitle="Formby radiators at a glance"
   facts={[
     ['Price', 'From £245 supplied and fitted. Five radiators from £1,195. Column from £250 to fit.'],
@@ -93,7 +94,7 @@ const faqs = [
           <tbody>
             <tr><td data-label="Job"><strong>New radiator, supplied and fitted</strong></td><td data-label="Price inc VAT">From £245</td><td data-label="Notes">Standard double panel, same spot</td></tr>
             <tr><td data-label="Job"><strong>Five radiators, supplied and fitted</strong></td><td data-label="Price inc VAT">From £1,195</td><td data-label="Notes">Usually done in one day</td></tr>
-            <tr><td data-label="Job"><strong>Fit your own radiator</strong></td><td data-label="Price inc VAT">From £95</td><td data-label="Notes">Same spot, no new pipework</td></tr>
+            <tr><td data-label="Job"><strong>Radiator changed, you supply it</strong></td><td data-label="Price inc VAT">From £120, or £100 each for 4+</td><td data-label="Notes">Same spot, no new pipework</td></tr>
             <tr><td data-label="Job"><strong>Designer or column radiator, fit only</strong></td><td data-label="Price inc VAT">From £250</td><td data-label="Notes">Heavier, often wall-mounted brackets</td></tr>
             <tr><td data-label="Job"><strong>Move a radiator</strong></td><td data-label="Price inc VAT">From £225</td><td data-label="Notes">Pipework moved to a new wall</td></tr>
             <tr><td data-label="Job"><strong>New radiator in a new position</strong></td><td data-label="Price inc VAT">From £325</td><td data-label="Notes">Extensions and rooms without one</td></tr>
@@ -102,7 +103,26 @@ const faqs = [
           </tbody>
         </table>
       </div>
-      <h3>What is included</h3>
+            <h3 id="several">How much to change several radiators?</h3>
+      <p>If you have bought the radiators, we change them from £120 each. Change 4 or more on the same visit and every radiator is £100. These prices are for the same spot with no new pipework, including VAT.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table">
+          <thead><tr><th>Radiators</th><th>Price per radiator</th><th>Total, inc VAT</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Radiators"><strong>1</strong></td><td data-label="Price per radiator">£120</td><td data-label="Total inc VAT">£120</td></tr>
+            <tr><td data-label="Radiators"><strong>2</strong></td><td data-label="Price per radiator">£120</td><td data-label="Total inc VAT">£240</td></tr>
+            <tr><td data-label="Radiators"><strong>3</strong></td><td data-label="Price per radiator">£120</td><td data-label="Total inc VAT">£360</td></tr>
+            <tr><td data-label="Radiators"><strong>4</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£400</td></tr>
+            <tr><td data-label="Radiators"><strong>5</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£500</td></tr>
+            <tr><td data-label="Radiators"><strong>6</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£600</td></tr>
+            <tr><td data-label="Radiators"><strong>8</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£800</td></tr>
+            <tr><td data-label="Radiators"><strong>10</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£1,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Changing 3? Adding a fourth costs only £40 more, because the whole job drops to £100 a radiator.</p>
+
+<h3>What is included</h3>
       <ul class="sg-ticks">
         <li>A heat check for the room before we suggest a size</li>
         <li>The new radiator and all fittings (supply and fit jobs)</li>
@@ -175,7 +195,8 @@ const faqs = [
         <a href={TEL} class="brx-btn">Call {PHONE}</a>
       </div>
       <h3>Do I need a power flush first?</h3>
-      <p>If several radiators are cold at the bottom, yes. Sludge will soon clog new radiators. It can also harm your boiler. If they heat well and the water is clear, there is no need. See <a href="/power-flushing-formby">power flushing in Formby</a>.</p>
+      <p>If several radiators are cold at the bottom, yes. Sludge will soon clog new radiators. It can also harm your boiler. If they heat well and the water is clear, there is no need.</p>
+      <a class="sg-linkcard" href="/power-flushing-formby"><span><strong>Power flushing in Formby</strong><small>From £395 for up to 6 radiators</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 

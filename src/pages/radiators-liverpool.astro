@@ -9,18 +9,18 @@ const packages = [
     points: ['Standard double panel radiator with a new TRV', 'Old radiator taken away', 'Inhibitor topped up, system balanced'] },
   { id: 'five-radiators', tier: 'Whole house', popular: true, name: 'Five radiators supplied and fitted', price: '£1,195', from: true, unit: 'inc VAT',
     points: ['Five new double panel radiators', 'Usually done in one day', 'Old radiators taken away'] },
-  { id: 'fit-only', tier: 'Labour only', name: 'Fit your own radiator', price: '£95', from: true, unit: 'inc VAT',
-    points: ['You buy the radiator, we fit it', 'Same spot, no new pipework', 'About 1 to 2 hours'] },
+  { id: 'fit-only', tier: 'Labour only', name: 'Radiator changed, you supply it', price: '£120', from: true, unit: 'inc VAT',
+    points: ['You buy the radiator, we swap it', '£100 each when we change 4 or more', 'Same spot, no new pipework', 'About 1 to 2 hours'] },
   { id: 'move', tier: 'Relocation', name: 'Move a radiator', price: '£225', from: true, unit: 'inc VAT',
     points: ['Pipework moved to the new wall', 'Pipes under the floor or neatly boxed', 'About 3 to 4 hours'] },
 ];
 
 const faqs = [
-  { q: 'How much does a new radiator cost in Liverpool?', a: 'A standard double panel radiator supplied and fitted is from £245 including VAT. Five radiators supplied and fitted are from £1,195. If you buy your own, fitting is from £95. Designer and column radiators are from £250 to fit.' },
+  { q: 'How much does a new radiator cost in Liverpool?', a: 'A standard double panel radiator supplied and fitted is from £245 including VAT. Five radiators supplied and fitted are from £1,195. If you buy your own, we change it from £120, or £100 each for 4 or more. Designer and column radiators are from £250 to fit.' },
   { q: 'How long does it take to fit a radiator?', a: 'A like-for-like swap takes 1 to 2 hours. Moving a radiator takes 3 to 4 hours. A new radiator with new pipework takes 2 to 4 hours. Five radiators are usually done in one day.' },
   { q: 'Do you take the old radiator away?', a: 'Yes. We take the old radiator away and dispose of it. This is included in the price.' },
   { q: 'Do you have to drain the whole system?', a: 'Often not. For a straight swap, we close the valves on each side and drain just that radiator. If the valves will not hold, or we are moving pipework, we drain down the system and refill it.' },
-  { q: 'Will you fit a radiator I bought myself?', a: 'Yes. Fitting your own radiator is from £95 in the same spot. Check the size and heat output before you buy. We are happy to help you choose.' },
+  { q: 'Will you fit a radiator I bought myself?', a: 'Yes. We change a radiator you have bought from £120 in the same spot, or £100 each when we change 4 or more. Check the size and heat output before you buy. We are happy to help you choose.' },
   { q: 'What size radiator do I need?', a: 'It depends on the room size, the windows, the walls and the insulation. A heat loss check gives the output needed, in watts or BTU. We work it out for you and pick a radiator that meets it.' },
   { q: 'Do designer radiators give out less heat?', a: 'Some do. Many slim and vertical styles give out less heat than a double panel radiator of the same width. Always compare the output figure, not the size. We check it before you order.' },
   { q: 'Why is my radiator cold at the bottom?', a: 'Usually sludge. It settles at the bottom and blocks the heat. Bleeding will not fix it. One radiator may need a flush. If several are cold at the bottom, the whole system needs a power flush.' },
@@ -34,13 +34,14 @@ const faqs = [
 ---
 
 <ServiceGuide
+  openLayout
   url={URL_}
-  title="Radiator Installation Liverpool | New Radiators From £245 | Repairs"
-  description="Radiator installation in Liverpool from £245 supplied and fitted, inc VAT. Five radiators from £1,195. Fit only from £95, moves from £225, TRVs, radiator repairs. Call 0151 558 0334."
+  title="Radiator Replacement Liverpool | Changed From £120, 4+ £100 Each"
+  description="Radiators changed in Liverpool from £120 inc VAT when you supply them, or £100 each for 4 or more. New radiators supplied and fitted from £245. Moves from £225, repairs. Call 0151 558 0334."
   h1="Radiator Installation Liverpool"
   badge="New radiators, moves and repairs"
   intro="New radiators supplied and fitted from £245 including VAT. We also move radiators, fit ones you have bought and fix leaks. You get a fixed written price before we start, and we take the old radiator away."
-  stats={[['£245', 'Supplied and fitted, inc VAT'], ['1–2 hrs', 'For a straight swap']]}
+  stats={[['£120', 'Radiator changed, £100 each for 4+'], ['£245', 'Supplied and fitted, inc VAT']]}
   ticks={['Gas Safe Registered', 'Fixed Prices', 'Old Radiator Removed', '5.0 on Google']}
   pkTitle="New radiator prices in Liverpool"
   pkLede="Fixed prices, including VAT. No call-out fee and no hidden extras."
@@ -48,7 +49,7 @@ const faqs = [
   pkNote="New radiator in a new position from £325. TRVs £65 each or up to six for £295. Designer and column radiators from £250 to fit. Repairs and leaks are charged by the hour."
   factsTitle="Radiators at a glance"
   facts={[
-    ['Price', 'From £245 supplied and fitted. Five radiators from £1,195. Fit only from £95.'],
+    ['Price', 'From £245 supplied and fitted. Five radiators from £1,195. Radiators changed from £120, or £100 each for 4 or more.'],
     ['Time', '1 to 2 hours for a swap. Five radiators usually in one day.'],
     ['Included', 'Old radiator taken away, inhibitor topped up, system balanced.'],
     ['Repairs', 'First hour £120 weekdays 9am to 4pm. No call-out fee.'],
@@ -106,7 +107,7 @@ const faqs = [
           <tbody>
             <tr><td data-label="Job"><strong>New radiator, supplied and fitted</strong></td><td data-label="Price inc VAT">From £245</td><td data-label="Notes">Standard double panel, same spot</td></tr>
             <tr><td data-label="Job"><strong>Five radiators, supplied and fitted</strong></td><td data-label="Price inc VAT">From £1,195</td><td data-label="Notes">Usually done in one day</td></tr>
-            <tr><td data-label="Job"><strong>Fit your own radiator</strong></td><td data-label="Price inc VAT">From £95</td><td data-label="Notes">Same spot, no new pipework</td></tr>
+            <tr><td data-label="Job"><strong>Radiator changed, you supply it</strong></td><td data-label="Price inc VAT">From £120, or £100 each for 4+</td><td data-label="Notes">Same spot, no new pipework</td></tr>
             <tr><td data-label="Job"><strong>Designer or column radiator, fit only</strong></td><td data-label="Price inc VAT">From £250</td><td data-label="Notes">Heavier, often wall-mounted brackets</td></tr>
             <tr><td data-label="Job"><strong>Move a radiator</strong></td><td data-label="Price inc VAT">From £225</td><td data-label="Notes">Pipework moved to a new wall</td></tr>
             <tr><td data-label="Job"><strong>New radiator in a new position</strong></td><td data-label="Price inc VAT">From £325</td><td data-label="Notes">New pipework from the circuit</td></tr>
@@ -115,7 +116,26 @@ const faqs = [
           </tbody>
         </table>
       </div>
-      <h3>What is included</h3>
+            <h3 id="several">How much to change several radiators?</h3>
+      <p>If you have bought the radiators, we change them from £120 each. Change 4 or more on the same visit and every radiator is £100. These prices are for the same spot with no new pipework, including VAT.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table">
+          <thead><tr><th>Radiators</th><th>Price per radiator</th><th>Total, inc VAT</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Radiators"><strong>1</strong></td><td data-label="Price per radiator">£120</td><td data-label="Total inc VAT">£120</td></tr>
+            <tr><td data-label="Radiators"><strong>2</strong></td><td data-label="Price per radiator">£120</td><td data-label="Total inc VAT">£240</td></tr>
+            <tr><td data-label="Radiators"><strong>3</strong></td><td data-label="Price per radiator">£120</td><td data-label="Total inc VAT">£360</td></tr>
+            <tr><td data-label="Radiators"><strong>4</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£400</td></tr>
+            <tr><td data-label="Radiators"><strong>5</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£500</td></tr>
+            <tr><td data-label="Radiators"><strong>6</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£600</td></tr>
+            <tr><td data-label="Radiators"><strong>8</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£800</td></tr>
+            <tr><td data-label="Radiators"><strong>10</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£1,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Changing 3? Adding a fourth costs only £40 more, because the whole job drops to £100 a radiator.</p>
+
+<h3>What is included</h3>
       <ul class="sg-ticks">
         <li>The new radiator and all fittings (supply and fit jobs)</li>
         <li>Old radiator taken off and taken away</li>
@@ -187,7 +207,8 @@ const faqs = [
         <a href={TEL} class="brx-btn">Call {PHONE}</a>
       </div>
       <h3>Should I power flush before fitting new radiators?</h3>
-      <p>If your radiators are cold at the bottom, or bleed black water, yes. Sludge in the system will soon clog new radiators. If your radiators heat well and the water is clear, there is no need. We check this when we price the job. See our <a href="/power-flushing-liverpool">power flushing prices</a>.</p>
+      <p>If your radiators are cold at the bottom, or bleed black water, yes. Sludge in the system will soon clog new radiators. If your radiators heat well and the water is clear, there is no need. We check this when we price the job.</p>
+      <a class="sg-linkcard" href="/power-flushing-liverpool"><span><strong>Power flushing prices</strong><small>From £395 for up to 6 radiators</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -206,7 +227,8 @@ const faqs = [
         </div>
       </div>
       <p style="margin-top:1rem;">We check the spot first. It needs to be near the pipes, with enough wall space. If your chosen spot will not work, we tell you and suggest the next best place.</p>
-      <p>Adding a lot of radiators? Your boiler must be big enough to heat them. For a full new system, see <a href="/central-heating-installation-liverpool">central heating installation</a>.</p>
+      <p>Adding a lot of radiators? Your boiler must be big enough to heat them. For a full new system, see central heating installation.</p>
+      <a class="sg-linkcard" href="/central-heating-installation-liverpool"><span><strong>Central heating installation</strong><small>Full systems from £4,495</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -242,7 +264,8 @@ const faqs = [
       <h2>Radiators in older Liverpool homes</h2>
       <p class="brx-answer">Victorian and Edwardian homes need more care with pipe routes and sizing. We plan both at the first visit.</p>
       <p>Older homes in Aigburth, Toxteth, Wavertree and Anfield have solid brick walls. Pipes cannot be hidden inside them. Where there is a suspended timber floor, we run pipes underneath. Where the floor is solid, we use neat boxing on the wall. We keep skirting and coving as they were.</p>
-      <p>Column radiators suit period rooms. But double panel radiators give more heat for the price. Many people mix them: column in the front room, panels in bedrooms and the kitchen. For more on heating older homes, read our <a href="/blog/central-heating-liverpool-victorian-terrace">guide to heating a Victorian terrace</a>.</p>
+      <p>Column radiators suit period rooms. But double panel radiators give more heat for the price. Many people mix them: column in the front room, panels in bedrooms and the kitchen. For more on heating older homes, read our guide to heating a Victorian terrace.</p>
+      <a class="sg-linkcard" href="/blog/central-heating-liverpool-victorian-terrace"><span><strong>Guide to heating a Victorian terrace</strong></span><span aria-hidden="true">→</span></a>
       <h3>TRVs</h3>
       <p>A TRV on each radiator lets you heat each room as you need. Turn the spare room down and the living room up. We usually leave one radiator without a TRV, often in the hall, so water can always flow. The <a href="https://energysavingtrust.org.uk/advice/thermostats-and-heating-controls/">Energy Saving Trust</a> has more advice on heating controls.</p>
       <h3>Who does the work?</h3>

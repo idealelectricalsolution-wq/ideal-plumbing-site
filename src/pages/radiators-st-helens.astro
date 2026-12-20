@@ -9,14 +9,14 @@ const packages = [
     points: ['Standard double panel radiator with a new TRV', 'Old radiator taken away', 'Inhibitor topped up, system balanced'] },
   { id: 'five-radiators', tier: 'Whole house', popular: true, name: 'Five radiators supplied and fitted', price: '£1,195', from: true, unit: 'inc VAT',
     points: ['Five new double panel radiators', 'Usually done in one day', 'Old radiators taken away'] },
-  { id: 'fit-only', tier: 'Labour only', name: 'Fit your own radiator', price: '£95', from: true, unit: 'inc VAT',
-    points: ['You buy the radiator, we fit it', 'Same spot, no new pipework', 'About 1 to 2 hours'] },
+  { id: 'fit-only', tier: 'Labour only', name: 'Radiator changed, you supply it', price: '£120', from: true, unit: 'inc VAT',
+    points: ['You buy the radiator, we swap it', '£100 each when we change 4 or more', 'Same spot, no new pipework', 'About 1 to 2 hours'] },
   { id: 'new-position', tier: 'New room', name: 'New radiator in a new position', price: '£325', from: true, unit: 'inc VAT',
     points: ['New pipes from the nearest circuit', 'Radiator and TRV fitted', 'About 2 to 4 hours'] },
 ];
 
 const faqs = [
-  { q: 'How much does a new radiator cost in St Helens?', a: 'A standard double panel radiator supplied and fitted is from £245 including VAT. Five radiators are from £1,195. Fitting one you bought is from £95. Moving a radiator is from £225.' },
+  { q: 'How much does a new radiator cost in St Helens?', a: 'A standard double panel radiator supplied and fitted is from £245 including VAT. Five radiators are from £1,195. Changing one you bought is from £120, or £100 each for 4 or more. Moving a radiator is from £225.' },
   { q: 'Do you cover all St Helens postcodes?', a: 'Yes. We cover WA9, WA10, WA11 and WA12. That includes the town centre, Eccleston, Parr, Sutton, Thatto Heath, Haydock, Rainford, Newton-le-Willows and Earlestown. The price is the same everywhere.' },
   { q: 'My back boiler and gas fire were taken out. Does the front room radiator need to be bigger?', a: 'Usually, yes. The gas fire used to add heat to the front room. Now the radiator has to do it alone. If it was sized for a room with a fire, it will be too small. We check this when we visit.' },
   { q: 'Can you add a radiator to a room that has never had one?', a: 'Yes. Box rooms, back bedrooms and knocked-through rooms in WA10 terraces often have none. We run pipes under the floorboards or through a nearby wall. A new radiator in a new position is from £325.' },
@@ -30,13 +30,14 @@ const faqs = [
 ---
 
 <ServiceGuide
+  openLayout
   url={URL_}
-  title="Radiators St Helens | Supply and Fit From £245 | Repairs and Moves"
-  description="Radiators St Helens: new radiators supplied and fitted from £245 inc VAT. Five from £1,195, fit only from £95, moves from £225, TRVs, repairs. WA9 to WA12. Call 0151 558 0334."
+  title="Radiators St Helens | Changed From £120, 4+ £100 Each"
+  description="Radiators changed in St Helens from £120 inc VAT when you supply them, or £100 each for 4 or more. New radiators supplied and fitted from £245. Moves from £225, repairs. Call 0151 558 0334."
   h1="Radiators St Helens"
   badge="New radiators · WA9 to WA12"
   intro="New radiators supplied and fitted in St Helens from £245 including VAT. We size each radiator for the room, including front rooms where a back boiler and gas fire have gone. You get a fixed written price, and we balance the system when we finish."
-  stats={[['£245', 'Supplied and fitted, inc VAT'], ['WA9–WA12', 'All St Helens covered']]}
+  stats={[['£120', 'Radiator changed, £100 each for 4+'], ['£245', 'Supplied and fitted, inc VAT']]}
   ticks={['Gas Safe Registered', 'Fixed Prices', 'System Balanced', '5.0 on Google']}
   pkTitle="Radiator prices in St Helens"
   pkLede="Fixed prices, including VAT. The same in every WA postcode. No call-out fee."
@@ -44,7 +45,7 @@ const faqs = [
   pkNote="Moving a radiator from £225. TRVs £65 each or up to six for £295. Designer and column radiators from £250 to fit. Repairs and leaks are charged by the hour."
   factsTitle="St Helens radiators at a glance"
   facts={[
-    ['Price', 'From £245 supplied and fitted. Five radiators from £1,195. Fit only from £95.'],
+    ['Price', 'From £245 supplied and fitted. Five radiators from £1,195. Radiators changed from £120, or £100 each for 4 or more.'],
     ['Time', '1 to 2 hours for a swap. Five radiators usually in one day.'],
     ['Included', 'Old radiator taken away, inhibitor topped up, system balanced.'],
     ['Repairs', 'First hour £120 weekdays 9am to 4pm. No call-out fee.'],
@@ -93,7 +94,7 @@ const faqs = [
           <tbody>
             <tr><td data-label="Job"><strong>New radiator, supplied and fitted</strong></td><td data-label="Price inc VAT">From £245</td><td data-label="Notes">Standard double panel, same spot</td></tr>
             <tr><td data-label="Job"><strong>Five radiators, supplied and fitted</strong></td><td data-label="Price inc VAT">From £1,195</td><td data-label="Notes">Usually done in one day</td></tr>
-            <tr><td data-label="Job"><strong>Fit your own radiator</strong></td><td data-label="Price inc VAT">From £95</td><td data-label="Notes">Same spot, no new pipework</td></tr>
+            <tr><td data-label="Job"><strong>Radiator changed, you supply it</strong></td><td data-label="Price inc VAT">From £120, or £100 each for 4+</td><td data-label="Notes">Same spot, no new pipework</td></tr>
             <tr><td data-label="Job"><strong>Designer or column radiator, fit only</strong></td><td data-label="Price inc VAT">From £250</td><td data-label="Notes">Heavier, often wall-mounted brackets</td></tr>
             <tr><td data-label="Job"><strong>Move a radiator</strong></td><td data-label="Price inc VAT">From £225</td><td data-label="Notes">Pipework moved to a new wall</td></tr>
             <tr><td data-label="Job"><strong>New radiator in a new position</strong></td><td data-label="Price inc VAT">From £325</td><td data-label="Notes">New pipework from the circuit</td></tr>
@@ -102,7 +103,26 @@ const faqs = [
           </tbody>
         </table>
       </div>
-      <h3>What is included</h3>
+            <h3 id="several">How much to change several radiators?</h3>
+      <p>If you have bought the radiators, we change them from £120 each. Change 4 or more on the same visit and every radiator is £100. These prices are for the same spot with no new pipework, including VAT.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table">
+          <thead><tr><th>Radiators</th><th>Price per radiator</th><th>Total, inc VAT</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Radiators"><strong>1</strong></td><td data-label="Price per radiator">£120</td><td data-label="Total inc VAT">£120</td></tr>
+            <tr><td data-label="Radiators"><strong>2</strong></td><td data-label="Price per radiator">£120</td><td data-label="Total inc VAT">£240</td></tr>
+            <tr><td data-label="Radiators"><strong>3</strong></td><td data-label="Price per radiator">£120</td><td data-label="Total inc VAT">£360</td></tr>
+            <tr><td data-label="Radiators"><strong>4</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£400</td></tr>
+            <tr><td data-label="Radiators"><strong>5</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£500</td></tr>
+            <tr><td data-label="Radiators"><strong>6</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£600</td></tr>
+            <tr><td data-label="Radiators"><strong>8</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£800</td></tr>
+            <tr><td data-label="Radiators"><strong>10</strong></td><td data-label="Price per radiator">£100</td><td data-label="Total inc VAT">£1,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Changing 3? Adding a fourth costs only £40 more, because the whole job drops to £100 a radiator.</p>
+
+<h3>What is included</h3>
       <ul class="sg-ticks">
         <li>The new radiator and all fittings (supply and fit jobs)</li>
         <li>Old radiator taken off and taken away</li>
@@ -121,7 +141,7 @@ const faqs = [
       <p class="brx-answer">Because the gas fire has gone. It used to heat the front room as well as the radiator. Now the radiator must do the job alone, and it is often too small.</p>
       <p>Many WA10 and WA9 terraces had a back boiler behind a gas fire. Swapping it for a combi is one of the most common upgrades in St Helens. But many installers fit the same size radiator in the front room. The result is a room that is colder after the upgrade than before.</p>
       <p>We check this on every back boiler job. We work out the heat the room now needs. If the radiator is too small, we tell you and price a bigger one. Often a larger double panel radiator under the window does the job.</p>
-      <div class="brx-note"><p><strong>Still have a back boiler?</strong> We take them out and fit a modern combi. See <a href="/boiler-installation-st-helens">boiler installation in St Helens</a>. We can also disconnect and cap the old gas fire safely.</p></div>
+      <div class="brx-note"><p><strong>Still have a back boiler?</strong> We take them out and fit a modern combi. We can also disconnect and cap the old gas fire safely.</p><a class="sg-linkcard" href="/boiler-installation-st-helens"><span><strong>Boiler installation in St Helens</strong><small>Five fixed-price combi boilers from £1,650</small></span><span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -204,7 +224,8 @@ const faqs = [
         </table>
       </div>
       <h3>Do you fit radiators for St Helens landlords?</h3>
-      <p>Yes, at the same fixed prices. Many WA10 terraces are rented. When a radiator fails, your tenant needs heat back fast. We fit the right size radiator and balance the system. You get a written record of the work for your files. Need your yearly gas check too? See our <a href="/gas-safety-certificate-st-helens">gas safety certificates in St Helens</a>, from £100.</p>
+      <p>Yes, at the same fixed prices. Many WA10 terraces are rented. When a radiator fails, your tenant needs heat back fast. We fit the right size radiator and balance the system. You get a written record of the work for your files. Need your yearly gas check too? We do gas safety certificates from £100.</p>
+      <a class="sg-linkcard" href="/gas-safety-certificate-st-helens"><span><strong>Gas safety certificates in St Helens</strong><small>Landlord certificate from £100</small></span><span aria-hidden="true">→</span></a>
       <p>Our heating engineers are part of our team led by James. All work on the heating circuit is done by our Gas Safe registered engineers. You can check any engineer on the <a href="https://www.gassaferegister.co.uk">Gas Safe Register</a>. We carry £2 million public liability insurance.</p>
     </div>
   </section>
