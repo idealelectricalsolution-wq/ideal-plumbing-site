@@ -45,3 +45,23 @@ export const boilers: Boiler[] = [
 export const BOILER_FROM = '£1,950';
 export const BOILER_TO = '£2,650';
 export const BOILER_COUNT = 'four';
+
+// Price changes used by the instant price calculator (same figures as the "What can change the price?" tables).
+export const BAXI_24_SAVING = 40;
+export const NEXT_SIZE_UP = 200;
+export const TANK_TO_COMBI = 695;
+export const MOVES = [
+  { id: 'same', label: 'Same place as the old one', add: 0 },
+  { id: 'room', label: 'Moved within the same room', add: 450 },
+  { id: 'floor', label: 'Moved to another room, same floor', add: 750 },
+  { id: 'up', label: 'Moved to another floor, the loft or the garage', add: 850 },
+];
+
+// Published "from" prices and extras from Liverpool installers' own websites, checked 20 Dec 2026.
+// Used, without naming anyone, in the "compare a cheaper quote" table.
+export const MARKET = {
+  fromLow: 1300, fromHigh: 1550,
+  filterLow: 75, filterHigh: 125,
+  smartLow: 150, smartHigh: 250,
+  checked: 'December 2026',
+};

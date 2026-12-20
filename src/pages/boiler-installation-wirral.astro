@@ -1,5 +1,7 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
+import BoilerCalculator from '../components/BoilerCalculator.astro';
+import QuoteCompare from '../components/QuoteCompare.astro';
 import { boilers as allBoilers, FITTING } from '../data/boilers';
 const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/boiler-installation-wirral';
@@ -64,7 +66,9 @@ const faqs = [
   ]}
   toc={[
     ['choose', 'Which boiler is right for me?'],
+    ['price-calculator', 'Work out your price'],
     ['split', 'Where does the money go?'],
+    ['compare', 'Is a cheaper quote cheaper?'],
     ['homes', 'Which boiler suits my Wirral home?'],
     ['landlords', 'Wirral landlords'],
     ['cost', 'What can change the price?'],
@@ -97,7 +101,15 @@ const faqs = [
   serviceDesc="Four fixed-price combi boilers from £1,950 to £2,650 fully fitted, fitted across every Wirral CH postcode by Gas Safe registered engineers. Free survey, written fixed price, up to 10-year manufacturer warranty."
   areaServed={['Birkenhead', 'Wallasey', 'Prenton', 'Moreton', 'Bebington', 'Hoylake', 'West Kirby', 'Heswall', 'Neston', 'Bromborough']}
 >
-  <section class="brx-sec brx-tint" id="choose">
+  <section class="brx-sec brx-tint" id="price-calculator">
+    <div class="brx-wrap">
+      <h2>Work out your new boiler price</h2>
+      <p class="brx-answer">Answer four questions to see your fixed, fully fitted price on the Wirral. These are the same prices we put in writing after the free survey.</p>
+      <BoilerCalculator />
+    </div>
+  </section>
+
+  <section class="brx-sec" id="choose">
     <div class="brx-wrap">
       <h2>Which boiler is right for you?</h2>
       <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-known brand. Here is a quick guide.</p>
@@ -125,7 +137,7 @@ const faqs = [
   </section>
 
 
-  <section class="brx-sec" id="split">
+  <section class="brx-sec brx-tint" id="split">
     <div class="brx-wrap">
       <h2>Where does your money go?</h2>
       <p class="brx-answer">Every price is two parts: the boiler, and the fitting. The fitting is £1,070 whichever boiler you choose, so the only thing that changes the price is the boiler.</p>
@@ -143,6 +155,15 @@ const faqs = [
       <p>The boiler part of our price is close to what the boiler alone costs at a UK merchant. When you compare Wirral boiler quotes, look at the fitting figure. A quote that looks cheap often leaves out the filter, the flush, the controls or the certificate, and adds them later.</p>
     </div>
   </section>
+
+  <section class="brx-sec" id="compare">
+    <div class="brx-wrap">
+      <h2>Is a cheaper boiler quote really cheaper?</h2>
+      <p class="brx-answer">Often not. Many installers advertise a new combi from about £1,300 to £1,550. Add the filter and smart control that those quotes often charge extra for, and the total is close to our £1,950, which includes both and more.</p>
+      <QuoteCompare />
+    </div>
+  </section>
+
 
   <section class="brx-sec brx-tint" id="homes">
     <div class="brx-wrap">

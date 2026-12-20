@@ -1,0 +1,51 @@
+---
+// "Is a cheaper quote really cheaper?" table. Market figures are other Liverpool installers'
+// published prices (see MARKET in data/boilers.ts). Nobody is named.
+import { boilers, MARKET } from '../data/boilers';
+const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
+const cheapest = boilers[0];
+const lo = MARKET.fromLow + MARKET.filterLow + MARKET.smartLow;
+const hi = MARKET.fromHigh + MARKET.filterHigh + MARKET.smartHigh;
+const rows: [string, string, string][] = [
+  ['Combi boiler, fitted', `from ${gbp(MARKET.fromLow)} to ${gbp(MARKET.fromHigh)}, often an entry-level model`, `${cheapest.price} for a ${cheapest.short}`],
+  ['Magnetic filter', `often extra, ${gbp(MARKET.filterLow)} to ${gbp(MARKET.filterHigh)}`, 'Included'],
+  ['Smart control', `often extra, ${gbp(MARKET.smartLow)} to ${gbp(MARKET.smartHigh)}`, 'Included'],
+  ['Full system flush and inhibitor', 'Check: sometimes "where required"', 'Included'],
+  ['Carbon monoxide alarm', 'Check the quote', 'Included'],
+  ['Gas safety certificate', 'Check the quote', 'Included'],
+  ['Old boiler taken away', 'Usually included', 'Included'],
+  ['Manufacturer warranty', 'Often 2 to 5 years on entry-level boilers', '5 to 10 years'],
+];
+---
+<div class="qc-wrap">
+  <table class="qc">
+    <thead><tr><th>What you need</th><th>A typical "from" price</th><th>Our price</th></tr></thead>
+    <tbody>
+      {rows.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-label='A typical "from" price'>{b}</td><td data-label="Our price" class={c === 'Included' ? 'qc-yes' : 'qc-us'}>{c === 'Included' ? '✓ Included' : c}</td></tr>)}
+      <tr class="qc-total"><th scope="row">Total</th><td data-label='A typical "from" price'>about {gbp(lo)} to {gbp(hi)}, before the flush, alarm and certificate</td><td data-label="Our price">{cheapest.price} to {boilers[boilers.length - 1].price}, all included</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="qc-src">"From" prices and extras are taken from Liverpool installers' own websites, checked {MARKET.checked}. Every installer is different, so always ask what a quote includes.</p>
+
+<style>
+  .qc-wrap { margin: 1rem 0 0.5rem; }
+  .qc { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(15,23,42,.08); }
+  .qc thead th { background: var(--navy, #1e3a5f); color: #fff; text-align: left; padding: 0.75rem 1rem; font-size: 0.9rem; }
+  .qc tbody th { text-align: left; color: var(--navy, #1e3a5f); font-weight: 800; }
+  .qc td, .qc tbody th { padding: 0.75rem 1rem; border-top: 1px solid #e2e8f0; font-size: 1rem; vertical-align: top; line-height: 1.45; }
+  .qc td:nth-child(2) { color: #475569; }
+  .qc-yes { color: #15803d; font-weight: 800; white-space: nowrap; }
+  .qc-us { color: #c2410c; font-weight: 800; }
+  .qc-total th, .qc-total td { background: #fff7ed; font-weight: 800; color: var(--navy, #1e3a5f) !important; }
+  .qc-total td:last-child { color: #c2410c !important; }
+  .qc-src { font-size: 0.9rem !important; color: #475569 !important; margin-top: 0.6rem !important; }
+  @media (max-width: 639px) {
+    .qc thead { display: none; }
+    .qc, .qc tbody, .qc tr, .qc th, .qc td { display: block; width: 100%; }
+    .qc tr { border-top: 1px solid #e2e8f0; padding: 0.6rem 0.9rem; }
+    .qc tbody th, .qc td { border: 0; padding: 0.15rem 0; }
+    .qc td::before { content: attr(data-label) ": "; font-weight: 700; color: #64748b; }
+    .qc-total { background: #fff7ed; }
+  }
+</style>

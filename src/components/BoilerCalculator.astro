@@ -1,0 +1,135 @@
+---
+// Instant fixed-price calculator for a new combi boiler. Works without JavaScript
+// (shows the default answer); JavaScript updates the price as options change.
+import { boilers, BAXI_24_SAVING, NEXT_SIZE_UP, TANK_TO_COMBI, MOVES } from '../data/boilers';
+interface Props { phone?: string; tel?: string }
+const { phone = '0151 558 0334', tel = 'tel:01515580334' } = Astro.props;
+const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
+const def = boilers.find((b) => b.popular) ?? boilers[0];
+const data = { boilers: boilers.map((b) => ({ id: b.id, name: b.name, price: b.priceNum, size: b.size, warranty: b.warranty })), BAXI_24_SAVING, NEXT_SIZE_UP, TANK_TO_COMBI, MOVES };
+---
+<form class="bq" id="boiler-calc" onsubmit="return false" aria-label="New boiler price calculator">
+  <fieldset class="bq-q">
+    <legend><span class="bq-n">1</span> Which boiler?</legend>
+    <div class="bq-opts bq-opts-4">
+      {boilers.map((b) => (
+        <label class="bq-opt">
+          <input type="radio" name="boiler" value={b.id} checked={b.id === def.id} />
+          <span><strong>{b.short}</strong><small>{b.price} · {b.warranty}</small></span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <fieldset class="bq-q">
+    <legend><span class="bq-n">2</span> What size?</legend>
+    <div class="bq-opts">
+      <label class="bq-opt"><input type="radio" name="size" value="std" checked /><span><strong>Standard size</strong><small data-size-std>{def.size}. Right for most homes</small></span></label>
+      <label class="bq-opt" data-size-alt><input type="radio" name="size" value="alt" /><span><strong data-size-alt-h>Next size up</strong><small data-size-alt-t>For bigger homes, +{gbp(NEXT_SIZE_UP)}</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="bq-q">
+    <legend><span class="bq-n">3</span> Where will the new boiler go?</legend>
+    <div class="bq-opts">
+      {MOVES.map((m, i) => (
+        <label class="bq-opt"><input type="radio" name="move" value={m.id} checked={i === 0} /><span><strong>{m.label}</strong><small>{m.add ? '+' + gbp(m.add) : 'No extra cost'}</small></span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <fieldset class="bq-q">
+    <legend><span class="bq-n">4</span> What do you have now?</legend>
+    <div class="bq-opts">
+      <label class="bq-opt"><input type="radio" name="now" value="combi" checked /><span><strong>A combi boiler</strong><small>No hot water tank. No extra cost</small></span></label>
+      <label class="bq-opt"><input type="radio" name="now" value="tank" /><span><strong>A boiler with a hot water tank</strong><small>Regular or system boiler, changed to a combi. +{gbp(TANK_TO_COMBI)}</small></span></label>
+      <label class="bq-opt"><input type="radio" name="now" value="back" /><span><strong>A back boiler behind a fire</strong><small>Removal priced at the free survey</small></span></label>
+      <label class="bq-opt"><input type="radio" name="now" value="unsure" /><span><strong>Not sure</strong><small>We check at the free survey</small></span></label>
+    </div>
+  </fieldset>
+
+  <div class="bq-result" aria-live="polite">
+    <p class="bq-r-h">Your fixed price</p>
+    <p class="bq-total"><span data-total>{gbp(def.priceNum)}</span><small>fully fitted, including VAT</small></p>
+    <ul class="bq-lines" data-lines>
+      <li><span>{def.name}, {def.size}</span><span>{def.price}</span></li>
+    </ul>
+    <p class="bq-note" data-note>Includes the flue and fittings, smart control, magnetic filter, full system flush and inhibitor, carbon monoxide alarm, old boiler taken away, and a gas safety certificate. We confirm it in writing after a free survey.</p>
+    <p class="bq-ref">When you call, tell us: <strong data-ref>{def.short}, standard size, same place, combi now</strong></p>
+    <div class="bq-ctas">
+      <a href={tel} class="bq-btn">Call {phone}</a>
+      <a href="/get-started" class="bq-btn bq-btn-2">Book a free survey</a>
+    </div>
+  </div>
+</form>
+
+<script is:inline define:vars={{ data }}>
+(function () {
+  var f = document.getElementById('boiler-calc'); if (!f) return;
+  var gbp = function (n) { return '£' + n.toLocaleString('en-GB'); };
+  var q = function (s) { return f.querySelector(s); };
+  function val(n) { var el = f.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; }
+  function run() {
+    var b = data.boilers.filter(function (x) { return x.id === val('boiler'); })[0] || data.boilers[0];
+    var isBaxi = b.id === 'pk-landlord';
+    q('[data-size-std]').textContent = isBaxi ? '30kW. Right for most homes' : b.size + '. Right for most homes';
+    q('[data-size-alt-h]').textContent = isBaxi ? 'Smaller 24kW' : 'Next size up';
+    q('[data-size-alt-t]').textContent = isBaxi ? 'For flats and small homes, ' + gbp(data.BAXI_24_SAVING) + ' less' : 'For bigger homes, +' + gbp(data.NEXT_SIZE_UP);
+    var lines = [[b.name + (isBaxi ? (val('size') === 'alt' ? ', 24kW' : ', 30kW') : ''), b.price]];
+    var total = b.price;
+    if (val('size') === 'alt') {
+      var d = isBaxi ? -data.BAXI_24_SAVING : data.NEXT_SIZE_UP;
+      total += d; lines.push([isBaxi ? 'Smaller 24kW model' : 'Next size up', d]);
+    }
+    var m = data.MOVES.filter(function (x) { return x.id === val('move'); })[0];
+    if (m && m.add) { total += m.add; lines.push([m.label, m.add]); }
+    var now = val('now'), survey = false;
+    if (now === 'tank') { total += data.TANK_TO_COMBI; lines.push(['Change a tank system to a combi', data.TANK_TO_COMBI]); }
+    if (now === 'back') { survey = true; lines.push(['Back boiler removal', 'at survey']); }
+    if (now === 'unsure') { survey = true; lines.push(['Your current system', 'at survey']); }
+    q('[data-total]').textContent = (survey ? 'From ' : '') + gbp(total);
+    q('[data-lines]').innerHTML = lines.map(function (l, i) {
+      var v = typeof l[1] === 'number' ? (i === 0 ? gbp(l[1]) : (l[1] < 0 ? '−' + gbp(-l[1]) : '+' + gbp(l[1]))) : l[1];
+      return '<li><span>' + l[0] + '</span><span>' + v + '</span></li>';
+    }).join('');
+    var sizeTxt = val('size') === 'alt' ? (isBaxi ? '24kW' : 'next size up') : 'standard size';
+    var moveTxt = { same: 'same place', room: 'same room', floor: 'another room', up: 'another floor' }[val('move')];
+    var nowTxt = { combi: 'combi now', tank: 'tank system now', back: 'back boiler now', unsure: 'not sure what I have' }[now];
+    q('[data-ref]').textContent = b.name.replace(' Combi', '') + ', ' + sizeTxt + ', ' + moveTxt + ', ' + nowTxt;
+  }
+  f.addEventListener('change', run); run();
+})();
+</script>
+
+<style>
+  .bq { display: grid; gap: 1rem; margin: 1.25rem 0 0.5rem; }
+  .bq-q { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .bq-q legend { display: flex; align-items: center; gap: 0.55rem; font-weight: 900; font-size: 1.1rem; color: var(--navy, #1e3a5f); margin: 0 0 0.6rem; padding: 0; }
+  .bq-n { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #c2410c; color: #fff; font-size: 0.95rem; }
+  .bq-opts { display: grid; gap: 0.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .bq-opts { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .bq-opts-4 { grid-template-columns: repeat(4, 1fr); } }
+  .bq-opt { position: relative; display: block; cursor: pointer; }
+  .bq-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .bq-opt > span { display: block; height: 100%; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 0.7rem 0.9rem; transition: border-color .15s, background .15s; }
+  .bq-opt strong { display: block; color: var(--navy, #1e3a5f); font-size: 1rem; line-height: 1.3; }
+  .bq-opt small { display: block; color: #475569; font-size: 0.88rem; font-weight: 600; margin-top: 0.15rem; line-height: 1.4; }
+  .bq-opt input:checked + span { border-color: #c2410c; background: #fff7ed; box-shadow: inset 0 0 0 1px #c2410c; }
+  .bq-opt input:focus-visible + span { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  .bq-result { background: var(--navy, #1e3a5f); color: #fff; border-radius: 16px; padding: 1.35rem 1.4rem; }
+  .bq-result p, .bq-result li { color: #fff !important; }
+  .bq-r-h { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 0.85rem !important; margin: 0 0 0.2rem !important; opacity: .85; }
+  .bq-total { margin: 0 0 0.75rem !important; }
+  .bq-total span { display: block; font: 900 clamp(2.6rem, 9vw, 3.4rem)/1 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; color: #fdba74; }
+  .bq-total small { font-size: 0.95rem; font-weight: 700; }
+  .bq-lines { list-style: none; margin: 0 0 0.9rem; padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .bq-lines :global(li) { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,.2); font-size: 1rem !important; margin: 0 !important; color: #fff !important; }
+  .bq-lines :global(li span:last-child) { font-weight: 800; white-space: nowrap; }
+  .bq-note { font-size: 0.95rem !important; line-height: 1.55 !important; opacity: .92; }
+  .bq-ref { font-size: 0.95rem !important; background: rgba(255,255,255,.1); border-radius: 10px; padding: 0.6rem 0.8rem; }
+  .bq-ref strong { color: #fdba74; }
+  .bq-ctas { display: grid; gap: 0.6rem; }
+  @media (min-width: 560px) { .bq-ctas { grid-template-columns: 1fr 1fr; } }
+  .bq-btn { display: block; text-align: center; background: #c2410c; color: #fff !important; font-weight: 800; text-decoration: none !important; border-radius: 10px; padding: 0.85rem 1rem; }
+  .bq-btn-2 { background: #fff; color: var(--navy, #1e3a5f) !important; }
+</style>

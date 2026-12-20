@@ -1,5 +1,7 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
+import BoilerCalculator from '../components/BoilerCalculator.astro';
+import QuoteCompare from '../components/QuoteCompare.astro';
 import { boilers as allBoilers, FITTING } from '../data/boilers';
 const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/boiler-installation-formby';
@@ -71,7 +73,9 @@ const faqs = [
   ]}
   toc={[
     ['choose', 'Which boiler is right for me?'],
+    ['price-calculator', 'Work out your price'],
     ['split', 'Where does the money go?'],
+    ['compare', 'Is a cheaper quote cheaper?'],
     ['system', 'Combi or system boiler?'],
     ['unvented', 'Unvented cylinders and G3'],
     ['landlords', 'Landlords'],
@@ -104,7 +108,15 @@ const faqs = [
   serviceDesc="Four fixed-price combi boilers from £1,950 to £2,650 fully fitted, plus system boilers and unvented cylinders by G3 qualified engineers, across Formby and the Sefton coast. Free survey and written fixed price."
   areaServed={['Formby', 'Freshfield', 'Little Altcar', 'Hightown', 'Ince Blundell', 'Ainsdale', 'Woodvale', 'Crosby', 'Maghull']}
 >
-  <section class="brx-sec brx-tint" id="choose">
+  <section class="brx-sec brx-tint" id="price-calculator">
+    <div class="brx-wrap">
+      <h2>Work out your new boiler price</h2>
+      <p class="brx-answer">Answer four questions to see your fixed, fully fitted price in Formby. These are the same prices we put in writing after the free survey.</p>
+      <BoilerCalculator />
+    </div>
+  </section>
+
+  <section class="brx-sec" id="choose">
     <div class="brx-wrap">
       <h2>Which boiler is right for you?</h2>
       <p class="brx-answer">Paying more buys three things: more years of warranty, more hot water, and a better-known brand or design. Here is a quick guide.</p>
@@ -129,7 +141,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="split">
+  <section class="brx-sec brx-tint" id="split">
     <div class="brx-wrap">
       <h2>Where does your money go?</h2>
       <p class="brx-answer">Every price is two parts: the boiler, and the fitting. The fitting is £1,070 whichever boiler you choose, so the only thing that changes the price is the boiler.</p>
@@ -147,6 +159,15 @@ const faqs = [
       <p>The boiler part of our price is close to what the boiler alone costs at a UK merchant. When you compare boiler quotes, look at the fitting figure. A quote that looks cheap often leaves out the filter, the flush, the controls or the certificate, and adds them later.</p>
     </div>
   </section>
+
+  <section class="brx-sec" id="compare">
+    <div class="brx-wrap">
+      <h2>Is a cheaper boiler quote really cheaper?</h2>
+      <p class="brx-answer">Often not. Many installers advertise a new combi from about £1,300 to £1,550. Add the filter and smart control that those quotes often charge extra for, and the total is close to our £1,950, which includes both and more.</p>
+      <QuoteCompare />
+    </div>
+  </section>
+
 
 
   <section class="brx-sec brx-tint" id="system">
