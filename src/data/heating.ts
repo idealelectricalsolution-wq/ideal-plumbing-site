@@ -1,5 +1,5 @@
 // Full central heating system prices. One source for the calculator, the extras table and the page copy.
-// Base prices are the price book bands (27 Nov 2026, owner gave full pricing control), all inc VAT.
+// Base prices are the price book bands, all inc VAT. Owner confirmed every figure in this file on 20 Dec 2026.
 // Every band includes a Baxi 430 combi as standard; other boilers are priced as the difference between
 // the fixed boiler packages in boilers.ts, so the two pages always agree.
 import { boilers } from './boilers';
