@@ -89,6 +89,7 @@ const toc = [
   ['type', 'Combi, system or regular?'],
   ['size', 'What size boiler?'],
   ['brands', 'Brands and warranties'],
+  ['survey', 'What the survey checks'],
   ['install-day', 'What happens on the day?'],
   ['older-homes', 'Older Liverpool homes'],
   ['rules', 'The rules'],
@@ -361,7 +362,8 @@ const schemaCrumbs = {
         <li><strong>Get it in writing.</strong> A written fixed price protects you if anything changes on the day.</li>
         <li><strong>Plan ahead if you can.</strong> Replacing an old boiler before it fails means you choose the date, rather than going without heating in the middle of winter.</li>
       </ul>
-      <div class="brx-cta">
+      <a class="sg-linkcard" href="/new-boiler-cost-liverpool"><span><strong>New boiler cost in Liverpool: the full guide</strong><small>Costs by job, by boiler and by type of home</small></span><span aria-hidden="true">→</span></a>
+      <div class="brx-cta" style="margin-top:1rem;">
         <p><strong>Want an exact price?</strong> The survey is free and there is no obligation.</p>
         <a href={TEL} class="brx-btn">Call {PHONE}</a>
       </div>
@@ -428,8 +430,25 @@ const schemaCrumbs = {
     </div>
   </section>
 
+  <!-- SURVEY -->
+  <section class="brx-sec" id="survey">
+    <div class="brx-wrap">
+      <h2>What does the free boiler survey check?</h2>
+      <p class="brx-answer">The survey takes about 45 minutes. It checks the things that decide whether a boiler will work well in your home, not just whether it fits on the wall.</p>
+      <div class="brx-parts">
+        <div class="brx-part"><h3>Your gas supply</h3><p>A combi burns a lot of gas when it heats water. We check the pipe size from the meter and the gas pressure at the boiler. Older homes often have a 15mm pipe that is too small over a long run, and it needs upgrading.</p></div>
+        <div class="brx-part"><h3>Your mains water</h3><p>A combi can only give as much hot water as the mains supplies. We measure the flow at the kitchen tap. Some older terraces still have narrow or lead mains pipes, which limits a combi.</p></div>
+        <div class="brx-part"><h3>Where the flue can go</h3><p>The flue has to be set distances from windows, doors, gutters and boundaries. We check the route before quoting, so there are no surprises on the day.</p></div>
+        <div class="brx-part"><h3>The condensate pipe</h3><p>Modern boilers drain water away through a plastic pipe. We run it to an inside drain where we can. Outside runs use a wider, insulated pipe so it is less likely to freeze.</p></div>
+        <div class="brx-part"><h3>How you use hot water</h3><p>How many bathrooms, showers and baths you have, and how many are used at once. This decides the size, and whether a combi or a system boiler suits you better.</p></div>
+        <div class="brx-part"><h3>The state of your system</h3><p>We look at your radiators, valves and pipework, and how much sludge is in the system. That tells us whether a standard flush is enough or a power flush is needed.</p></div>
+      </div>
+      <p style="margin-top:1rem;">You then get a written fixed price, naming the boiler model, its size and everything included.</p>
+    </div>
+  </section>
+
   <!-- INSTALL DAY -->
-  <section class="brx-sec" id="install-day">
+  <section class="brx-sec brx-tint" id="install-day">
     <div class="brx-wrap">
       <h2>What happens when you book a new boiler?</h2>
       <ol class="bi-steps">
@@ -443,21 +462,37 @@ const schemaCrumbs = {
   </section>
 
   <!-- OLDER HOMES -->
-  <section class="brx-sec brx-tint" id="older-homes">
+  <section class="brx-sec" id="older-homes">
     <div class="brx-wrap">
       <h2>What if you live in an older Liverpool house?</h2>
       <p class="brx-answer">Many Liverpool homes are Victorian, Edwardian or 1930s, and their heating has often been changed several times. That is fine, but it needs checking first.</p>
-      <ul class="brx-list">
-        <li><strong>Back boilers</strong> behind a gas fire are still found in older terraces. They are taken out and replaced with a wall-mounted boiler, and the fireplace is made good or capped.</li>
-        <li><strong>Gravity-fed systems</strong> with tanks in the loft can be kept with a new regular boiler, or converted to a combi or system boiler if the water pressure allows.</li>
-        <li><strong>Old pipework and radiators</strong> often hold years of sludge. They are flushed before the new boiler goes on, or <a href="/power-flushing-liverpool">power flushed</a> if they are badly blocked.</li>
-        <li><strong>Condensate pipes</strong> that run outside can freeze in a cold snap and stop the boiler. We route and insulate them to reduce the risk.</li>
-      </ul>
+      <div class="brx-table-wrap">
+        <table class="brx-table stk bi-size">
+          <thead><tr><th>Type of home</th><th>What we often find</th><th>What we usually fit</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Type of home"><strong>Victorian and Edwardian terraces</strong><br />Anfield, Walton, Kensington, Wavertree, Toxteth</td><td data-label="What we often find">A back boiler behind a gas fire, or an old combi in the back kitchen. Small gas pipes and older mains.</td><td data-label="What we usually fit"><strong>A combi, from £1,650.</strong> Back boilers are removed and priced at the survey.</td></tr>
+            <tr><td data-label="Type of home"><strong>1930s semis</strong><br />Allerton, Childwall, West Derby, Old Swan</td><td data-label="What we often find">A regular boiler with tanks in the loft and a hot water cylinder.</td><td data-label="What we usually fit"><strong>A combi, +£695</strong> to take out the tanks and cylinder. Or a new regular boiler, priced at the survey.</td></tr>
+            <tr><td data-label="Type of home"><strong>Large Victorian houses</strong><br />Sefton Park, Aigburth, Mossley Hill, Princes Park</td><td data-label="What we often find">Two or more bathrooms, or the house split into flats with a boiler each.</td><td data-label="What we usually fit"><strong>A system boiler with a cylinder</strong> for big family homes, or a combi in each flat.</td></tr>
+            <tr><td data-label="Type of home"><strong>Post-war and council-built homes</strong><br />Norris Green, Croxteth, Speke</td><td data-label="What we often find">Older combis or regular boilers, often moved or changed over the years.</td><td data-label="What we usually fit"><strong>A combi, from £1,650.</strong> Most are a straight swap.</td></tr>
+            <tr><td data-label="Type of home"><strong>City centre flats</strong><br />L1, L2, L3</td><td data-label="What we often find">Small combis, sometimes with long or shared flues.</td><td data-label="What we usually fit"><strong>A compact combi.</strong> We check the flue rules for the building before quoting.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Back boilers</h3>
+      <p>Back boilers behind a gas fire are still found in older terraces. We take out the fire and the back boiler, cap the gas, make the fireplace safe, and fit a wall-mounted combi with its own flue, often in the kitchen. It usually takes 2 to 3 days.</p>
+      <h3>Loft tanks and cylinders</h3>
+      <p>Gravity-fed systems with tanks in the loft can keep a new regular boiler, or be changed to a combi if the mains water is strong enough. Changing to a combi frees up the airing cupboard and the loft, and you get hot water straight from the mains.</p>
+      <h3>Narrow back entries and flues</h3>
+      <p>In many terraces the only outside wall for the flue faces a narrow back entry, or jigger. The flue cannot blow steam straight at a neighbour's wall or window, so we may fit a plume kit to send it upwards. A flue less than 2 metres above a path also needs a guard.</p>
+      <h3>Conservation areas and listed homes</h3>
+      <p>Liverpool has many conservation areas, including Rodney Street, Canning Street and Sefton Park. If your home is listed, a new flue needs listed building consent. Some conservation areas have extra rules for the front of a house, so we route flues to the side or rear where we can, and tell you at the survey if you need to check with the council.</p>
+      <h3>Old pipes, radiators and frozen condensate</h3>
+      <p>Old pipework and radiators often hold years of sludge. They are flushed before the new boiler goes on, or <a href="/power-flushing-liverpool">power flushed</a> if they are badly blocked. Condensate pipes that run outside can freeze in a cold snap and stop the boiler, so we route them inside where we can and insulate any outside run.</p>
     </div>
   </section>
 
   <!-- RULES -->
-  <section class="brx-sec" id="rules">
+  <section class="brx-sec brx-tint" id="rules">
     <div class="brx-wrap">
       <h2>What are the rules for fitting a new boiler?</h2>
       <div class="brx-two">
@@ -482,7 +517,7 @@ const schemaCrumbs = {
   </section>
 
   <!-- QUICK ANSWERS (visible, not dropdowns) -->
-  <section class="brx-sec brx-tint" id="answers">
+  <section class="brx-sec" id="answers">
     <div class="brx-wrap">
       <h2>Quick answers about new boilers</h2>
       <div class="bi-answers">
@@ -494,7 +529,7 @@ const schemaCrumbs = {
   </section>
 
   <!-- REVIEWS -->
-  <section class="brx-sec" id="reviews">
+  <section class="brx-sec brx-tint" id="reviews">
     <div class="brx-wrap">
       <h2>What do customers say about James and the team?</h2>
       <p class="brx-rating"><strong>5.0</strong> <span aria-hidden="true">★★★★★</span> from 53 Google reviews</p>
@@ -508,7 +543,7 @@ const schemaCrumbs = {
   </section>
 
   <!-- AREAS -->
-  <section class="brx-sec brx-tint" id="areas">
+  <section class="brx-sec" id="areas">
     <div class="brx-wrap">
       <h2>Do you fit boilers in my area?</h2>
       <p>Yes. We fit new boilers in every Liverpool postcode from L1 to L40. That includes Allerton, Aigburth, Anfield, Childwall, Garston, Old Swan, Walton, Wavertree, West Derby and Woolton. We also cover Kirkby, Huyton, Bootle, Crosby, Maghull, Southport, the Wirral, Formby and St Helens. Our base is in Kirkby, L32.</p>
@@ -521,7 +556,7 @@ const schemaCrumbs = {
   </section>
 
   <!-- RELATED -->
-  <section class="brx-sec" id="related">
+  <section class="brx-sec brx-tint" id="related">
     <div class="brx-wrap">
       <h2>Related heating services</h2>
       <ul class="brx-jump">

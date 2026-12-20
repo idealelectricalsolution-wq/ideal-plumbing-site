@@ -1,0 +1,432 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BoilerCalculator from '../components/BoilerCalculator.astro';
+import QuoteCompare from '../components/QuoteCompare.astro';
+import { boilers, FITTING, BOILER_FROM, BOILER_TO, TANK_TO_COMBI, NEXT_SIZE_UP, MOVES, MARKET } from '../data/boilers';
+const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
+
+// Cost guide for "new boiler cost liverpool" searches. The sales page is /boiler-installation-liverpool;
+// this page explains costs and links there. All our prices come from src/data/boilers.ts.
+const URL_ = 'https://liverpoolemergencyplumber.co.uk/new-boiler-cost-liverpool';
+const TEL = 'tel:01515580334';
+const PHONE = '0151 558 0334';
+const UPDATED = '21 December 2026';
+const lo = boilers[0].priceNum, hi = boilers[boilers.length - 1].priceNum;
+const yrs = (w: string) => parseInt(w.replace(/\D+/g, ''), 10);
+
+const jobs: [string, string, string][] = [
+  ['Like-for-like combi swap, same place', `${gbp(lo)} to ${gbp(hi)}`, 'Most jobs. Usually done in one day.'],
+  ['Combi swap, next size up', `${gbp(boilers[2].priceNum + NEXT_SIZE_UP)} to ${gbp(hi + NEXT_SIZE_UP)}`, `+${gbp(NEXT_SIZE_UP)} on the Ideal, Worcester and Vaillant. The Easicom is 24kW only.`],
+  ['Combi swap, boiler moved in the same room', `${gbp(lo + MOVES[1].add)} to ${gbp(hi + MOVES[1].add)}`, `+${gbp(MOVES[1].add)}`],
+  ['Combi swap, boiler moved to another room', `${gbp(lo + MOVES[2].add)} to ${gbp(hi + MOVES[2].add)}`, `+${gbp(MOVES[2].add)} on the same floor`],
+  ['Combi swap, boiler moved upstairs, to the loft or garage', `${gbp(lo + MOVES[3].add)} to ${gbp(hi + MOVES[3].add)}`, `+${gbp(MOVES[3].add)}`],
+  ['Tank system (regular or system boiler) changed to a combi', `${gbp(lo + TANK_TO_COMBI)} to ${gbp(hi + TANK_TO_COMBI)}`, `+${gbp(TANK_TO_COMBI)}. Loft tanks and cylinder taken out. Usually 2 days.`],
+  ['Back boiler changed to a combi', `From ${gbp(lo)}, plus removal`, 'Removal of the back boiler and fire is priced at the free survey. Usually 2 to 3 days.'],
+  ['New system or regular boiler', 'Priced at the free survey', 'For homes with two or more bathrooms used at once, or a cylinder you want to keep.'],
+];
+
+const homes: [string, string, string][] = [
+  ['Flat or 1 to 2 bed terrace, one bathroom', 'Glow-worm Easicom 3 24kW or Baxi 430', `${gbp(boilers[0].priceNum)} to ${gbp(boilers[1].priceNum)}`],
+  ['3 bed semi or terrace, one bathroom', 'Baxi 430 30kW, Ideal Logic Max or Worcester Bosch 4000', `${gbp(boilers[1].priceNum)} to ${gbp(boilers[3].priceNum)}`],
+  ['3 to 4 bed with a bath and a separate shower', 'Vaillant ecoTEC plus, or a bigger Ideal or Worcester', `${gbp(hi)} to ${gbp(hi + NEXT_SIZE_UP)}`],
+  ['Two or more bathrooms used at once', 'System boiler with a hot water cylinder', 'Priced at the free survey'],
+];
+
+const answers = [
+  { q: 'How much is a new combi boiler in Liverpool?', a: `With us, ${BOILER_FROM} to ${BOILER_TO} fully fitted, including VAT, for a like-for-like combi swap. Across Liverpool, installers publish prices from about ${gbp(MARKET.fromLow)} to about £3,000, depending on the boiler and what they include.` },
+  { q: 'Why do boiler quotes vary so much?', a: `Mostly because of the boiler brand and what is included. A low "from" price is often an entry-level boiler with the filter, smart control or certificate added later. Compare the boiler model, its warranty, and the list of what is included.` },
+  { q: 'How much does it cost to change a back boiler to a combi?', a: `With us, the new combi is ${BOILER_FROM} to ${BOILER_TO} fitted. Taking out the back boiler and gas fire, and making the fireplace safe, is priced at the free survey because every fireplace is different. The job usually takes 2 to 3 days.` },
+  { q: 'How much does it cost to move a boiler?', a: `On top of the boiler price: ${gbp(MOVES[1].add)} within the same room, ${gbp(MOVES[2].add)} to another room on the same floor, or ${gbp(MOVES[3].add)} to another floor, the loft or the garage.` },
+  { q: 'Is it cheaper to repair my old boiler?', a: 'Often, yes, if the boiler is under about 10 years old and one part has failed. A repair visit is £120 for the first hour. If an older boiler needs a major part, such as a heat exchanger, a new boiler is usually better value.' },
+  { q: 'Do your prices include VAT?', a: 'Yes. Every price on this page includes VAT, the fitting, and a gas safety certificate.' },
+  { q: 'Do you offer finance?', a: 'No. You get one fixed price, agreed in writing after a free survey, before any work starts.' },
+  { q: 'Can I get a free boiler?', a: 'Some households on certain benefits may qualify through the government ECO4 scheme. We do not install under ECO4. The Boiler Upgrade Scheme only pays towards heat pumps and biomass boilers, not gas boilers.' },
+];
+
+const toc = [
+  ['calculator', 'Work out your price'],
+  ['by-job', 'Cost by type of job'],
+  ['by-boiler', 'Cost by boiler'],
+  ['by-home', 'Cost by type of home'],
+  ['split', 'Where the money goes'],
+  ['compare', 'Cheap quotes compared'],
+  ['after', 'Costs after the install'],
+  ['save', 'How to keep the cost down'],
+  ['answers', 'Quick answers'],
+];
+
+const schemaArticle = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: 'New Boiler Cost in Liverpool: Real Fitted Prices',
+  description: `What a new boiler costs in Liverpool, fully fitted: ${BOILER_FROM} to ${BOILER_TO} for a combi swap, with fixed prices for moving the boiler, tank conversions and back boilers.`,
+  author: { '@type': 'Organization', name: 'Liverpool Emergency Plumber', url: 'https://liverpoolemergencyplumber.co.uk' },
+  publisher: { '@type': 'Organization', name: 'Liverpool Emergency Plumber', logo: { '@type': 'ImageObject', url: 'https://liverpoolemergencyplumber.co.uk/ideal-plumbing-logo.png' } },
+  datePublished: '2026-12-21', dateModified: '2026-12-21',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': URL_ },
+};
+const schemaFaq = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: answers.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const schemaCrumbs = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://liverpoolemergencyplumber.co.uk' },
+    { '@type': 'ListItem', position: 2, name: 'Boiler installation', item: 'https://liverpoolemergencyplumber.co.uk/boiler-installation-liverpool' },
+    { '@type': 'ListItem', position: 3, name: 'New boiler cost', item: URL_ },
+  ],
+};
+---
+
+<BaseLayout
+  title={`New Boiler Cost Liverpool | ${BOILER_FROM} to ${BOILER_TO} Fitted (2027)`}
+  description={`What a new boiler costs in Liverpool, fully fitted and including VAT: ${BOILER_FROM} to ${BOILER_TO} for a combi. Fixed prices for moving the boiler, tank to combi and back boilers.`}
+  canonical={URL_}
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schemaArticle)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schemaFaq)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schemaCrumbs)} />
+
+  <section class="page-hero" id="hero">
+    <div class="container">
+      <div class="page-hero-badge"><span class="badge-dot"></span>Prices updated {UPDATED}</div>
+      <h1>How Much Does a New Boiler Cost in Liverpool?</h1>
+      <p class="page-hero-sub">A new combi boiler in Liverpool costs {BOILER_FROM} to {BOILER_TO} with us, fully fitted and including VAT. Moving the boiler, changing a tank system to a combi, or taking out a back boiler adds to that. Every price is below, so you can work out yours before anyone visits.</p>
+      <div class="bi-stats">
+        <div class="br-stat"><div class="br-stat-n">{BOILER_FROM}</div><div class="br-stat-l">Combi, fully fitted, from</div></div>
+        <div class="br-stat"><div class="br-stat-n">{gbp(FITTING)}</div><div class="br-stat-l">Fitting, on every boiler</div></div>
+      </div>
+      <div class="bi-ctas">
+        <a href="#calculator" class="btn btn-orange btn-lg btn-full">Work out your price</a>
+        <a href={TEL} class="btn btn-lg btn-full bi-btn-navy">CALL {PHONE}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="brx">
+
+  <section class="brx-sec" id="summary">
+    <div class="brx-wrap">
+      <div class="brx-facts">
+        <p class="brx-facts-h">New boiler cost in Liverpool, in short</p>
+        <dl>
+          <div><dt>Combi swap</dt><dd>{BOILER_FROM} to {BOILER_TO} fully fitted, including VAT</dd></div>
+          <div><dt>Liverpool range</dt><dd>Installers publish prices from about {gbp(MARKET.fromLow)} to about £3,000 ({MARKET.checked})</dd></div>
+          <div><dt>Biggest factor</dt><dd>The boiler. Our fitting is {gbp(FITTING)} whichever boiler you choose</dd></div>
+          <div><dt>Extras</dt><dd>Move the boiler +{gbp(MOVES[1].add)} to +{gbp(MOVES[3].add)}. Tank system to combi +{gbp(TANK_TO_COMBI)}</dd></div>
+          <div><dt>Included</dt><dd>Flue, smart control, magnetic filter, system flush, inhibitor, CO alarm, old boiler removed, gas safety certificate</dd></div>
+          <div><dt>Time</dt><dd>One day for a like-for-like combi swap, 2 to 3 days for conversions</dd></div>
+        </dl>
+      </div>
+      <nav class="brx-toc" aria-label="On this page">
+        <p class="brx-toc-h">On this page</p>
+        <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="calculator">
+    <div class="brx-wrap">
+      <h2>Work out your new boiler price</h2>
+      <p class="brx-answer">Answer four questions for your fixed, fully fitted price. These are the prices we put in writing after the free survey.</p>
+      <BoilerCalculator />
+    </div>
+  </section>
+
+  <section class="brx-sec" id="by-job">
+    <div class="brx-wrap">
+      <h2>How much does a new boiler cost, by type of job?</h2>
+      <p class="brx-answer">The cheapest job is a like-for-like combi swap, with the new boiler in the same place as the old one. Moving the boiler or changing the type of system adds to the price.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table stk">
+          <thead><tr><th>Job</th><th>Fitted price, inc VAT</th><th>Notes</th></tr></thead>
+          <tbody>{jobs.map(([a, b, c]) => <tr><td data-label="Job"><strong>{a}</strong></td><td data-label="Fitted price"><strong>{b}</strong></td><td data-label="Notes">{c}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="brx-small">Also priced at the free survey: a vertical flue through the roof, and upgrading the gas pipe if it is too small for a modern boiler.</p>
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="by-boiler">
+    <div class="brx-wrap">
+      <h2>How much does each boiler cost fitted?</h2>
+      <p class="brx-answer">The boiler you choose is the biggest part of the price. A longer warranty usually costs more up front but less per year of cover.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table stk">
+          <thead><tr><th>Boiler</th><th>Fitted price</th><th>Warranty</th><th>Cost per year of warranty</th></tr></thead>
+          <tbody>{boilers.map((b) => <tr><td data-label="Boiler"><strong>{b.name}</strong><br />{b.size}</td><td data-label="Fitted price"><strong>{b.price}</strong></td><td data-label="Warranty">{b.warranty}</td><td data-label="Per year of cover">about {gbp(Math.round(b.priceNum / yrs(b.warranty)))}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>The Glow-worm Easicom 3 is the cheapest to buy, but the Ideal Logic Max and Worcester Bosch 4000 cost the least per year of warranty. If you plan to stay in the house for 10 years or more, that is worth weighing up. "Up to" warranties need the boiler registered, which we do on the day, and serviced every year.</p>
+      <a class="sg-linkcard" href="/boiler-installation-liverpool#packages"><span><strong>See the five boilers side by side</strong><small>Sizes, warranties and who each one suits</small></span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="by-home">
+    <div class="brx-wrap">
+      <h2>How much does a new boiler cost for my type of home?</h2>
+      <p class="brx-answer">Size matters more than the number of bedrooms. What decides the boiler is how much hot water you use at once.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table stk">
+          <thead><tr><th>Your home</th><th>Usual boiler</th><th>Fitted price</th></tr></thead>
+          <tbody>{homes.map(([a, b, c]) => <tr><td data-label="Your home"><strong>{a}</strong></td><td data-label="Usual boiler">{b}</td><td data-label="Fitted price"><strong>{c}</strong></td></tr>)}</tbody>
+        </table>
+      </div>
+      <p>In Liverpool, most terraced houses and 1930s semis with one bathroom are well suited to a combi. Larger Victorian houses in areas like Sefton Park, Aigburth and Mossley Hill often have two bathrooms, so we check the water flow before recommending a combi over a system boiler.</p>
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="split">
+    <div class="brx-wrap">
+      <h2>Where does the money go?</h2>
+      <p class="brx-answer">Every fitted price is two parts: the boiler, and the fitting. Our fitting is {gbp(FITTING)} whichever boiler you choose.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table stk">
+          <thead><tr><th>Boiler</th><th>The boiler</th><th>Fitting, parts and certificate</th><th>Total fitted</th></tr></thead>
+          <tbody>{boilers.map((b) => <tr><td data-label="Boiler"><strong>{b.short}</strong></td><td data-label="The boiler">about {gbp(b.priceNum - FITTING)}</td><td data-label="Fitting">{gbp(FITTING)}</td><td data-label="Total fitted"><strong>{b.price}</strong></td></tr>)}</tbody>
+        </table>
+      </div>
+      <h3>What the fitting covers</h3>
+      <p>A day's work by our Gas Safe engineers, the flue, pipes and fittings, a smart control, a magnetic filter, a flush of the whole heating system, inhibitor, a carbon monoxide alarm, taking away the old boiler, commissioning, a gas safety certificate, the Benchmark checklist, registering the warranty and notifying Building Control.</p>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="compare">
+    <div class="brx-wrap">
+      <h2>Is a cheaper boiler quote really cheaper?</h2>
+      <p class="brx-answer">Often not. Many Liverpool installers advertise a new combi from about {gbp(MARKET.fromLow)} to {gbp(MARKET.fromHigh)}. Add the filter and smart control those quotes often charge extra for, and the total is about {gbp(MARKET.fromLow + MARKET.filterLow + MARKET.smartLow)} to {gbp(MARKET.fromHigh + MARKET.filterHigh + MARKET.smartHigh)}. Our Glow-worm Easicom 3 is {BOILER_FROM} with both included, plus the flush, carbon monoxide alarm and gas safety certificate.</p>
+      <QuoteCompare />
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="after">
+    <div class="brx-wrap">
+      <h2>What does a new boiler cost after it is fitted?</h2>
+      <p class="brx-answer">Budget for one service a year. It keeps the manufacturer warranty valid and catches problems early.</p>
+      <div class="brx-parts">
+        <div class="brx-part"><h3>Annual service: £120</h3><p>Needed every year to keep the warranty. <a href="/boiler-service-liverpool">Boiler service in Liverpool</a>.</p></div>
+        <div class="brx-part"><h3>Landlords: £199</h3><p>Service and gas safety certificate in one visit. <a href="/gas-safety-certificate-liverpool">Gas safety certificates</a>.</p></div>
+        <div class="brx-part"><h3>Gas bills</h3><p>A new A-rated boiler is at least 90% efficient. Older non-condensing boilers waste much more gas, so bills usually fall after a swap.</p></div>
+        <div class="brx-part"><h3>Repairs</h3><p>Parts are covered by the warranty if the boiler has been serviced. Outside warranty, a repair is £120 for the first hour.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="save">
+    <div class="brx-wrap">
+      <h2>How can you keep the cost of a new boiler down?</h2>
+      <ul class="brx-list">
+        <li><strong>Keep it in the same place.</strong> Moving a boiler adds {gbp(MOVES[1].add)} to {gbp(MOVES[3].add)}.</li>
+        <li><strong>Do not oversize it.</strong> A bigger boiler costs more and does not heat a small home any better. We size it at the survey.</li>
+        <li><strong>Plan ahead.</strong> Replacing an old boiler before it fails means you pick the date and can compare quotes calmly, rather than in the middle of a cold snap.</li>
+        <li><strong>Compare like for like.</strong> Check the boiler model, the warranty and what is included, not just the headline price.</li>
+        <li><strong>Think about the warranty.</strong> A boiler with 10 years of cover can cost less over its life than a cheaper one with 3.</li>
+        <li><strong>Check if a repair will do.</strong> A boiler under 10 years old with one failed part is often worth fixing. <a href="/boiler-repair-liverpool">Boiler repair in Liverpool</a>.</li>
+      </ul>
+      <div class="brx-cta">
+        <p><strong>Want an exact price?</strong> The survey is free, and you get a written fixed price.</p>
+        <a href={TEL} class="brx-btn">Call {PHONE}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="answers">
+    <div class="brx-wrap">
+      <h2>Quick answers about new boiler costs</h2>
+      <div class="bi-answers">
+        {answers.map((f) => <div class="bi-ans"><h3>{f.q}</h3><p>{f.a}{f.q.includes('free boiler') && <> <a href="/blog/eco4-scheme-liverpool-free-boiler">Read the ECO4 guide</a>.</>}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="next">
+    <div class="brx-wrap">
+      <h2>Ready for a new boiler?</h2>
+      <a class="sg-linkcard" href="/boiler-installation-liverpool"><span><strong>New boiler installation in Liverpool</strong><small>Five fixed prices from {BOILER_FROM}, what is included, and how the install day works</small></span><span aria-hidden="true">→</span></a>
+      <a class="sg-linkcard" href="/plumber-prices-liverpool"><span><strong>All our plumbing and heating prices</strong><small>Repairs, services, radiators and more</small></span><span aria-hidden="true">→</span></a>
+      <p class="brx-updated">Prices checked and updated {UPDATED}. Prices from other installers are from their own websites in {MARKET.checked}.</p>
+    </div>
+  </section>
+
+  <section class="brx-final" id="final-cta">
+    <div class="brx-wrap">
+      <h2>Get your fixed boiler price</h2>
+      <p>Free survey, then a written fixed price. Gas Safe registered engineers, led by James.</p>
+      <a href={TEL} class="brx-btn brx-btn-big">Call {PHONE}</a>
+    </div>
+  </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .bi-stats { display: flex; gap: 1rem; max-width: 340px; margin: 1.25rem 0; }
+  .bi-ctas { display: flex; flex-direction: column; gap: 0.6rem; max-width: 340px; margin: 0 0 1.25rem; }
+  .bi-btn-navy { background: var(--navy); color: #fff !important; font-weight: 700; }
+  .bi-ticks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; }
+  .br-stat { flex: 1; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 0.75rem 1rem; text-align: center; }
+  .br-stat-n { font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; font-size: 2.1rem; font-weight: 900; color: #c2410c; line-height: 1; }
+  .br-stat-l { font-size: 0.78rem; color: var(--navy); font-weight: 700; margin-top: 0.2rem; }
+  .br-tick { font-size: 0.85rem; font-weight: 700; color: var(--navy); }
+  .br-tick span { color: #15803d; }
+  .sg-hero-ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 26rem; margin: 0 auto; padding-top: 1.1rem; border-top: 1px solid #e2e8f0; }
+  .sg-hero-ticks .br-tick { display: flex; align-items: center; justify-content: center; gap: 0.3rem; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.5rem; line-height: 1.3; }
+  .sg-linkcard { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 34rem; margin-top: 1rem; background: #fff; border: 2px solid #fed7aa; border-radius: 12px; padding: 0.9rem 1.1rem; min-height: 52px; color: var(--navy); font-weight: 800; font-size: 1.05rem; line-height: 1.3; text-decoration: none; }
+  .sg-linkcard small { display: block; margin-top: 0.15rem; font-weight: 600; font-size: 0.9rem; color: #475569; }
+  .sg-linkcard:hover { border-color: #c2410c; }
+
+  .brx { text-align: left; }
+  .brx-wrap { max-width: 820px; margin: 0 auto; padding: 0 1.25rem; }
+  .brx-sec { padding: 2.75rem 0; background: #fff; scroll-margin-top: 0.5rem; }
+  .brx-tint { background: #f1f5f9; }
+  .brx h2 { font: 900 clamp(1.8rem, 5.5vw, 2.4rem)/1.1 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; color: var(--navy); margin: 0 0 0.85rem; text-align: left; }
+  .brx h3 { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin: 0 0 0.5rem; line-height: 1.3; text-align: left; }
+  .brx p, .brx li { font-size: 1.05rem; line-height: 1.65; color: #1e293b; }
+  .brx p { margin: 0 0 0.9rem; }
+  .brx-answer { font-size: 1.12rem !important; color: #0f172a !important; }
+  .brx-link, .brx p a, .brx li a { color: #c2410c; font-weight: 800; }
+  .brx-small { font-size: 0.95rem !important; color: #475569 !important; }
+  .brx-list { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+  .brx-list li { margin-bottom: 0.45rem; }
+
+  .brx-facts { background: #fff7ed; border: 2px solid #fed7aa; border-radius: 16px; padding: 1.35rem 1.4rem; }
+  .brx-facts-h { font-size: clamp(1.5rem, 4.5vw, 1.9rem) !important; }
+  .brx-facts dl { margin: 0; display: grid; gap: 0.6rem; }
+  .brx-facts dl div { display: grid; grid-template-columns: 96px 1fr; gap: 0.75rem; }
+  .brx-facts dt { font-weight: 900; color: var(--navy); }
+  .brx-facts dd { margin: 0; line-height: 1.55; color: #1e293b; }
+  .brx-toc { margin-top: 1.5rem; border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.35rem; }
+  .brx-toc-h { font-weight: 900; color: var(--navy); margin: 0 0 0.5rem !important; }
+  .brx-toc ol { margin: 0; padding-left: 1.3rem; columns: 2; column-gap: 2rem; }
+  .brx-toc li { break-inside: avoid; margin-bottom: 0.3rem; }
+  .brx-toc a { color: var(--navy-mid); font-weight: 700; }
+  .brx-updated { font-size: 0.88rem !important; color: #475569 !important; margin: 0.75rem 0 0 !important; }
+
+  .brx-table-wrap { overflow-x: auto; margin: 0 0 1.25rem; }
+  .brx-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(15,23,42,0.08); }
+  .brx-table th { background: var(--navy); color: #fff; text-align: left; padding: 0.75rem 1rem; font-size: 0.9rem; }
+  .brx-table td { padding: 0.8rem 1rem; border-top: 1px solid var(--border); font-size: 1.02rem; vertical-align: top; }
+  .brx-table td strong { color: var(--navy); font-size: 1.1rem; }
+  .brx-table td:last-child strong { color: #c2410c; white-space: nowrap; }
+  .bi-size td:last-child strong { white-space: normal; }
+  .bi-size td:first-child { width: 50%; }
+  .bi-pk-sec { background: #f1f5f9; padding: 2.5rem 0 2.75rem; }
+  .bi-pk-wrap { max-width: 1240px; margin: 0 auto; padding: 0 1rem; }
+  .bi-pk-sec h2 { font: 900 clamp(1.9rem, 6vw, 2.6rem)/1.1 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; color: var(--navy); margin: 0 0 0.6rem; text-align: left; }
+  .bi-pk-lede { font-size: 1.08rem; line-height: 1.6; color: #1e293b; margin: 0 0 1.5rem; max-width: 760px; }
+  .bi-pk-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 640px) { .bi-pk-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .bi-pk-grid { grid-template-columns: repeat(5, 1fr); gap: 0.85rem; } }
+  .bi-swipe { display: none; }
+  .bi-qa > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .bi-qa > summary::-webkit-details-marker { display: none; }
+  .bi-qa > summary h3 { margin: 1.25rem 0 0.5rem; }
+  .bi-qa[open] .brx-chev::before { transform: rotate(-135deg); top: 11px; }
+  @media (max-width: 639px) {
+    .bi-qa { border-bottom: 1px solid var(--border); }
+    .bi-qa > summary h3 { margin: 0; padding: 0.85rem 0; font-size: 1.05rem; }
+  }
+  @media (max-width: 639px) {
+    .bi-swipe { display: block; font-weight: 800; color: #c2410c; font-size: 0.95rem; margin: 0 0 0.6rem; }
+    .bi-pk-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.75rem; margin: 0 -1rem; padding: 0.9rem 1rem 1rem; scroll-padding: 0 1rem; -webkit-overflow-scrolling: touch; }
+    .bi-pk { flex: 0 0 84%; scroll-snap-align: start; }
+    .bi-pk img { max-width: 120px; }
+    :global(#replace .brx-parts) { grid-template-columns: 1fr; gap: 0.6rem; }
+    :global(#replace .brx-part) { padding: 0.85rem 1rem; }
+  }
+  .bi-pk { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 1.1rem 1rem 1rem; }
+  .bi-pk-pop { padding-top: 1.6rem; border: 3px solid #c2410c; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12); }
+  .bi-pk-badge { position: absolute; top: -0.8rem; left: 1rem; margin: 0; background: #c2410c; color: #fff; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 999px; }
+  .bi-pk-tier { margin: 0 0 0.35rem; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; color: #475569; }
+  .bi-pk picture { display: block; }
+  .bi-pk img { display: block; width: 100%; max-width: 150px; height: auto; aspect-ratio: 1; margin: 0 auto 0.5rem; }
+  @media (min-width: 640px) { .bi-pk img { max-width: 220px; } .bi-pk h3 { min-height: 2.5em; } }
+  .bi-pk h3 { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin: 0 0 0.4rem; line-height: 1.25; text-align: left; }
+  .bi-pk-price { font: 900 2.4rem/1 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; color: var(--navy); margin: 0 0 0.85rem; }
+  .bi-pk-price span { display: block; font-family: inherit; font-weight: 700; font-size: 0.85rem; line-height: 1.4; letter-spacing: 0; font-family: 'Barlow', system-ui, sans-serif; color: #475569; margin-top: 0.25rem; }
+  .bi-pk-specs { margin: 0 0 0.8rem; padding: 0; display: grid; gap: 0.4rem; }
+  .bi-pk-specs div { display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.5rem; font-size: 0.92rem; line-height: 1.4; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; }
+  .bi-pk-specs dt { font-weight: 800; color: var(--navy); }
+  .bi-pk-specs dd { margin: 0; color: #1e293b; }
+  .bi-pk-points { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.35rem; }
+  .bi-pk-points li { position: relative; padding-left: 1.4rem; font-size: 0.92rem; line-height: 1.45; color: #1e293b; }
+  .bi-pk-points li::before { content: '✓'; position: absolute; left: 0; color: #15803d; font-weight: 900; }
+  .bi-pk-btn { margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 50px; background: #c2410c; color: #fff !important; border-radius: 10px; font-weight: 800; font-size: 1.02rem; text-decoration: none; padding: 0.5rem; text-align: center; }
+  .bi-pk-btn:hover { background: #9a3412; }
+  .bi-pk-link { display: block; text-align: center; margin-top: 0.6rem; font-weight: 700; font-size: 0.95rem; color: var(--navy) !important; }
+  .bi-pk-note { margin: 1.25rem 0 0; font-size: 0.92rem; line-height: 1.55; color: #475569; max-width: 900px; }
+  .bi-quick { display: grid; gap: 0.5rem; margin: 0 0 1.75rem; }
+  .bi-cmp td a { color: #c2410c; }
+  .brx-facts { margin-top: 0.5rem; }
+  .brx-facts-h { font: 900 clamp(1.5rem, 4.5vw, 1.9rem)/1.1 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; color: var(--navy); margin: 0 0 0.75rem !important; }
+  #choose h3, #landlords h3, #split h3 { margin-top: 1.5rem; }
+  .bi-answers { display: grid; gap: 0.75rem; }
+  .bi-ans { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--navy); border-radius: 12px; padding: 1rem 1.2rem; }
+  .bi-ans p { margin: 0 !important; }
+  @media (min-width: 760px) { .bi-answers { grid-template-columns: 1fr 1fr; } }
+
+  .bi-inc { max-width: 960px; display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start; }
+  .bi-checks { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .bi-checks li { position: relative; padding-left: 1.8rem; margin-bottom: 0.6rem; }
+  .bi-checks li::before { content: '✓'; position: absolute; left: 0; top: 0; color: #15803d; font-weight: 900; }
+  .br-photo { margin: 0; }
+  .br-photo img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 24px rgba(15,23,42,0.15); }
+  .br-photo figcaption { font-size: 0.88rem; color: #475569; margin-top: 0.5rem; }
+
+  .brx-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+  .brx-part { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--orange); border-radius: 12px; padding: 1rem 1.2rem; }
+  .brx-part h3 { font-size: 1.08rem; }
+  .brx-part p { font-size: 0.98rem; margin: 0; }
+  .brx-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+  .brx-types > div { background: #f8fafc; border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: 12px; padding: 1rem 1.1rem; }
+  .brx-types p { font-size: 0.98rem; margin: 0; }
+  .brx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.75rem; }
+  .brx-two p { margin: 0; }
+  .brx-note { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--navy); border-radius: 10px; padding: 1rem 1.2rem; margin: 1.25rem 0 0; }
+  .brx-note p { margin: 0 !important; }
+
+  .bi-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .bi-steps li { counter-increment: s; position: relative; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem 1rem 3.6rem; }
+  .bi-steps li::before { content: counter(s); position: absolute; left: 1rem; top: 1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #c2410c; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .bi-steps h3 { margin-bottom: 0.25rem; }
+  .bi-steps p { margin: 0; }
+
+  .brx-jump { list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .brx-jump a { display: block; background: #fff; border: 2px solid var(--border); border-radius: 999px; padding: 0.45rem 0.95rem; font-weight: 700; font-size: 0.95rem; color: var(--navy) !important; text-decoration: none; }
+  .brx-jump a:hover { border-color: var(--orange); }
+
+  .brx-cta { background: var(--navy); border-radius: 14px; padding: 1.15rem 1.3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .brx-cta p { margin: 0 !important; flex: 1 1 260px; color: rgba(255,255,255,0.92) !important; }
+  .brx-cta strong { color: #fff; }
+  .brx-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; background: #c2410c; color: #fff !important; border-radius: 10px; padding: 0.6rem 1.25rem; font: 900 1.3rem 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; text-decoration: none; white-space: nowrap; }
+  .brx-btn:hover { background: #9a3412; }
+
+  .brx-rating { font-size: 1.15rem !important; }
+  .brx-rating strong { font-size: 1.6rem; color: var(--navy); }
+  .brx-rating span { color: #b45309; }
+  .brx-reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 1rem; }
+  .brx-review { margin: 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem; }
+  .brx-review blockquote { margin: 0 0 0.6rem; font-size: 1rem; line-height: 1.6; color: #1e293b; }
+  .brx-review figcaption { font-weight: 800; color: var(--navy); font-size: 0.92rem; }
+
+  .brx-faq { background: #fff; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.5rem; }
+  .brx-faq summary { cursor: pointer; padding: 1rem 1.2rem; font-weight: 800; color: var(--navy); font-size: 1.05rem; text-align: left; }
+  .brx-faq p { padding: 0 1.2rem 1rem; margin: 0 !important; }
+
+  .brx-final { background: var(--navy); padding: 3rem 0; text-align: center; }
+  .brx-final h2 { color: #fff !important; text-align: center !important; }
+  .brx-final p { color: rgba(255,255,255,0.88) !important; }
+  .brx-btn-big { font-size: 1.6rem; min-height: 60px; width: 100%; max-width: 420px; }
+  .bi-gas { font-size: 0.95rem !important; margin: 1rem 0 0 !important; }
+
+  @media (max-width: 800px) {
+    .bi-inc { grid-template-columns: 1fr; }
+    .br-photo img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; }
+  }
+  @media (max-width: 640px) {
+    .brx-toc ol { columns: 1; }
+    .brx-parts, .brx-types, .brx-two, .brx-reviews { grid-template-columns: 1fr; }
+    .brx-facts dl div { grid-template-columns: 1fr; gap: 0.1rem; }
+    .brx-cta .brx-btn { width: 100%; }
+  }
+</style>
