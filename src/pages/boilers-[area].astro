@@ -16,6 +16,7 @@ const URL_ = `https://liverpoolemergencyplumber.co.uk/boilers-${a.slug}`;
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
 const install = a.lead === 'install';
+const wirral = a.slug === 'heswall';
 const N = a.name;
 
 const boilerPackages = boilers.map((b) => ({
@@ -75,14 +76,14 @@ const others = BOILER_AREAS.filter((x) => x.slug !== a.slug).map((x) => ({ href:
   faqs={a.faqs}
   areasTitle={`Boilers near ${N}`}
   areasText="We fit, service and repair boilers across Merseyside at the same fixed prices."
-  areas={[{ href: '/boiler-installation-liverpool', label: 'Boiler installation Liverpool' }, ...others]}
+  areas={[{ href: '/boiler-installation-liverpool', label: 'Boiler installation Liverpool' }, ...(wirral ? [{ href: '/boiler-installation-wirral', label: 'Boiler installation Wirral' }] : []), ...others]}
   related={[
-    { href: a.emergency, title: `Emergency plumber ${a.slug === 'knowsley' ? 'Kirkby and Knowsley' : N}`, text: 'Leaks and burst pipes, 30 minute response' },
+    { href: a.emergency, title: `Emergency plumber ${a.slug === 'knowsley' ? 'Kirkby and Knowsley' : wirral ? 'Wirral' : N}`, text: wirral ? 'Leaks and burst pipes, 35 to 40 minutes to west Wirral' : 'Leaks and burst pipes, 30 minute response' },
     { href: '/boiler-repair-liverpool', title: 'Boiler repair and error codes', text: 'What the common fault codes mean' },
     { href: '/boiler-service-liverpool', title: 'What a boiler service covers', text: '£120, every check explained' },
-    { href: '/gas-safety-certificate-liverpool', title: 'Landlord gas safety certificate', text: '£100, or £199 with a service' },
-    { href: '/hot-water-cylinders-liverpool', title: 'Hot water cylinders', text: 'Unvented from £1,440 fitted' },
-    { href: '/central-heating-installation-liverpool', title: 'Central heating', text: 'Full new systems from £4,495' },
+    { href: wirral ? '/gas-safety-certificate-wirral' : '/gas-safety-certificate-liverpool', title: 'Landlord gas safety certificate', text: '£100, or £199 with a service' },
+    { href: wirral ? '/hot-water-cylinders-wirral' : '/hot-water-cylinders-liverpool', title: 'Hot water cylinders', text: 'Unvented from £1,440 fitted' },
+    { href: wirral ? '/central-heating-installation-wirral' : '/central-heating-installation-liverpool', title: 'Central heating', text: 'Full new systems from £4,495' },
   ]}
   finalTitle={`Book a boiler visit in ${N}`}
   finalText={`Service ${gbp(SVC.service)}. Repairs from ${gbp(REPAIR.weekday)}. New boilers from ${BOILER_FROM}. Smell gas? Call the National Gas Emergency line on 0800 111 999 first.`}
