@@ -16,7 +16,10 @@ const packages = [
 const faqs = [
   { q: 'Is a gas safe certificate the same as a gas safety certificate?', a: 'Yes. People call it a gas safe certificate, a landlord gas safety record or a CP12. They all mean the same yearly check, done by a Gas Safe registered engineer. In St Helens ours costs £100 for up to two appliances.' },
   { q: 'How much is a gas safety certificate in St Helens?', a: 'It is £100 including VAT for up to two gas appliances, usually the boiler and hob, and £20 for each extra appliance, such as a gas oven. A certificate and a boiler service together are £199. With 3 or more properties, each certificate is £80.' },
-  { q: 'Do you cover all St Helens postcodes?', a: 'Yes. We cover WA9, WA10, WA11 and WA12, from the town centre and Thatto Heath to Haydock, Rainford and Newton-le-Willows. The price is the same everywhere, with no call-out fee.' },
+  { q: 'Why do some gas safety certificates in St Helens cost less than £100?', a: 'Checkatrade puts the St Helens average at £90, with most between £76 and £108. Before you compare, ask how many appliances the price covers, whether VAT and a call-out fee are on top, and when the certificate arrives. Ours is £100 including VAT for two appliances, with no call-out fee and the certificate emailed the same day. With 3 or more properties it is £80 each.' },
+  { q: 'Do you cover Newton-le-Willows and Earlestown?', a: 'Yes, at the same prices as St Helens: £100 for up to two appliances, £199 with a boiler service, and £80 each for 3 or more properties. We also cover Golborne WA3.' },
+  { q: 'Do you do commercial or catering (CP42) gas certificates?', a: 'No. We only do landlord and homeowner gas safety certificates for houses and flats. A commercial kitchen needs an engineer registered for commercial catering work.' },
+  { q: 'Do you cover all St Helens postcodes?', a: 'Yes. We cover WA9, WA10, WA11 and WA12, from the town centre and Thatto Heath to Haydock, Rainford, Newton-le-Willows and Earlestown. The price is the same everywhere, with no call-out fee.' },
   { q: 'My terrace has a gas fire in the living room. Does it need checking?', a: 'If you supply it, yes. It must be on the certificate. We do not check gas fires. We can disconnect and cap it safely, or it must be checked by an engineer registered for gas fires.' },
   { q: 'What does a first-time St Helens landlord need?', a: 'A valid gas safety certificate before the tenant moves in, covering every gas appliance you supply. Your tenant must get a copy on or before the first day. You also need a carbon monoxide alarm in any room with a gas boiler.' },
   { q: 'Does the certificate work for an HMO licence?', a: 'Yes. An HMO licence from St Helens Council needs a valid gas safety certificate, renewed every year. We list every boiler, gas cooker and hob on it.' },
@@ -30,9 +33,10 @@ const faqs = [
 
 <ServiceGuide
   url={URL_}
-  title="Gas Safety Certificate St Helens | Landlord CP12 From £100"
-  description="Landlord gas safety certificate (CP12) in St Helens from £100 inc VAT. WA9, WA10, WA11 and WA12. CP12 + boiler service £199. Gas Safe registered, emailed the same day. Call 0151 558 0334."
+  title="Landlord Gas Safety Certificate St Helens | CP12 £100 | £80 for 3+"
+  description="Landlord gas safety certificate (CP12) in St Helens and Newton-le-Willows: £100 inc VAT for 2 appliances, £80 each for 3+ properties, £199 with a boiler service. No call-out fee, emailed same day."
   h1="Gas Safety Certificate St Helens"
+  openLayout
   badge="Landlord CP12 · WA9 to WA12"
   intro="A landlord gas safety certificate (CP12) in St Helens from £100 including VAT. Our Gas Safe registered engineers check your boiler, gas cooker and hob, and email the certificate the same day. We cover the town, Haydock, Rainford and Newton-le-Willows."
   stats={[['£100', 'CP12, inc VAT'], ['Same day', 'Certificate emailed']]}
@@ -48,15 +52,18 @@ const faqs = [
     ['Covers', 'Boilers, gas cookers and hobs. Not gas fires.'],
     ['Law', 'Every rented home with gas needs a new check every 12 months.'],
     ['Who', 'Gas Safe registered engineers, part of our team led by James.'],
-    ['Area', 'St Helens WA9, WA10, WA11 and WA12, plus Billinge and Golborne.'],
+    ['Portfolio', '£80 per certificate for landlords with 3 or more properties.'],
+    ['Area', 'St Helens WA9, WA10, WA11 and WA12, Newton-le-Willows and Earlestown, plus Billinge and Golborne.'],
   ]}
   toc={[
     ['law', 'Do I need a gas safety certificate?'],
+    ['price', 'Why £100, and what is included?'],
     ['gas-fires', 'Gas fires in older terraces'],
     ['checks', 'What do you check?'],
     ['how', 'How does it work?'],
     ['fail', 'What if something fails?'],
     ['st-helens', 'Where in St Helens?'],
+    ['newton', 'Newton-le-Willows and Earlestown'],
   ]}
   reviews={['Peter H', 'Mark L', 'Chris C', 'Brendan C']}
   faqs={faqs}
@@ -99,7 +106,33 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="gas-fires">
+  <section class="brx-sec" id="price">
+    <div class="brx-wrap">
+      <h2>Why £100, and what is included?</h2>
+      <p class="brx-answer">A landlord gas safety certificate in St Helens costs £100 with us, including VAT, for up to two gas appliances. Checkatrade puts the local average at £90, with most between £76 and £108. With 3 or more properties our price is £80 per certificate, which is below that average.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table">
+          <thead><tr><th>What you get for £100</th><th>Included</th></tr></thead>
+          <tbody>
+            <tr><td>Up to two gas appliances, usually the boiler and hob</td><td><strong>Yes</strong></td></tr>
+            <tr><td>VAT</td><td><strong>Included</strong></td></tr>
+            <tr><td>Call-out fee</td><td><strong>£0</strong></td></tr>
+            <tr><td>Certificate emailed to you</td><td><strong>Same day</strong></td></tr>
+            <tr><td>Access arranged with your tenant or agent</td><td><strong>Yes</strong></td></tr>
+            <tr><td>Reminder before next year's check</td><td><strong>Free</strong></td></tr>
+            <tr><td>Each extra appliance, such as a gas oven</td><td><strong>£20</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Comparing quotes</h3>
+      <p>A lower price is not always cheaper. Before you book anyone, ask four things: how many appliances the price covers, whether VAT is included, whether there is a call-out fee, and how soon the certificate arrives. Always check the engineer on the <a href="https://www.gassaferegister.co.uk" target="_blank" rel="noopener">Gas Safe Register</a>.</p>
+      <h3>Landlords with 3 or more properties</h3>
+      <p>Each certificate is £80 instead of £100. We keep the renewal dates for every property and remind you before each one runs out, so no certificate lapses between tenancies. Letting agents get the same price.</p>
+      <p><small>Checkatrade's St Helens average was checked on 21 December 2026.</small></p>
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="gas-fires">
     <div class="brx-wrap">
       <h2>Does the gas fire need to be on the certificate?</h2>
       <p class="brx-answer">If you supply it, yes. We do not check gas fires, so tell us when you book. We can disconnect and cap it safely.</p>
@@ -118,7 +151,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="checks">
+  <section class="brx-sec" id="checks">
     <div class="brx-wrap">
       <h2>What do you check?</h2>
       <p class="brx-answer">We check every gas appliance you supply, the pipework and the air supply. The aim is to make sure nothing can leak gas or carbon monoxide.</p>
@@ -145,7 +178,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="how">
+  <section class="brx-sec brx-tint" id="how">
     <div class="brx-wrap">
       <h2>How does it work?</h2>
       <ol class="sg-steps">
@@ -162,7 +195,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="fail">
+  <section class="brx-sec" id="fail">
     <div class="brx-wrap">
       <h2>What happens if something fails?</h2>
       <p class="brx-answer">We tell you straight away and explain what it means. Gas engineers use three labels, set by the gas industry.</p>
@@ -180,7 +213,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="st-helens">
+  <section class="brx-sec brx-tint" id="st-helens">
     <div class="brx-wrap">
       <h2>Where in St Helens do you cover?</h2>
       <p class="brx-answer">The whole borough and the edges of it. The price is the same in every postcode.</p>
@@ -203,6 +236,15 @@ const faqs = [
       <div class="brx-note">
         <p><strong>Landlords also need an EICR.</strong> A gas safety certificate covers the gas. The electrics need an EICR at least every 5 years. Our partner firm <a href="https://www.idealelectricalsolutions.co.uk/eicr-st-helens">Ideal Electrical Solutions does landlord EICRs in St Helens</a> from £149 including VAT, NICEIC approved, with the certificate emailed within 24 hours.</p>
       </div>
+    </div>
+  </section>
+  <section class="brx-sec" id="newton">
+    <div class="brx-wrap">
+      <h2>Landlord gas safety certificates in Newton-le-Willows and Earlestown</h2>
+      <p class="brx-answer">We do landlord gas safety certificates across Newton-le-Willows and Earlestown WA12 at the same prices as St Helens: £100 for up to two appliances, £199 with a boiler service, and £80 each for 3 or more properties. No call-out fee.</p>
+      <p>Newton-le-Willows and Earlestown are part of St Helens borough, so the same council rules apply. If you let a house in multiple occupation there, the HMO licence comes from St Helens Council and needs a valid gas safety certificate every year.</p>
+      <p>Earlestown has many older terraced houses, some still with a gas fire in the front room. If you leave a gas fire for your tenant, it must be on the certificate. We do not check gas fires, but we can disconnect and cap one safely on the same visit.</p>
+      <p>We also cover Golborne WA3 at the same prices. Golborne is in Wigan borough, so HMO licences there come from Wigan Council.</p>
     </div>
   </section>
 </ServiceGuide>
