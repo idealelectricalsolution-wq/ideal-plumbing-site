@@ -3,6 +3,7 @@
 // Every band includes a Baxi 430 combi as standard; other boilers are priced as the difference between
 // the fixed boiler packages in boilers.ts, so the two pages always agree.
 import { boilers } from './boilers';
+import { cyl } from './cylinders';
 
 export const HOMES = [
   { id: 'two', label: '2-bed flat or house', short: '2-bed', price: 4495, rads: 6, days: 'About 3 days' },
@@ -19,12 +20,13 @@ export const CH_BOILERS = boilers
   .filter((b) => b.id !== 'pk-entry')
   .map((b) => ({ id: b.id, short: b.short, warranty: b.warranty, add: b.priceNum - base.priceNum, standard: b.id === base.id }));
 
-// Hot water: a combi is standard. A cylinder means a system boiler plus an unvented cylinder (price book cylinder prices).
+// Hot water: a combi is standard. A cylinder means a system boiler plus a Gledhill StainlessLite Plus unvented
+// cylinder, at the fitted cylinder prices in cylinders.ts (owner's retail + fittings + labour rule), so both pages agree.
 export const HOT_WATER = [
   { id: 'combi', label: 'Combi boiler', note: 'Hot water on demand, no tank. Best for one bathroom', add: 0 },
-  { id: 'u150', label: 'Unvented cylinder, 150 litres', note: 'Two showers at once in a 2 to 3 bed home', add: 1450 },
-  { id: 'u210', label: 'Unvented cylinder, 210 litres', note: 'Two bathrooms used together', add: 1695 },
-  { id: 'u300', label: 'Unvented cylinder, 250 to 300 litres', note: 'Three bathrooms or a big family', add: 1995 },
+  { id: 'u150', label: 'Unvented cylinder, 150 litres', note: 'Two showers at once in a 2 to 3 bed home', add: cyl('gl-150').price },
+  { id: 'u210', label: 'Unvented cylinder, 210 litres', note: 'Two bathrooms used together', add: cyl('gl-210').price },
+  { id: 'u300', label: 'Unvented cylinder, 250 to 300 litres', note: 'Three bathrooms or a big family', add: cyl('gl-300').price },
 ];
 
 // Things that change with the house and can only be priced honestly once we have seen it.

@@ -2,6 +2,7 @@
 // Instant price calculator for a full new central heating system. Works without JavaScript
 // (shows the default answer); JavaScript updates the price as options change.
 import { HOMES, EXTRA_RAD, CH_BOILERS, HOT_WATER, gbp } from '../data/heating';
+import '../styles/hq.css';
 interface Props { phone?: string; tel?: string; defaultHome?: string }
 const { phone = '0151 558 0334', tel = 'tel:01515580334', defaultHome = 'three' } = Astro.props;
 const def = HOMES.find((h) => h.id === defaultHome) ?? HOMES[1];
@@ -124,41 +125,3 @@ const data = { HOMES, EXTRA_RAD, CH_BOILERS, HOT_WATER };
   run();
 })();
 </script>
-
-<style>
-  .hq { display: grid; gap: 1rem; margin: 1.25rem 0 0.5rem; }
-  .hq-q { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .hq-q legend { display: flex; align-items: center; gap: 0.55rem; font-weight: 900; font-size: 1.1rem; color: var(--navy, #1e3a5f); margin: 0 0 0.6rem; padding: 0; }
-  .hq-n { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #c2410c; color: #fff; font-size: 0.95rem; flex: none; }
-  .hq-opts { display: grid; gap: 0.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 560px) { .hq-opts { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 900px) { .hq-opts-3 { grid-template-columns: repeat(3, 1fr); } .hq-opts-4 { grid-template-columns: repeat(4, 1fr); } }
-  .hq-opt { position: relative; display: block; cursor: pointer; }
-  .hq-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .hq-opt > span { display: block; height: 100%; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 0.7rem 0.9rem; transition: border-color .15s, background .15s; }
-  .hq-opt strong { display: block; color: var(--navy, #1e3a5f); font-size: 1rem; line-height: 1.3; }
-  .hq-opt small { display: block; color: #475569; font-size: 0.88rem; font-weight: 600; margin-top: 0.15rem; line-height: 1.4; }
-  .hq-opt input:checked + span { border-color: #c2410c; background: #fff7ed; box-shadow: inset 0 0 0 1px #c2410c; }
-  .hq-opt input:focus-visible + span { outline: 3px solid #1d4ed8; outline-offset: 2px; }
-  .hq-rads { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-  .hq-rads input { width: 5rem; height: 3rem; text-align: center; font-size: 1.3rem; font-weight: 800; color: var(--navy, #1e3a5f); border: 2px solid #cbd5e1; border-radius: 12px; background: #fff; }
-  .hq-step { width: 3rem; height: 3rem; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; font-size: 1.5rem; font-weight: 800; color: var(--navy, #1e3a5f); cursor: pointer; }
-  .hq-step:hover { border-color: #c2410c; }
-  .hq-hint { flex-basis: 100%; margin: 0.2rem 0 0 !important; color: #475569; font-size: 0.92rem !important; font-weight: 600; }
-  .hq-result { background: var(--navy, #1e3a5f); color: #fff; border-radius: 16px; padding: 1.35rem 1.4rem; }
-  .hq-result p, .hq-result li { color: #fff !important; }
-  .hq-r-h { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 0.85rem !important; margin: 0 0 0.2rem !important; opacity: .85; }
-  .hq-total { margin: 0 0 0.75rem !important; }
-  .hq-total span { display: block; font: 900 clamp(2.6rem, 9vw, 3.4rem)/1 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; color: #fdba74; }
-  .hq-total small { font-size: 0.95rem; font-weight: 700; }
-  .hq-lines { list-style: none; margin: 0 0 0.9rem; padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
-  .hq-lines :global(li) { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,.2); font-size: 1rem !important; margin: 0 !important; color: #fff !important; }
-  .hq-lines :global(li span:last-child) { font-weight: 800; white-space: nowrap; }
-  .hq-note { font-size: 0.95rem !important; line-height: 1.55 !important; opacity: .92; }
-  .hq-ref { font-size: 0.95rem !important; background: rgba(255,255,255,.1); border-radius: 10px; padding: 0.6rem 0.8rem; }
-  .hq-ref strong { color: #fdba74; }
-  .hq-ctas { display: grid; gap: 0.6rem; }
-  @media (min-width: 560px) { .hq-ctas { grid-template-columns: 1fr 1fr; } }
-  .hq-btn { display: block; text-align: center; background: #c2410c; color: #fff !important; font-weight: 800; text-decoration: none !important; border-radius: 10px; padding: 0.85rem 1rem; }
-  .hq-btn-2 { background: #fff; color: var(--navy, #1e3a5f) !important; }
-</style>

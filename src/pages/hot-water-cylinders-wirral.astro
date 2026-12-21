@@ -1,42 +1,50 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
+import CylinderRange from '../components/CylinderRange.astro';
+import CylinderCalculator from '../components/CylinderCalculator.astro';
+import { cyl, SMART, FROM, SERVICE, SERVICE_WITH_BOILER, gbp } from '../data/cylinders';
+const G150 = gbp(cyl('gl-150').price), G210 = gbp(cyl('gl-210').price), G300 = gbp(cyl('gl-300').price);
+const O150 = gbp(cyl('oso-150').price), VENT = gbp(FROM.vented), MIX = gbp(FROM.smart);
+const HIVE = gbp(SMART[0].price), WISER = gbp(SMART[1].price);
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/hot-water-cylinders-wirral';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
 
 const packages = [
-  { id: 'vented', tier: 'Loft tank systems', name: 'Vented cylinder replaced', price: '£750', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Like-for-like swap on a loft tank system', 'Immersion heater fitted', 'Old cylinder taken away', 'Usually done in one day'] },
-  { id: 'unvented-150', tier: 'Mains pressure', popular: true, name: 'Unvented cylinder, 150 litres', price: '£1,450', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Suits 1 to 2 people, one bathroom', 'Fitted by a G3 qualified engineer', 'All safety valves fitted and tested', 'Notified as Building Regulations require'] },
-  { id: 'unvented-210', tier: 'Family homes', name: 'Unvented cylinder, 210 litres', price: '£1,695', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Suits 3 to 4 people', 'One bathroom, or a bath and en-suite shower', 'Expansion vessel and discharge pipe', 'Old cylinder taken away'] },
-  { id: 'unvented-250', tier: 'Bigger homes', name: 'Unvented cylinder, 250 to 300 litres', price: '£1,995', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Suits 4 or more people', 'Two bathrooms used at once', 'Mains pressure at every tap', 'Free survey to confirm the size'] },
+  { id: 'gledhill', tier: 'Our first choice', popular: true, name: 'Gledhill StainlessLite Plus, unvented', price: G150, from: true, unit: 'supplied and fitted, inc VAT',
+    points: [`150 litres ${G150}, 210 litres ${G210}, 250 or 300 litres ${G300}`, '25 years on the tank, 2 years on parts', 'Mains pressure to every bathroom', 'Fitted by a G3 qualified engineer'] },
+  { id: 'oso', tier: 'Pre-plumbed', name: 'OSO Super Coil S2C, unvented', price: O150, from: true, unit: 'supplied and fitted, inc VAT',
+    points: ['25 years on the tank, 2 years on parts', 'Arrives pre-plumbed from the factory', 'Needs soft water for its warranty', 'Water softener priced at the free survey'] },
+  { id: 'vented', tier: 'Loft tank systems', name: 'Vented copper cylinder replaced', price: VENT, unit: 'supplied and fitted, inc VAT',
+    points: ['Gledhill 117 litre copper cylinder', 'Like-for-like swap, your loft tank stays', 'Immersion heater fitted', 'Usually done in one day'] },
+  { id: 'smart', tier: 'Smart, no gas', name: 'Mixergy X 120 litre smart electric', price: MIX, unit: 'supplied and fitted, inc VAT',
+    points: ['For flats without gas', 'Heats only the water you need', 'Run from the Mixergy app', '25 years on the tank once registered'] },
 ];
 
 const faqs = [
-  { q: 'How much does a hot water cylinder cost on the Wirral?', a: 'A vented cylinder replaced starts from £750 including VAT. An unvented cylinder starts from £1,450 for 150 litres, £1,695 for 210 litres and £1,995 for 250 to 300 litres. Changing from vented to unvented starts from £1,895. You get a fixed written price after a free survey.' },
+  { q: 'How much does a hot water cylinder cost on the Wirral?', a: 'A vented cylinder replaced starts from £1,165 including VAT. An unvented cylinder starts from £1,440 for 150 litres, £1,510 for 210 litres and £1,650 for 250 to 300 litres. Changing from vented to unvented starts from £1,840. You get a fixed written price after a free survey.' },
+  { q: 'Which cylinder do you recommend on the Wirral?', a: `A Gledhill StainlessLite Plus, from ${G150} fitted. It has a stainless steel tank with 25 years of cover and 2 years on parts. We also fit OSO, from ${O150}, but OSO does not cover limescale damage, so on the Wirral we fit it with a water softener, priced at the survey.` },
+  { q: 'Can I control my hot water cylinder from my phone?', a: `Yes. We fit a Hive heating and hot water thermostat for ${HIVE}, or a Drayton Wiser 2-channel kit for ${WISER}, at the same time as the cylinder.` },
   { q: 'Do you cover all Wirral CH postcodes?', a: 'Yes. We cover the whole Wirral, from CH41 Birkenhead to CH64 Neston. That includes Wallasey, Moreton, Hoylake, West Kirby, Heswall, Bebington and Bromborough. The price is the same in every CH postcode, with no call-out fee.' },
-  { q: 'Do I need a new cylinder if my loft conversion removes the cold water tank?', a: 'Yes, if your hot water comes from a vented cylinder fed by that tank. Without the tank, the old cylinder cannot work. The usual answer is an unvented cylinder fed from the mains. A change from vented to unvented starts from £1,895.' },
+  { q: 'Do I need a new cylinder if my loft conversion removes the cold water tank?', a: 'Yes, if your hot water comes from a vented cylinder fed by that tank. Without the tank, the old cylinder cannot work. The usual answer is an unvented cylinder fed from the mains. A change from vented to unvented starts from £1,840.' },
   { q: 'Can you work around my loft conversion builder?', a: 'Yes. We agree with your builder when the tank comes out and when the new cylinder goes in. That way you are not left without hot water for long.' },
   { q: 'We are adding an en-suite in Heswall. Will our cylinder cope?', a: 'Often not, if it is vented. A loft tank system struggles when two showers run at once. An unvented cylinder gives mains pressure to both. We check your mains pressure and flow at the free survey first.' },
   { q: 'Are your engineers G3 qualified?', a: 'Yes. All our engineers are G3 qualified to fit and service unvented cylinders. The work is notified as the Building Regulations require, and you get the paperwork to keep.' },
   { q: 'How long does a cylinder swap take?', a: 'Most swaps are done in one day. A change from vented to unvented, or a tight airing cupboard, can take a little longer. We tell you at the survey.' },
   { q: 'How much is a new immersion heater on the Wirral?', a: 'An immersion heater on a vented cylinder is £175 including VAT. On an unvented cylinder it is £275. Both are supplied and fitted, and are often done the same day.' },
-  { q: 'Does an unvented cylinder need a yearly service?', a: 'Yes. Makers ask for a yearly service to keep the warranty valid. It also checks the safety valves still work. Our unvented cylinder service is £120 including VAT.' },
+  { q: 'Does an unvented cylinder need a yearly service?', a: 'Yes. Makers ask for a yearly service to keep the warranty valid. It also checks the safety valves still work. Our unvented cylinder service is £120 including VAT, or £195 with your boiler service on the same visit.' },
   { q: 'Are you Gas Safe registered?', a: 'Yes. Gas work is done by our Gas Safe registered engineers. You can check any engineer on the Gas Safe Register before they start.' },
 ];
 ---
 
 <ServiceGuide
   url={URL_}
-  title="Hot Water Cylinders Wirral | G3 Unvented & Vented From £750"
-  description="Hot water cylinders Wirral: vented from £750, unvented from £1,450 inc VAT. Loft conversions and en-suites. G3 qualified engineers, free survey, all CH postcodes. Call 0151 558 0334."
+  title="Hot Water Cylinders Wirral | Unvented From £1,440 Fitted | G3"
+  description="Hot water cylinders Wirral: Gledhill unvented from £1,440, OSO from £1,900, vented £1,165 inc VAT, fitted. Loft conversions and en-suites. G3 qualified, free survey. Call 0151 558 0334."
   h1="Hot Water Cylinders Wirral"
   badge="Vented and unvented · All CH postcodes"
-  intro="New hot water cylinders fitted across the Wirral. Vented from £750 and unvented from £1,450, including VAT. All our engineers are G3 qualified. We survey for free and give you a fixed written price."
-  stats={[['£750', 'Vented, from'], ['£1,450', 'Unvented, from']]}
+  intro="New hot water cylinders fitted across the Wirral. Gledhill unvented from £1,440 and vented copper £1,165, fitted, including VAT. All our engineers are G3 qualified. We survey for free and give you a fixed written price."
+  stats={[['£1,440', 'Unvented, fitted'], ['£1,165', 'Vented, fitted']]}
   ticks={['G3 Qualified', 'Gas Safe Registered', 'Free Survey', 'All CH Postcodes']}
   pkTitle="Hot water cylinder prices on the Wirral"
   pkLede="Priced by size, supplied and fitted, including VAT. Same price in every CH postcode."
@@ -44,8 +52,10 @@ const faqs = [
   pkNote="Prices are a guide for a straight swap in the same place. Your final fixed price comes after a free survey. Moving a cylinder or changing from vented to unvented costs more (see the table below)."
   factsTitle="Wirral hot water cylinders at a glance"
   facts={[
-    ['Price', 'Vented from £750. Unvented from £1,450 (150 litres) to £1,995 (250 to 300 litres).'],
-    ['Vented to unvented', 'From £1,895. Common with Wirral loft conversions.'],
+    ['Price', 'Gledhill unvented £1,440 (150 litres) to £1,650 (250 or 300 litres). OSO from £1,900. Vented copper £1,165. All fitted, inc VAT.'],
+    ['Makes', 'Gledhill StainlessLite Plus as standard, OSO Super Coil S2C, Mixergy X, Gledhill copper.'],
+    ['Warranty', '25 years on unvented tanks, 2 years on parts, registered for you.'],
+    ['Vented to unvented', 'From £1,840. Common with Wirral loft conversions.'],
     ['Time', 'Most swaps are done in one day.'],
     ['Who', 'G3 qualified engineers, part of our team led by James.'],
     ['Survey', 'Free. We test your water pressure and flow first.'],
@@ -53,6 +63,11 @@ const faqs = [
   ]}
   toc={[
     ['cost', 'How much does a cylinder cost?'],
+    ['range', 'Which cylinders do you fit?'],
+    ['price-calculator', 'Price calculator'],
+    ['included', 'Included and extras'],
+    ['water', 'Water hardness and your warranty'],
+    ['smart', 'Smart hot water controls'],
     ['loft', 'Loft conversions'],
     ['ensuite', 'Adding an en-suite'],
     ['old', 'Old cylinders in older homes'],
@@ -61,6 +76,7 @@ const faqs = [
   ]}
   reviews={['Ellie J', 'Roger D', 'Edward M']}
   faqs={faqs}
+  openLayout
   areasTitle="Hot water cylinders in other areas"
   areasText="The same prices apply across Liverpool, St Helens and Formby."
   areas={[
@@ -75,7 +91,7 @@ const faqs = [
     { href: '/showers-liverpool', title: 'Showers', text: 'Mixer, electric and power showers fitted' },
   ]}
   finalTitle="Book your free Wirral cylinder survey"
-  finalText="Vented from £750. Unvented from £1,450. G3 qualified engineers and a fixed written price, in every CH postcode."
+  finalText="Gledhill unvented from £1,440. Vented £1,165. G3 qualified engineers and a fixed written price, in every CH postcode."
   serviceName="Hot Water Cylinders Wirral"
   serviceType="Hot water cylinder installation"
   serviceDesc="Vented and unvented hot water cylinders supplied and fitted across the Wirral, CH41 to CH64, by G3 qualified engineers. Loft conversion tank removals, en-suite upgrades, immersion heaters and unvented cylinder servicing."
@@ -84,19 +100,22 @@ const faqs = [
   <section class="brx-sec brx-tint" id="cost">
     <div class="brx-wrap">
       <h2>How much does a hot water cylinder cost on the Wirral?</h2>
-      <p class="brx-answer">A vented cylinder replaced starts from £750. An unvented cylinder starts from £1,450, and the price goes up with the size. All prices include VAT.</p>
+      <p class="brx-answer">An unvented cylinder costs from £1,440 fitted, for a 150 litre Gledhill. A vented copper cylinder replaced is £1,165. Every price includes VAT, and we name the cylinder you get.</p>
       <div class="brx-table-wrap">
         <table class="brx-table stk stk-price">
           <thead><tr><th>Job</th><th>Price, inc VAT</th></tr></thead>
           <tbody>
-            <tr><td>Vented cylinder replaced</td><td>from £750</td></tr>
-            <tr><td>Unvented cylinder, 150 litres</td><td>from £1,450</td></tr>
-            <tr><td>Unvented cylinder, 210 litres</td><td>from £1,695</td></tr>
-            <tr><td>Unvented cylinder, 250 to 300 litres</td><td>from £1,995</td></tr>
-            <tr><td>Change from vented to unvented</td><td>from £1,895</td></tr>
+            <tr><td>Vented copper cylinder replaced, 117 litres</td><td>£1,165</td></tr>
+            <tr><td>Gledhill StainlessLite Plus, 150 litres</td><td>£1,440</td></tr>
+            <tr><td>OSO Super Coil S2C, 150 litres (with softener at survey)</td><td>from £1,900</td></tr>
+            <tr><td>Gledhill StainlessLite Plus, 210 litres</td><td>£1,510</td></tr>
+            <tr><td>Gledhill StainlessLite Plus, 250 or 300 litres</td><td>£1,650</td></tr>
+            <tr><td>Mixergy X 120 litre smart electric cylinder</td><td>£2,570</td></tr>
+            <tr><td>Change from a loft tank to unvented</td><td>from £1,840</td></tr>
             <tr><td>Immersion heater, vented cylinder</td><td>£175</td></tr>
             <tr><td>Immersion heater, unvented cylinder</td><td>£275</td></tr>
             <tr><td>Unvented cylinder yearly service</td><td>£120</td></tr>
+            <tr><td>Boiler and cylinder serviced on one visit</td><td>£195</td></tr>
             <tr><td>Repairs and fault finding, weekdays 9am to 4pm</td><td>£120 first hour</td></tr>
           </tbody>
         </table>
@@ -115,6 +134,47 @@ const faqs = [
     </div>
   </section>
 
+  <section class="brx-sec" id="range">
+    <div class="brx-wrap">
+      <h2>Which hot water cylinders do you fit on the Wirral?</h2>
+      <p class="brx-answer">We fit Gledhill StainlessLite Plus unvented cylinders as standard on the Wirral, OSO Super Coil S2C with a water softener, the Mixergy X smart electric cylinder, and Gledhill copper cylinders for loft tank systems. Each price is fitted, including VAT.</p>
+      <CylinderRange area="wirral" />
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="price-calculator">
+    <div class="brx-wrap">
+      <h2>What will my cylinder cost? Work it out now</h2>
+      <p class="brx-answer">Pick the job, the size, the make and any smart control. The price updates as you go, and we fix it in writing after the free survey.</p>
+      <CylinderCalculator area="wirral" />
+    </div>
+  </section>
+
+  <section class="brx-sec" id="included">
+    <div class="brx-wrap">
+      <h2>What is included in the price, and what costs extra?</h2>
+      <p class="brx-answer">The cylinder, its safety parts, all pipe and fittings, the controls, the paperwork and taking the old cylinder away are all included. Extras have fixed prices, and only a few things are priced at the survey.</p>
+      <CylinderRange area="wirral" part="extras" />
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="water">
+    <div class="brx-wrap">
+      <h2>Is Wirral water hard, and does it matter for my cylinder?</h2>
+      <p class="brx-answer">Wirral water is moderately soft to slightly hard, about 90 to 125 mg/l. That is well under the 200 mg/l where Gledhill asks for a scale reducer, so a Gledhill cylinder keeps its full warranty with nothing extra.</p>
+      <p>OSO's warranty is stricter. It does not cover limescale damage and OSO recommends a softener in harder water. So on the Wirral we fit Gledhill as standard, and we fit OSO only with a water softener or scale reducer, priced at the free survey.</p>
+      <p>Water hardness changes a little across the Wirral. We check your postcode at the survey and tell you if anything extra is needed.</p>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="smart">
+    <div class="brx-wrap">
+      <h2>Can I control my hot water cylinder from my phone?</h2>
+      <p class="brx-answer">Yes. We fit a Hive heating and hot water thermostat for {HIVE}, or a Drayton Wiser 2-channel kit for {WISER}, on the same day as your cylinder.</p>
+      <p>Every cylinder we fit also gets a cylinder thermostat, separate timing for hot water, and wiring that switches the boiler off when nothing needs heat, as the Building Regulations ask. Google Nest only controls a cylinder with its older third generation thermostat, so we fit Hive or Wiser instead.</p>
+    </div>
+  </section>
+
   <section class="brx-sec" id="loft">
     <div class="brx-wrap">
       <h2>Do I need a new cylinder for my Wirral loft conversion?</h2>
@@ -122,7 +182,7 @@ const faqs = [
       <p>Loft conversions are common across the Wirral. Most builders want the loft tank out to free up headroom and floor space. That tank feeds a vented cylinder. Take it away, and the cylinder has no water supply.</p>
       <p>An unvented cylinder is fed straight from the mains. It needs no loft tank. You also get mains pressure hot water, so your showers get stronger.</p>
       <ul class="sg-ticks">
-        <li>Change from vented to unvented from £1,895, including VAT</li>
+        <li>Change from vented to unvented from £1,840, including VAT</li>
         <li>Fitted by a G3 qualified engineer, as the law requires</li>
         <li>We check your mains pressure and flow before we quote</li>
         <li>We agree dates with your builder, so the work fits the project</li>
@@ -138,7 +198,8 @@ const faqs = [
       <p>We see this most in the larger detached and semi-detached homes in Heswall, Pensby and Bromborough. A family adds an en-suite to the main bedroom. Then the old loft tank system cannot keep up.</p>
       <p>With a vented system, the pressure comes from the height of the loft tank. Every tap shares it. Run two showers, and both go weak.</p>
       <p>An unvented cylinder runs at mains pressure. For a home with two bathrooms, we usually suggest 210 litres or more. We size it at the survey.</p>
-      <p>Our <a href="/bathroom-fitters-wirral">bathroom fitters on the Wirral</a> can fit the en-suite too. You get one team and one fixed price for the lot.</p>
+      <p>Our bathroom fitters can fit the en-suite too. You get one team and one fixed price for the lot.</p>
+      <a class="sg-linkcard" href="/bathroom-fitters-wirral"><span><strong>Bathroom fitters on the Wirral</strong><small>En-suites and bathrooms, with the cylinder under one price</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -147,7 +208,7 @@ const faqs = [
       <h2>Is it time to replace my old cylinder?</h2>
       <p class="brx-answer">If your cylinder is over 20 years old, plan a swap before it fails. Most cylinders last 15 to 25 years.</p>
       <p>Many Victorian terraces in Birkenhead, Wallasey and Hoylake still have vented cylinders from the 1970s and 1980s. These are near or past the end of their life.</p>
-      <p>An old copper cylinder can corrode from the inside. When it splits, it can flood a ceiling before you notice. That is worse if it goes overnight. A planned swap from £750 costs far less than the damage.</p>
+      <p>An old copper cylinder can corrode from the inside. When it splits, it can flood a ceiling before you notice. That is worse if it goes overnight. A planned swap from £1,165 costs far less than the damage.</p>
       <div class="sg-cols">
         <div class="sg-box">
           <h3>Often a repair</h3>
@@ -190,12 +251,13 @@ const faqs = [
             <tr><td data-label="Compare"><strong>Best for</strong></td><td data-label="Vented cylinder">Older terraces with the tank in place</td><td data-label="Unvented cylinder">Loft conversions and homes with two bathrooms</td></tr>
             <tr><td data-label="Compare"><strong>Who can fit it</strong></td><td data-label="Vented cylinder">A qualified plumber</td><td data-label="Unvented cylinder">A G3 qualified engineer only</td></tr>
             <tr><td data-label="Compare"><strong>Yearly service</strong></td><td data-label="Vented cylinder">Not usually needed</td><td data-label="Unvented cylinder">Yes, to keep the warranty</td></tr>
-            <tr><td data-label="Compare"><strong>Price with us</strong></td><td data-label="Vented cylinder">from £750</td><td data-label="Unvented cylinder">from £1,450</td></tr>
+            <tr><td data-label="Compare"><strong>Price with us</strong></td><td data-label="Vented cylinder">from £1,165</td><td data-label="Unvented cylinder">from £1,440</td></tr>
           </tbody>
         </table>
       </div>
       <p>Most Wirral homes with a system or regular boiler have an indirect cylinder. The boiler heats it through a coil, with an immersion heater as a backup. All-electric homes may have a direct cylinder, heated by immersion only. We fit both.</p>
-      <p>Only have one bathroom? A combi boiler may suit you better, with no tank at all. See our <a href="/boiler-installation-wirral">boiler installation prices on the Wirral</a>, from £1,650.</p>
+      <p>Only have one bathroom? A combi boiler may suit you better, with no tank at all. A combi starts from £1,650 fully fitted.</p>
+      <a class="sg-linkcard" href="/boiler-installation-wirral"><span><strong>Boiler installation prices on the Wirral</strong></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 

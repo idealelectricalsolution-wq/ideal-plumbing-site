@@ -1,0 +1,101 @@
+---
+// Instant price calculator for a hot water cylinder. Works without JavaScript (shows the default answer);
+// JavaScript updates the price as options change. All prices come from src/data/cylinders.ts.
+import { CYLINDERS, SMART, CONVERSION_EXTRA, SERVICE, WATER, gbp, cyl, type Area } from '../data/cylinders';
+import '../styles/hq.css';
+interface Props { area?: Area; phone?: string; tel?: string }
+const { area = 'liverpool', phone = '0151 558 0334', tel = 'tel:01515580334' } = Astro.props;
+const w = WATER[area];
+const def = cyl(w.oso ? 'oso-210' : 'gl-210');
+const data = { CYLINDERS, SMART, CONVERSION_EXTRA, SERVICE, W: w };
+const sizes = [
+  { id: '150', label: '150 litres', note: '1 to 2 people, one bathroom' },
+  { id: '210', label: '210 litres', note: '3 to 4 people, or a bath and an en-suite shower' },
+  { id: '300', label: '250 or 300 litres', note: '4 or more people, two bathrooms used at once' },
+];
+const fromBrand = (b: string) => Math.min(...CYLINDERS.filter((c) => c.brand === b && c.kind === 'unvented').map((c) => c.price));
+---
+<form class="hq" id="cyl-calc" onsubmit="return false" aria-label="Hot water cylinder price calculator">
+  <fieldset class="hq-q">
+    <legend><span class="hq-n">1</span> What do you want?</legend>
+    <div class="hq-opts">
+      <label class="hq-opt"><input type="radio" name="job" value="unvented" checked /><span><strong>Replace an unvented cylinder</strong><small>Mains pressure, like for like. Most popular</small></span></label>
+      <label class="hq-opt"><input type="radio" name="job" value="convert" /><span><strong>Change from a loft tank to unvented</strong><small>Stronger showers. +{gbp(CONVERSION_EXTRA)} for the tanks and new pipework</small></span></label>
+      <label class="hq-opt"><input type="radio" name="job" value="vented" /><span><strong>Replace a vented cylinder</strong><small>Keep your loft tank. {gbp(cyl('vented').price)}</small></span></label>
+      <label class="hq-opt"><input type="radio" name="job" value="smart" /><span><strong>Smart electric cylinder, no gas</strong><small>Mixergy X 120 litres for flats. {gbp(cyl('mixergy-120').price)}</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hq-q" data-unv>
+    <legend><span class="hq-n">2</span> What size?</legend>
+    <div class="hq-opts hq-opts-3">
+      {sizes.map((s) => (
+        <label class="hq-opt"><input type="radio" name="size" value={s.id} checked={s.id === '210'} /><span><strong>{s.label}</strong><small>{s.note}</small></span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <fieldset class="hq-q" data-unv>
+    <legend><span class="hq-n">3</span> Which cylinder?</legend>
+    <div class="hq-opts">
+      <label class="hq-opt"><input type="radio" name="brand" value="Gledhill" checked={!w.oso} /><span><strong>Gledhill StainlessLite Plus</strong><small>Best value. From {gbp(fromBrand('Gledhill'))} · 25 years on the tank</small></span></label>
+      <label class="hq-opt"><input type="radio" name="brand" value="OSO" checked={w.oso} /><span><strong>OSO Super Coil S2C</strong><small>{w.oso ? 'Our first choice. ' : 'Needs soft water: softener priced at survey. '}From {gbp(fromBrand('OSO'))} · 25 years on the tank</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hq-q">
+    <legend><span class="hq-n">4</span> Smart control for your hot water?</legend>
+    <div class="hq-opts hq-opts-3">
+      <label class="hq-opt"><input type="radio" name="smart" value="none" checked /><span><strong>No, keep my controls</strong><small>A cylinder thermostat and valve are always fitted</small></span></label>
+      {SMART.map((s) => (
+        <label class="hq-opt"><input type="radio" name="smart" value={s.id} /><span><strong>{s.name}</strong><small>Control it from your phone. +{gbp(s.price)}</small></span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="hq-result" aria-live="polite">
+    <p class="hq-r-h">Your price</p>
+    <p class="hq-total"><span data-total>{gbp(def.price)}</span><small>supplied and fitted, including VAT</small></p>
+    <ul class="hq-lines" data-lines>
+      <li><span>{def.name}, fitted</span><span>{gbp(def.price)}</span></li>
+    </ul>
+    <p class="hq-note" data-note>Includes the cylinder, its safety valves and expansion vessel, all pipe and fittings, the discharge pipe, testing, Building Regulations paperwork, warranty registration and taking the old cylinder away. We fix the price in writing after a free survey, where we also test your water pressure and flow.</p>
+    <p class="hq-ref">When you call, tell us: <strong data-ref>{def.name}, replace unvented, no smart control</strong></p>
+    <div class="hq-ctas">
+      <a href={tel} class="hq-btn">Call {phone}</a>
+      <a href="/get-started" class="hq-btn hq-btn-2">Book a free survey</a>
+    </div>
+  </div>
+</form>
+
+<script is:inline define:vars={{ data }}>
+(function () {
+  var f = document.getElementById('cyl-calc'); if (!f) return;
+  var gbp = function (n) { return '£' + n.toLocaleString('en-GB'); };
+  var q = function (s) { return f.querySelector(s); };
+  function val(n) { var el = f.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; }
+  function find(fn) { return data.CYLINDERS.filter(fn)[0]; }
+  function run() {
+    var job = val('job'), unv = job === 'unvented' || job === 'convert';
+    f.querySelectorAll('[data-unv]').forEach(function (el) { el.hidden = !unv; });
+    var c = unv ? find(function (x) { return x.kind === 'unvented' && x.brand === val('brand') && x.band === val('size'); })
+      : find(function (x) { return x.id === (job === 'vented' ? 'vented' : 'mixergy-120'); });
+    var total = c.price, survey = false, lines = [[c.name + ', fitted', c.price]];
+    if (job === 'convert') { total += data.CONVERSION_EXTRA; lines.push(['Loft tanks out and new pipework to mains pressure', data.CONVERSION_EXTRA]); }
+    var sm = data.SMART.filter(function (s) { return s.id === val('smart'); })[0];
+    if (sm) { total += sm.price; lines.push([sm.name + ', fitted', sm.price]); }
+    if (unv && c.brand === 'OSO' && !data.W.oso) { survey = true; lines.push(['Water softener or scale reducer for the OSO warranty', 'at survey']); }
+    else if (data.W.scale && job !== 'vented') { survey = true; lines.push(['Scale reducer for hard water', 'at survey']); }
+    if (job === 'smart') lines.push(['Electric supply: uses your immersion circuit. A new circuit is priced at survey', '']);
+    q('[data-total]').textContent = (survey ? 'From ' : '') + gbp(total);
+    q('[data-lines]').innerHTML = lines.map(function (l, i) {
+      var v = typeof l[1] === 'number' ? (i === 0 ? gbp(l[1]) : '+' + gbp(l[1])) : l[1];
+      return '<li><span>' + l[0] + '</span><span>' + v + '</span></li>';
+    }).join('');
+    var jobTxt = { unvented: 'replace unvented', convert: 'loft tank to unvented', vented: 'replace vented', smart: 'smart electric' }[job];
+    q('[data-ref]').textContent = c.name + ', ' + jobTxt + ', ' + (sm ? sm.name : 'no smart control');
+  }
+  f.addEventListener('change', run);
+  run();
+})();
+</script>

@@ -2,6 +2,7 @@
 // "What is included, and what costs extra?" for full central heating systems.
 // Fixed extras come from src/data/heating.ts, so they always match the calculator.
 import { EXTRA_RAD, CH_BOILERS, HOT_WATER, AT_SURVEY, gbp } from '../data/heating';
+import '../styles/hq.css';
 const upgrades = CH_BOILERS.filter((b) => !b.standard);
 const cyl = HOT_WATER.filter((w) => w.add);
 const fixed: [string, string][] = [
@@ -42,19 +43,3 @@ const fixed: [string, string][] = [
     </table>
   </div>
 </div>
-
-<style>
-  .hx { display: grid; gap: 1rem; margin-top: 1rem; }
-  @media (min-width: 820px) { .hx { grid-template-columns: 1fr 1fr; } }
-  .hx-col { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 1.1rem 1.2rem; }
-  .hx-in { border-color: #bbf7d0; background: #f0fdf4; }
-  .hx h3 { margin: 0 0 0.6rem; font-size: 1.15rem; color: var(--navy, #1e3a5f); }
-  .hx h3:not(:first-child) { margin-top: 1.2rem; }
-  .hx ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
-  .hx li { position: relative; padding-left: 1.6rem; line-height: 1.45; }
-  .hx li::before { content: '✓'; position: absolute; left: 0; top: 0; font-weight: 900; color: #15803d; }
-  .hx-t { width: 100%; border-collapse: collapse; }
-  .hx-t td { padding: 0.55rem 0; border-bottom: 1px solid #e2e8f0; vertical-align: top; line-height: 1.4; }
-  .hx-t td + td { text-align: right; font-weight: 800; white-space: nowrap; padding-left: 1rem; color: var(--navy, #1e3a5f); }
-  .hx-s small { display: block; color: #475569; font-size: 0.9rem; margin-top: 0.1rem; }
-</style>

@@ -1,51 +1,61 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
+import CylinderRange from '../components/CylinderRange.astro';
+import CylinderCalculator from '../components/CylinderCalculator.astro';
+import { cyl, SMART, FROM, SERVICE, SERVICE_WITH_BOILER, gbp } from '../data/cylinders';
+const G150 = gbp(cyl('gl-150').price), G210 = gbp(cyl('gl-210').price), G300 = gbp(cyl('gl-300').price);
+const O150 = gbp(cyl('oso-150').price), VENT = gbp(FROM.vented), MIX = gbp(FROM.smart);
+const HIVE = gbp(SMART[0].price), WISER = gbp(SMART[1].price);
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/hot-water-cylinders-formby';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
 
 const packages = [
-  { id: 'vented', tier: 'Loft tank systems', name: 'Vented cylinder replaced', price: '£750', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Like-for-like swap on a loft tank system', 'Immersion heater fitted', 'Old cylinder taken away', 'Usually done in one day'] },
-  { id: 'unvented-150', tier: 'Smaller homes', name: 'Unvented cylinder, 150 litres', price: '£1,450', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Suits 1 to 2 people, one bathroom', 'Fitted by a G3 qualified engineer', 'All safety valves fitted and tested', 'Notified as Building Regulations require'] },
-  { id: 'unvented-210', tier: 'Family homes', name: 'Unvented cylinder, 210 litres', price: '£1,695', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Suits 3 to 4 people', 'A bathroom and an en-suite', 'Expansion vessel and discharge pipe', 'Old cylinder taken away'] },
-  { id: 'unvented-250', tier: 'Most chosen in Formby', popular: true, name: 'Unvented cylinder, 250 to 300 litres', price: '£1,995', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Suits 4 and 5 bedroom homes', 'Two or three bathrooms used at once', 'Mains pressure at every tap', 'Free survey to confirm the size'] },
+  { id: 'gledhill', tier: 'Most chosen in Formby', popular: true, name: 'Gledhill StainlessLite Plus, unvented', price: G150, from: true, unit: 'supplied and fitted, inc VAT',
+    points: [`150 litres ${G150}, 210 litres ${G210}, 250 or 300 litres ${G300}`, '25 years on the tank, 2 years on parts', 'Mains pressure to every bathroom', 'Scale reducer for Formby water, priced at survey'] },
+  { id: 'oso', tier: 'Pre-plumbed', name: 'OSO Super Coil S2C, unvented', price: O150, from: true, unit: 'supplied and fitted, inc VAT',
+    points: ['25 years on the tank, 2 years on parts', 'Arrives pre-plumbed from the factory', 'Needs soft water for its warranty', 'Water softener priced at the free survey'] },
+  { id: 'vented', tier: 'Loft tank systems', name: 'Vented copper cylinder replaced', price: VENT, unit: 'supplied and fitted, inc VAT',
+    points: ['Gledhill 117 litre copper cylinder', 'Like-for-like swap, your loft tank stays', 'Immersion heater fitted', 'Usually done in one day'] },
+  { id: 'smart', tier: 'Smart, no gas', name: 'Mixergy X 120 litre smart electric', price: MIX, unit: 'supplied and fitted, inc VAT',
+    points: ['For flats without gas', 'Heats only the water you need', 'Run from the Mixergy app', '25 years on the tank once registered'] },
 ];
 
 const faqs = [
-  { q: 'How much does a hot water cylinder cost in Formby?', a: 'A vented cylinder replaced starts from £750 including VAT. An unvented cylinder starts from £1,450 for 150 litres, £1,695 for 210 litres and £1,995 for 250 to 300 litres. Changing from vented to unvented starts from £1,895. You get a fixed written price after a free survey.' },
+  { q: 'How much does a hot water cylinder cost in Formby?', a: 'A vented cylinder replaced starts from £1,165 including VAT. An unvented cylinder starts from £1,440 for 150 litres, £1,510 for 210 litres and £1,650 for 250 to 300 litres. Changing from vented to unvented starts from £1,840. You get a fixed written price after a free survey.' },
+  { q: 'Which cylinder do you recommend in Formby?', a: `A Gledhill StainlessLite Plus, from ${G150} fitted. It has a stainless steel tank with 25 years of cover and 2 years on parts. We also fit OSO, from ${O150}, but OSO does not cover limescale damage, so in Formby we fit it with a water softener, priced at the survey.` },
+  { q: 'Can I control my hot water cylinder from my phone?', a: `Yes. We fit a Hive heating and hot water thermostat for ${HIVE}, or a Drayton Wiser 2-channel kit for ${WISER}, at the same time as the cylinder.` },
   { q: 'Do you cover all of L37?', a: 'Yes. We cover Formby and Freshfield in L37, plus Hightown, Ainsdale, Crosby, Maghull and Lydiate. The price is the same, with no call-out fee.' },
-  { q: 'We have three bathrooms and weak hot water. What is the fix?', a: 'This is almost always a vented, loft tank system. Every tap shares the same low pressure. An unvented cylinder gives mains pressure to every bathroom at once. For a 4 or 5 bedroom Formby home, we usually suggest 250 to 300 litres, from £1,995.' },
-  { q: 'My loft conversion means the cold water tank must go. Do I need a new cylinder?', a: 'Yes, if that tank feeds a vented cylinder. Without it, the old cylinder cannot work. The usual answer is an unvented cylinder fed from the mains. A change from vented to unvented starts from £1,895. We agree dates with your builder.' },
+  { q: 'We have three bathrooms and weak hot water. What is the fix?', a: 'This is almost always a vented, loft tank system. Every tap shares the same low pressure. An unvented cylinder gives mains pressure to every bathroom at once. For a 4 or 5 bedroom Formby home, we usually suggest 250 to 300 litres, from £1,650.' },
+  { q: 'My loft conversion means the cold water tank must go. Do I need a new cylinder?', a: 'Yes, if that tank feeds a vented cylinder. Without it, the old cylinder cannot work. The usual answer is an unvented cylinder fed from the mains. A change from vented to unvented starts from £1,840. We agree dates with your builder.' },
   { q: 'Will my cylinder cope with a new en-suite?', a: 'If it is vented, adding another bathroom often shows up the low pressure. We check the hot water at every bathroom survey and tell you if an upgrade is needed. The en-suite and cylinder can go on one fixed price.' },
   { q: 'Are your engineers G3 qualified?', a: 'Yes. All our engineers are G3 qualified to fit and service unvented cylinders. The work is notified as the Building Regulations require, and you get the paperwork to keep. Makers need this paperwork for the warranty.' },
   { q: 'How long does a cylinder swap take?', a: 'Most swaps are done in one day. A change from vented to unvented can take a little longer. We tell you at the survey.' },
   { q: 'How much is a new immersion heater in Formby?', a: 'An immersion heater on a vented cylinder is £175 including VAT. On an unvented cylinder it is £275. Both are supplied and fitted, and are often done the same day.' },
-  { q: 'Does an unvented cylinder need a yearly service?', a: 'Yes. Makers ask for a yearly service to keep the warranty valid. It also checks the safety valves still work. Our unvented cylinder service is £120 including VAT.' },
+  { q: 'Does an unvented cylinder need a yearly service?', a: 'Yes. Makers ask for a yearly service to keep the warranty valid. It also checks the safety valves still work. Our unvented cylinder service is £120 including VAT, or £195 with your boiler service on the same visit.' },
   { q: 'Are you Gas Safe registered?', a: 'Yes. Gas work is done by our Gas Safe registered engineers. You can check any engineer on the Gas Safe Register before they start.' },
 ];
 ---
 
 <ServiceGuide
   url={URL_}
-  title="Hot Water Cylinders Formby | Unvented for Big Homes From £750"
-  description="Hot water cylinders Formby L37: vented from £750, unvented from £1,450 inc VAT. Mains pressure for multi-bathroom homes, loft conversions and en-suites. G3 qualified, free survey. Call 0151 558 0334."
+  title="Hot Water Cylinders Formby | Unvented for Big Homes From £1,440"
+  description="Hot water cylinders Formby L37: Gledhill unvented from £1,440, OSO from £1,900, vented £1,165 inc VAT, fitted. Mains pressure for multi-bathroom homes. G3 qualified, free survey. Call 0151 558 0334."
   h1="Hot Water Cylinders Formby"
   badge="Vented and unvented · Formby and Freshfield L37"
-  intro="New hot water cylinders fitted across Formby. Vented from £750 and unvented from £1,450, including VAT. Mains pressure for homes with two or three bathrooms. All our engineers are G3 qualified, and the survey is free."
-  stats={[['£750', 'Vented, from'], ['£1,450', 'Unvented, from']]}
+  intro="New hot water cylinders fitted across Formby. Gledhill unvented from £1,440 and vented copper £1,165, fitted, including VAT. Mains pressure for homes with two or three bathrooms. All our engineers are G3 qualified, and the survey is free."
+  stats={[['£1,440', 'Unvented, fitted'], ['£1,165', 'Vented, fitted']]}
   ticks={['G3 Qualified', 'Gas Safe Registered', 'Free Survey', 'L37 Postcodes']}
   pkTitle="Hot water cylinder prices in Formby"
   pkLede="Priced by size, supplied and fitted, including VAT. No call-out fee."
   packages={packages}
-  pkNote="Prices are a guide for a straight swap in the same place. Your final fixed price comes after a free survey. Changing from vented to unvented starts from £1,895 (see the table below)."
+  pkNote="Prices are a guide for a straight swap in the same place. Your final fixed price comes after a free survey. Changing from vented to unvented starts from £1,840 (see the table below)."
   factsTitle="Formby hot water cylinders at a glance"
   facts={[
-    ['Price', 'Vented from £750. Unvented from £1,450 (150 litres) to £1,995 (250 to 300 litres).'],
-    ['Bigger homes', '4 and 5 bedroom homes usually need 250 to 300 litres, from £1,995.'],
+    ['Price', 'Gledhill unvented £1,440 (150 litres) to £1,650 (250 or 300 litres). OSO from £1,900. Vented copper £1,165. All fitted, inc VAT.'],
+    ['Makes', 'Gledhill StainlessLite Plus as standard, OSO Super Coil S2C, Mixergy X, Gledhill copper.'],
+    ['Warranty', '25 years on unvented tanks, 2 years on parts, registered for you.'],
+    ['Bigger homes', '4 and 5 bedroom homes usually need 250 to 300 litres, from £1,650.'],
     ['Time', 'Most swaps are done in one day.'],
     ['Who', 'G3 qualified engineers, part of our team led by James.'],
     ['Survey', 'Free. We size the cylinder and test your water pressure first.'],
@@ -53,6 +63,11 @@ const faqs = [
   ]}
   toc={[
     ['cost', 'How much does a cylinder cost?'],
+    ['range', 'Which cylinders do you fit?'],
+    ['price-calculator', 'Price calculator'],
+    ['included', 'Included and extras'],
+    ['water', 'Water hardness and your warranty'],
+    ['smart', 'Smart hot water controls'],
     ['pressure', 'Weak hot water with several bathrooms'],
     ['size', 'What size do I need?'],
     ['loft', 'Loft conversions'],
@@ -62,6 +77,7 @@ const faqs = [
   ]}
   reviews={['Ellie J', 'Roger D', 'Peter H', 'Brendan C']}
   faqs={faqs}
+  openLayout
   areasTitle="Hot water cylinders in other areas"
   areasText="The same prices apply across Liverpool, the Wirral and St Helens."
   areas={[
@@ -76,7 +92,7 @@ const faqs = [
     { href: '/showers-liverpool', title: 'Showers', text: 'Mixer, electric and power showers fitted' },
   ]}
   finalTitle="Book your free Formby cylinder survey"
-  finalText="Vented from £750. Unvented from £1,450. G3 qualified engineers, the right size first time, and a fixed written price."
+  finalText="Gledhill unvented from £1,440. Vented £1,165. G3 qualified engineers, the right size first time, and a fixed written price."
   serviceName="Hot Water Cylinders Formby"
   serviceType="Hot water cylinder installation"
   serviceDesc="Vented and unvented hot water cylinders supplied and fitted in Formby and Freshfield L37 by G3 qualified engineers. Mains pressure upgrades for multi-bathroom homes, loft conversion tank removals, en-suite upgrades and immersion heaters."
@@ -85,19 +101,22 @@ const faqs = [
   <section class="brx-sec brx-tint" id="cost">
     <div class="brx-wrap">
       <h2>How much does a hot water cylinder cost in Formby?</h2>
-      <p class="brx-answer">A vented cylinder replaced starts from £750. An unvented cylinder starts from £1,450, and the price goes up with the size. All prices include VAT.</p>
+      <p class="brx-answer">An unvented cylinder costs from £1,440 fitted, for a 150 litre Gledhill. A vented copper cylinder replaced is £1,165. Every price includes VAT, and we name the cylinder you get.</p>
       <div class="brx-table-wrap">
         <table class="brx-table stk stk-price">
           <thead><tr><th>Job</th><th>Price, inc VAT</th></tr></thead>
           <tbody>
-            <tr><td>Vented cylinder replaced</td><td>from £750</td></tr>
-            <tr><td>Unvented cylinder, 150 litres</td><td>from £1,450</td></tr>
-            <tr><td>Unvented cylinder, 210 litres</td><td>from £1,695</td></tr>
-            <tr><td>Unvented cylinder, 250 to 300 litres</td><td>from £1,995</td></tr>
-            <tr><td>Change from vented to unvented</td><td>from £1,895</td></tr>
+            <tr><td>Vented copper cylinder replaced, 117 litres</td><td>£1,165</td></tr>
+            <tr><td>Gledhill StainlessLite Plus, 150 litres</td><td>£1,440</td></tr>
+            <tr><td>OSO Super Coil S2C, 150 litres (with softener at survey)</td><td>from £1,900</td></tr>
+            <tr><td>Gledhill StainlessLite Plus, 210 litres</td><td>£1,510</td></tr>
+            <tr><td>Gledhill StainlessLite Plus, 250 or 300 litres</td><td>£1,650</td></tr>
+            <tr><td>Mixergy X 120 litre smart electric cylinder</td><td>£2,570</td></tr>
+            <tr><td>Change from a loft tank to unvented</td><td>from £1,840</td></tr>
             <tr><td>Immersion heater, vented cylinder</td><td>£175</td></tr>
             <tr><td>Immersion heater, unvented cylinder</td><td>£275</td></tr>
             <tr><td>Unvented cylinder yearly service</td><td>£120</td></tr>
+            <tr><td>Boiler and cylinder serviced on one visit</td><td>£195</td></tr>
             <tr><td>Repairs and fault finding, weekdays 9am to 4pm</td><td>£120 first hour</td></tr>
           </tbody>
         </table>
@@ -113,6 +132,48 @@ const faqs = [
         <li>12-month workmanship guarantee</li>
       </ul>
       <p>Repairs out of hours are £150 for the first hour in the evening, at night and at weekends, and £180 on bank holidays. There is no call-out fee. If a job needs more time, we tell you the price before we carry on.</p>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="range">
+    <div class="brx-wrap">
+      <h2>Which hot water cylinders do you fit in Formby?</h2>
+      <p class="brx-answer">We fit Gledhill StainlessLite Plus unvented cylinders as standard in Formby, OSO Super Coil S2C with a water softener, the Mixergy X smart electric cylinder, and Gledhill copper cylinders for loft tank systems. Each price is fitted, including VAT.</p>
+      <CylinderRange area="formby" />
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="price-calculator">
+    <div class="brx-wrap">
+      <h2>What will my cylinder cost? Work it out now</h2>
+      <p class="brx-answer">Pick the job, the size, the make and any smart control. The price updates as you go, and we fix it in writing after the free survey.</p>
+      <CylinderCalculator area="formby" />
+    </div>
+  </section>
+
+  <section class="brx-sec" id="included">
+    <div class="brx-wrap">
+      <h2>What is included in the price, and what costs extra?</h2>
+      <p class="brx-answer">The cylinder, its safety parts, all pipe and fittings, the controls, the paperwork and taking the old cylinder away are all included. Extras have fixed prices, and only a few things are priced at the survey.</p>
+      <CylinderRange area="formby" part="extras" />
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="water">
+    <div class="brx-wrap">
+      <h2>Formby has hard water. Does that matter for my cylinder?</h2>
+      <p class="brx-answer">Yes. Formby water is hard, about 250 mg/l. Gledhill and the Benchmark checklist ask for a scale reducer where water is harder than 200 mg/l, so we fit one with every unvented cylinder in Formby to protect the warranty.</p>
+      <p>The scale reducer is priced at the free survey, because it depends on where your water comes into the house.</p>
+      <p>OSO's warranty is stricter still. It does not cover limescale damage and OSO recommends a water softener. In Formby we fit Gledhill as standard, and OSO only with a softener.</p>
+      <p>Hard water also furs up immersion heaters and the coil inside the cylinder. We check and descale them at the yearly service.</p>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="smart">
+    <div class="brx-wrap">
+      <h2>Can I control my hot water cylinder from my phone?</h2>
+      <p class="brx-answer">Yes. We fit a Hive heating and hot water thermostat for {HIVE}, or a Drayton Wiser 2-channel kit for {WISER}, on the same day as your cylinder.</p>
+      <p>Every cylinder we fit also gets a cylinder thermostat, separate timing for hot water, and wiring that switches the boiler off when nothing needs heat, as the Building Regulations ask. Google Nest only controls a cylinder with its older third generation thermostat, so we fit Hive or Wiser instead.</p>
     </div>
   </section>
 
@@ -141,9 +202,9 @@ const faqs = [
         <table class="brx-table stk stk-price">
           <thead><tr><th>Size</th><th>Unvented price</th><th>Good for</th></tr></thead>
           <tbody>
-            <tr><td data-label="Size"><strong>150 litres</strong></td><td data-label="Unvented price">from £1,450</td><td data-label="Good for">1 to 2 people, one bathroom</td></tr>
-            <tr><td data-label="Size"><strong>210 litres</strong></td><td data-label="Unvented price">from £1,695</td><td data-label="Good for">3 to 4 people, a bathroom and a small en-suite</td></tr>
-            <tr><td data-label="Size"><strong>250 to 300 litres</strong></td><td data-label="Unvented price">from £1,995</td><td data-label="Good for">4 or more people, two or three bathrooms</td></tr>
+            <tr><td data-label="Size"><strong>150 litres</strong></td><td data-label="Unvented price">from £1,440</td><td data-label="Good for">1 to 2 people, one bathroom</td></tr>
+            <tr><td data-label="Size"><strong>210 litres</strong></td><td data-label="Unvented price">from £1,510</td><td data-label="Good for">3 to 4 people, a bathroom and a small en-suite</td></tr>
+            <tr><td data-label="Size"><strong>250 to 300 litres</strong></td><td data-label="Unvented price">from £1,650</td><td data-label="Good for">4 or more people, two or three bathrooms</td></tr>
           </tbody>
         </table>
       </div>
@@ -156,12 +217,13 @@ const faqs = [
     <div class="brx-wrap">
       <h2>Do I need a new cylinder for a Formby loft conversion or en-suite?</h2>
       <p class="brx-answer">If the loft tank feeds your hot water, yes. Once the tank goes, the old vented cylinder cannot work. An unvented cylinder fixes this.</p>
-      <p>Loft conversions are popular in Formby. Most need the cold water tank taken out, to free up headroom and floor space. A change from vented to unvented starts from £1,895, including VAT.</p>
+      <p>Loft conversions are popular in Formby. Most need the cold water tank taken out, to free up headroom and floor space. A change from vented to unvented starts from £1,840, including VAT.</p>
       <p>This is G3 work, so a general plumber cannot do it. We agree dates with your loft builder so the cylinder goes in at the right stage. When it is done, the work is notified as the Building Regulations require.</p>
       <h3 id="ensuite">Will my hot water cope with a new en-suite?</h3>
       <p>On a vented system, adding another bathroom often shows up the low pressure. We check this at every bathroom survey and tell you if you need an upgrade.</p>
       <p>A new en-suite off the main bedroom is a common Formby project. If you already have two bathrooms, a third can be one too many for a loft tank system.</p>
-      <p>Our <a href="/bathroom-fitters-formby">bathroom fitters in Formby</a> can fit the en-suite and the new cylinder together. You get one team, one fixed price and no second firm to manage.</p>
+      <p>Our bathroom fitters can fit the en-suite and the new cylinder together. You get one team, one fixed price and no second firm to manage.</p>
+      <a class="sg-linkcard" href="/bathroom-fitters-formby"><span><strong>Bathroom fitters in Formby</strong><small>En-suites and bathrooms, with the cylinder under one price</small></span><span aria-hidden="true">→</span></a>
       <div class="brx-cta">
         <p><strong>Planning an en-suite or loft conversion?</strong> Call to book a free survey. We will size the cylinder and price it all in writing.</p>
         <a href={TEL} class="brx-btn">Call {PHONE}</a>
@@ -193,7 +255,7 @@ const faqs = [
           </ul>
         </div>
       </div>
-      <p style="margin-top:1rem;">Most cylinders last 15 to 25 years. A planned swap from £750 costs far less than a burst. We find the cause first and tell you honestly if a repair will do.</p>
+      <p style="margin-top:1rem;">Most cylinders last 15 to 25 years. A planned swap from £1,165 costs far less than a burst. We find the cause first and tell you honestly if a repair will do.</p>
     </div>
   </section>
 

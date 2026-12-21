@@ -1,0 +1,134 @@
+---
+// The cylinders we fit, with fitted prices by size, and "included vs extra".
+// Every number comes from src/data/cylinders.ts.
+import { CYLINDERS, SMART, LABOUR, FITTINGS, CONVERSION_EXTRA, IMMERSION, SERVICE, SERVICE_WITH_BOILER, WATER, gbp, cyl, type Area } from '../data/cylinders';
+import '../styles/hq.css';
+interface Props { area?: Area; part?: 'range' | 'extras' }
+const { area = 'liverpool', part = 'range' } = Astro.props;
+const w = WATER[area];
+const by = (b: string) => CYLINDERS.filter((c) => c.brand === b && c.kind === 'unvented');
+const gl = by('Gledhill'), oso = by('OSO');
+const mx = cyl('mixergy-120'), vt = cyl('vented');
+const osoNote = w.oso
+  ? `Liverpool water is soft, so OSO's warranty conditions are easy to meet.`
+  : `OSO's warranty does not cover limescale damage, and water in ${w.label} is ${w.hardness}. We fit OSO here with a water softener or scale reducer, priced at the free survey.`;
+const cards = [
+  { brand: 'Gledhill', title: 'Gledhill StainlessLite Plus', tag: w.oso ? 'Best value' : 'Our first choice', list: gl,
+    points: ['Stainless steel tank, made in Blackpool', '25 years on the tank, 2 years on parts, registered for you', 'Comes with its inlet valves, expansion vessel and tundish', 'Slimline versions for narrow cupboards'] },
+  { brand: 'OSO', title: 'OSO Super Coil S2C', tag: w.oso ? 'Our first choice' : 'Soft water only', list: oso,
+    points: ['Stainless steel tank, made in Norway', '25 years on the tank, 2 years on parts', 'Arrives pre-plumbed: valves, expansion vessel and mixing valve fitted at the factory, so the job is neater', osoNote] },
+];
+---
+{part === 'range' && (
+  <div class="cr">
+    <div class="cr-grid">
+      {cards.map((c) => (
+        <article class={`cr-card${c.tag === 'Our first choice' ? ' cr-top' : ''}`}>
+          <p class="cr-tag">{c.tag}</p>
+          <h3>{c.title}</h3>
+          <p class="cr-kind">Unvented, mains pressure, for gas boilers</p>
+          <table class="cr-t">
+            <thead><tr><th>Size</th><th>Fitted, inc VAT</th></tr></thead>
+            <tbody>{c.list.map((x) => <tr><td>{x.size}</td><td>{gbp(x.price)}</td></tr>)}</tbody>
+          </table>
+          <ul>{c.points.map((t) => <li>{t}</li>)}</ul>
+        </article>
+      ))}
+      <article class="cr-card">
+        <p class="cr-tag">Smart, no gas needed</p>
+        <h3>Mixergy X 120 litre</h3>
+        <p class="cr-kind">Unvented, electric, for flats</p>
+        <p class="cr-price"><span>{gbp(mx.price)}</span><small>fitted, inc VAT</small></p>
+        <ul>
+          <li>Heats from the top down, so you can heat a quarter of the tank for a shower instead of all of it</li>
+          <li>Mixergy says a quarter heats in about 44 minutes, the full tank in about 140</li>
+          <li>Controlled from the Mixergy app and works with cheaper smart electricity tariffs</li>
+          <li>930mm tall and 550mm wide. A 475mm slimline version is available</li>
+          <li>{mx.warranty}</li>
+          <li>Best for 1 to 2 people who mostly shower</li>
+        </ul>
+      </article>
+      <article class="cr-card">
+        <p class="cr-tag">Loft tank systems</p>
+        <h3>Vented copper cylinder</h3>
+        <p class="cr-kind">Gledhill EnviroFoam, 117 litres, 900 x 450mm</p>
+        <p class="cr-price"><span>{gbp(vt.price)}</span><small>fitted, inc VAT</small></p>
+        <ul>
+          <li>Like-for-like swap: your loft tank stays</li>
+          <li>The most common size in Liverpool homes</li>
+          <li>Immersion heater fitted as a backup</li>
+          <li>Usually done in one day</li>
+        </ul>
+      </article>
+    </div>
+    <h3 class="cr-h">How we work out the price</h3>
+    <p>Every cylinder price is the cylinder at its normal merchant retail price, plus {gbp(FITTINGS.unvented)} for pipe and fittings ({gbp(FITTINGS.vented)} on a vented cylinder), plus {gbp(LABOUR)} to fit it. We check the retail prices with at least two UK merchants and use the higher one, so the price on this page is the price you pay. Prices were last checked in December 2026.</p>
+  </div>
+)}
+
+{part === 'extras' && (
+  <div class="hx">
+    <div class="hx-col hx-in">
+      <h3>Included in every cylinder price</h3>
+      <ul>
+        <li>The new cylinder, supplied and fitted</li>
+        <li>Safety valves, expansion vessel and tundish on unvented cylinders</li>
+        <li>Discharge pipe to a safe place outside</li>
+        <li>Cylinder thermostat and motorised valve, wired so the boiler only runs when it is needed</li>
+        <li>All pipe, valves and fittings</li>
+        <li>Testing every safety valve and setting the temperature</li>
+        <li>Building Regulations notice for unvented cylinders</li>
+        <li>Benchmark record filled in and the maker's warranty registered</li>
+        <li>Old cylinder drained, removed and taken away</li>
+        <li>12-month guarantee on our work</li>
+      </ul>
+    </div>
+    <div class="hx-col">
+      <h3>Fixed extras, if you want them</h3>
+      <table class="hx-t">
+        <tbody>
+          <tr><td>Change from a loft tank to unvented</td><td>+{gbp(CONVERSION_EXTRA)}</td></tr>
+          {SMART.map((s) => <tr><td>{s.name}, fitted with the cylinder</td><td>+{gbp(s.price)}</td></tr>)}
+          <tr><td>Immersion heater, vented cylinder</td><td>{gbp(IMMERSION.vented)}</td></tr>
+          <tr><td>Immersion heater, unvented cylinder</td><td>{gbp(IMMERSION.unvented)}</td></tr>
+          <tr><td>Unvented cylinder yearly service</td><td>{gbp(SERVICE)}</td></tr>
+          <tr><td>Boiler and cylinder serviced on one visit</td><td>{gbp(SERVICE_WITH_BOILER)}</td></tr>
+        </tbody>
+      </table>
+      <h3>Priced at the free survey</h3>
+      <table class="hx-t hx-s">
+        <tbody>
+          <tr><td><strong>Moving the cylinder to a new place</strong><small>Depends on the pipe runs and the discharge route</small></td></tr>
+          <tr><td><strong>A bigger mains water pipe</strong><small>Only if your pressure or flow test is too low for unvented</small></td></tr>
+          {w.scale
+            ? <tr><td><strong>Scale reducer for hard water</strong><small>Water in {w.label} is {w.hardness}. Makers ask for scale protection above 200 mg/l</small></td></tr>
+            : <tr><td><strong>Water softener for an OSO cylinder</strong><small>{w.oso ? 'Only in hard water areas outside Liverpool' : `Water in ${w.label} is ${w.hardness}`}</small></td></tr>}
+          <tr><td><strong>New electric circuit for a smart electric cylinder</strong><small>Only if there is no immersion heater circuit already</small></td></tr>
+          <tr><td><strong>Boiler change to heat a cylinder</strong><small>A combi cannot heat a cylinder. See our central heating prices</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
+
+<style>
+  .cr-grid { display: grid; gap: 1rem; margin-top: 1rem; }
+  @media (min-width: 760px) { .cr-grid { grid-template-columns: 1fr 1fr; } }
+  .cr-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 1.1rem 1.2rem; }
+  .cr-top { border-color: #fdba74; box-shadow: 0 0 0 1px #fdba74; }
+  .cr-tag { display: inline-block; margin: 0 0 0.5rem; background: #fff7ed; color: #9a3412; font-weight: 800; font-size: 0.85rem; border-radius: 999px; padding: 0.2rem 0.65rem; }
+  .cr-card h3 { margin: 0; font-size: 1.25rem; color: var(--navy, #1e3a5f); }
+  .cr-kind { margin: 0.2rem 0 0.7rem; color: #475569; font-weight: 600; font-size: 0.95rem; }
+  .cr-t { width: 100%; border-collapse: collapse; margin-bottom: 0.8rem; }
+  .cr-t th { text-align: left; font-size: 0.85rem; color: #475569; padding: 0 0 0.3rem; }
+  .cr-t th + th, .cr-t td + td { text-align: right; }
+  .cr-t td { padding: 0.45rem 0; border-top: 1px solid #e2e8f0; }
+  .cr-t td + td { font-weight: 900; color: var(--navy, #1e3a5f); font-size: 1.1rem; white-space: nowrap; }
+  .cr-price { margin: 0 0 0.7rem; }
+  .cr-price span { display: block; font: 900 2.1rem/1 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif; color: var(--navy, #1e3a5f); }
+  .cr-price small { display: block; font-weight: 700; font-size: 0.9rem; color: #475569; margin-top: 0.2rem; }
+  .cr-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .cr-card li { position: relative; padding-left: 1.5rem; line-height: 1.45; }
+  .cr-card li::before { content: '✓'; position: absolute; left: 0; font-weight: 900; color: #15803d; }
+  .cr-h { margin-top: 1.4rem; }
+</style>

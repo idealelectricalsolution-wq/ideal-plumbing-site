@@ -1,72 +1,87 @@
 ---
 import ServiceGuide from '../components/ServiceGuide.astro';
+import CylinderRange from '../components/CylinderRange.astro';
+import CylinderCalculator from '../components/CylinderCalculator.astro';
+import { cyl, SMART, FROM, CONVERSION_EXTRA, IMMERSION, SERVICE, SERVICE_WITH_BOILER, gbp } from '../data/cylinders';
 const URL_ = 'https://liverpoolemergencyplumber.co.uk/hot-water-cylinders-liverpool';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
+const G150 = gbp(cyl('gl-150').price), G210 = gbp(cyl('gl-210').price), G300 = gbp(cyl('gl-300').price);
+const O150 = gbp(cyl('oso-150').price), O210 = gbp(cyl('oso-210').price), O300 = gbp(cyl('oso-300').price);
+const VENT = gbp(FROM.vented), CONV = gbp(FROM.conversion), MIX = gbp(FROM.smart);
+const HIVE = gbp(SMART[0].price), WISER = gbp(SMART[1].price);
 
 const packages = [
-  { id: 'vented', tier: 'Loft tank systems', name: 'Vented cylinder replaced', price: '£750', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Like-for-like swap on a loft tank system', 'Immersion heater fitted', 'Old cylinder taken away', 'Usually done in one day'] },
-  { id: 'unvented-150', tier: 'Mains pressure', popular: true, name: 'Unvented cylinder, 150 litres', price: '£1,450', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Suits 1 to 2 people, one bathroom', 'Fitted by a G3 qualified engineer', 'All safety valves fitted and tested', 'Notified as Building Regulations require'] },
-  { id: 'unvented-210', tier: 'Family homes', name: 'Unvented cylinder, 210 litres', price: '£1,695', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Suits 3 to 4 people', 'One bathroom, or a bath and en-suite shower', 'Expansion vessel and discharge pipe', 'Old cylinder taken away'] },
-  { id: 'unvented-250', tier: 'Bigger homes', name: 'Unvented cylinder, 250 to 300 litres', price: '£1,995', from: true, unit: 'supplied and fitted, inc VAT',
-    points: ['Suits 4 or more people', 'Two bathrooms used at once', 'Mains pressure at every tap', 'Free survey to confirm the size'] },
+  { id: 'gledhill', tier: 'Best value', name: 'Gledhill StainlessLite Plus, unvented', price: G150, from: true, unit: 'supplied and fitted, inc VAT',
+    points: [`150 litres ${G150}, 210 litres ${G210}, 250 or 300 litres ${G300}`, '25 years on the tank, 2 years on parts', 'Mains pressure hot water for gas boilers', 'Fitted by a G3 qualified engineer'] },
+  { id: 'oso', tier: 'Our first choice', popular: true, name: 'OSO Super Coil S2C, unvented', price: O150, from: true, unit: 'supplied and fitted, inc VAT',
+    points: [`150 litres ${O150}, 210 litres ${O210}, 250 or 300 litres ${O300}`, '25 years on the tank, 2 years on parts', 'Arrives pre-plumbed, so the job is neater', "Suits Liverpool's soft water"] },
+  { id: 'vented', tier: 'Loft tank systems', name: 'Vented copper cylinder replaced', price: VENT, unit: 'supplied and fitted, inc VAT',
+    points: ['Gledhill 117 litre copper cylinder, 900 x 450mm', 'Like-for-like swap, your loft tank stays', 'Immersion heater fitted', 'Usually done in one day'] },
+  { id: 'smart', tier: 'Smart, no gas', name: 'Mixergy X 120 litre smart electric', price: MIX, unit: 'supplied and fitted, inc VAT',
+    points: ['For flats without gas', 'Heats only the water you need', 'Run from the Mixergy app', '25 years on the tank once registered'] },
 ];
 
 const faqs = [
-  { q: 'How much does a hot water cylinder cost in Liverpool?', a: 'With us, a vented cylinder replaced starts from £750 including VAT. An unvented cylinder starts from £1,450 for 150 litres, £1,695 for 210 litres and £1,995 for 250 to 300 litres. Changing from vented to unvented starts from £1,895. We give you a fixed written price after a free survey.' },
+  { q: 'How much does a hot water cylinder cost in Liverpool?', a: `With us, an unvented cylinder starts from ${G150} fitted, including VAT, for a 150 litre Gledhill. A 210 litre Gledhill is ${G210}. An OSO cylinder is ${O150} for 150 litres and ${O210} for 210 litres. A vented copper cylinder replaced is ${VENT}. Changing from a loft tank to unvented starts from ${CONV}. We fix the price in writing after a free survey.` },
+  { q: 'Which is better, Gledhill or OSO?', a: `Both have a stainless steel tank with 25 years of cover on the tank and 2 years on parts. Gledhill is the better value, from ${G150} fitted. OSO arrives pre-plumbed from the factory, which makes a neater job, and costs from ${O150}. OSO suits Liverpool because the water is soft, and OSO does not cover limescale damage.` },
   { q: 'What is the difference between a vented and unvented cylinder?', a: 'A vented cylinder is fed by a cold water tank in the loft, so the pressure is low. An unvented cylinder is fed straight from the mains, so you get mains pressure hot water. Unvented cylinders must be fitted by a G3 qualified engineer.' },
   { q: 'Should I get a cylinder or a combi boiler?', a: 'A combi heats water as you use it, with no tank. It suits flats and homes with one bathroom. A system boiler with an unvented cylinder suits homes with two bathrooms or more, because two showers can run at once. We will tell you which suits you at the free survey.' },
   { q: 'What size hot water cylinder do I need?', a: 'As a guide, 150 litres for 1 to 2 people, 210 litres for 3 to 4 people, and 250 to 300 litres for bigger families or two bathrooms. We check your home and how you use hot water before we pick a size.' },
-  { q: 'Will an unvented cylinder work with my water pressure?', a: 'It needs a good mains supply, with enough pressure and flow. We test both at the survey before we quote. If your supply is too weak, we tell you straight away and suggest the best option.' },
-  { q: 'How long does it take to fit a new cylinder?', a: 'Most cylinder swaps are done in one day. A tight airing cupboard or a change from vented to unvented can take a little longer. We tell you the time at the survey.' },
+  { q: 'Will an unvented cylinder work with my water pressure?', a: 'It needs a good mains supply, with enough pressure and flow. We test both at the free survey before we quote. If your supply is too weak, we tell you straight away and suggest the best option.' },
+  { q: 'Can I control my hot water cylinder from my phone?', a: `Yes. We fit a Hive heating and hot water thermostat for ${HIVE}, or a Drayton Wiser 2-channel kit for ${WISER}, at the same time as the cylinder. A Mixergy X smart cylinder is run from its own app.` },
+  { q: 'How long does it take to fit a new cylinder?', a: 'Most cylinder swaps are done in one day. A change from a loft tank to unvented can take a second day. We tell you the time at the survey.' },
   { q: 'Are your engineers G3 qualified?', a: 'Yes. All our engineers are G3 qualified to fit and service unvented cylinders. The work is notified as the Building Regulations require, and you get the paperwork to keep.' },
-  { q: 'Does an unvented cylinder need a yearly service?', a: 'Yes. Makers ask for a service every year to keep the warranty valid, and it keeps the safety valves working. Our unvented cylinder service is £120 including VAT.' },
-  { q: 'How much is a new immersion heater?', a: 'An immersion heater on a vented cylinder is £175 including VAT. On an unvented cylinder it is £275, because it needs the right part for that cylinder. Both are supplied and fitted.' },
-  { q: 'Can you run out of hot water with a cylinder?', a: 'Yes. A cylinder holds a set amount of hot water. If it is all used, you wait while it heats up again. That is why getting the right size matters.' },
+  { q: 'Does an unvented cylinder need a yearly service?', a: `Yes. Gledhill, OSO and Mixergy all ask for a yearly service to keep the warranty, and it checks the safety valves still work. Our unvented cylinder service is ${gbp(SERVICE)} including VAT, or ${gbp(SERVICE_WITH_BOILER)} with your boiler service on the same visit.` },
+  { q: 'How much is a new immersion heater?', a: `An immersion heater on a vented cylinder is ${gbp(IMMERSION.vented)} including VAT. On an unvented cylinder it is ${gbp(IMMERSION.unvented)}, because it needs the right part for that cylinder. Both are supplied and fitted.` },
   { q: 'Can a leaking cylinder be repaired?', a: 'If the leak is from a valve or a fitting, often yes. If the tank itself is leaking, it needs replacing. We find out which it is on the visit. Repairs are charged at our first-hour rate, from £120.' },
   { q: 'Do you take the old cylinder away?', a: 'Yes. We drain it, take it out and take it away. This is included in the price.' },
-  { q: 'Which cylinder brands do you fit?', a: 'We fit leading UK brands, including Megaflo, Gledhill, Telford, Joule and Ariston. We pick the right one for your space, your budget and your boiler.' },
   { q: 'Are you Gas Safe registered?', a: 'Yes. Gas work is done by our Gas Safe registered engineers. You can check any engineer on the Gas Safe Register before they start.' },
 ];
 ---
 
 <ServiceGuide
   url={URL_}
-  title="Hot Water Cylinder Installation Liverpool | From £750 | G3 Qualified"
-  description="Hot water cylinder installation in Liverpool. Vented from £750, unvented from £1,450 (150L) inc VAT. G3 qualified engineers, free survey, fixed written price. Call 0151 558 0334."
+  title={`Hot Water Cylinder Installation Liverpool | Unvented From ${G150} | G3`}
+  description={`Unvented cylinders fitted in Liverpool from ${G150} inc VAT: Gledhill from ${G150}, OSO from ${O150}, Mixergy smart ${MIX}. Vented ${VENT}. G3 qualified, free survey. Call 0151 558 0334.`}
   h1="Hot Water Cylinder Installation Liverpool"
-  badge="Vented and unvented · G3 qualified"
-  intro="New hot water cylinders fitted across Liverpool. Vented cylinders from £750 and unvented cylinders from £1,450, including VAT. All our engineers are G3 qualified. We survey for free and give you a fixed written price."
-  stats={[['£750', 'Vented, from'], ['£1,450', 'Unvented, from']]}
+  badge="Gledhill, OSO and Mixergy · G3 qualified"
+  intro={`New hot water cylinders fitted across Liverpool, with the make and the price on this page. Gledhill unvented from ${G150}, OSO from ${O150} and vented copper ${VENT}, including VAT. All our engineers are G3 qualified. We survey for free and give you a fixed written price.`}
+  stats={[[G150, 'Unvented, fitted'], [VENT, 'Vented, fitted']]}
   ticks={['G3 Qualified', 'Gas Safe Registered', 'Free Survey', '12-Month Guarantee']}
   pkTitle="Hot water cylinder prices"
-  pkLede="Priced by size, supplied and fitted, including VAT. No call-out fee."
+  pkLede="Named cylinders, priced by size, supplied and fitted, including VAT. No call-out fee."
   packages={packages}
-  pkNote="Prices are a guide for a straight swap in the same place. Your final fixed price comes after a free survey. Moving a cylinder or changing from vented to unvented costs more (see the table below)."
+  pkNote={`Prices are for a swap in the same place. Changing from a loft tank to unvented adds ${gbp(CONVERSION_EXTRA)}. Your fixed written price comes after a free survey.`}
   factsTitle="Hot water cylinders at a glance"
   facts={[
-    ['Price', 'Vented from £750. Unvented from £1,450 (150 litres) to £1,995 (250 to 300 litres).'],
+    ['Price', `Gledhill unvented ${G150} to ${G300}. OSO ${O150} to ${O300}. Vented copper ${VENT}. Mixergy X smart ${MIX}. All fitted, inc VAT.`],
+    ['Makes', 'Gledhill StainlessLite Plus, OSO Super Coil S2C, Mixergy X, Gledhill copper.'],
+    ['Warranty', '25 years on unvented tanks, 2 years on parts, registered for you.'],
     ['Time', 'Most swaps are done in one day.'],
     ['Who', 'G3 qualified engineers, part of our team led by James.'],
     ['Survey', 'Free. We test your water pressure and flow first.'],
-    ['Guarantee', '12 months on our work, plus the maker\'s warranty.'],
+    ['Water', 'Liverpool water is soft, which suits every cylinder we fit.'],
     ['Area', 'All of Liverpool, plus Wirral, Sefton, Knowsley and St Helens.'],
   ]}
   toc={[
     ['cost', 'How much does a cylinder cost?'],
+    ['range', 'Which cylinders do you fit?'],
+    ['price-calculator', 'Price calculator'],
+    ['included', 'Included and extras'],
     ['types', 'Vented or unvented?'],
     ['size', 'What size do I need?'],
     ['pressure', 'Will unvented work in my home?'],
+    ['smart', 'Smart hot water controls'],
+    ['water', 'Soft water and your warranty'],
     ['signs', 'Repair or replace?'],
     ['how', 'How does it work?'],
     ['service', 'Unvented cylinder service'],
-    ['brands', 'Brands and special cylinders'],
+    ['brands', 'Other brands and special cylinders'],
   ]}
   reviews={['Ellie J', 'Roger D', 'Mark L', 'Peter H']}
   faqs={faqs}
+  openLayout
   areasTitle="Where do you fit hot water cylinders?"
   areasText="Every Liverpool postcode, plus the Wirral, St Helens, Formby and the rest of Sefton and Knowsley."
   areas={[
@@ -85,49 +100,67 @@ const faqs = [
     { href: '/boiler-installation-liverpool', title: 'Boiler installation', text: 'New combi boilers from £1,650 fully fitted' },
     { href: '/central-heating-installation-liverpool', title: 'Central heating installation', text: 'Full systems from £4,495' },
     { href: '/showers-liverpool', title: 'Showers', text: 'Mixer, electric and power showers fitted' },
-    { href: '/power-flushing-liverpool', title: 'Power flushing', text: 'From £395, clears sludge from your system' },
+    { href: '/boiler-service-liverpool', title: 'Boiler service', text: `£120, or ${gbp(SERVICE_WITH_BOILER)} with your cylinder` },
   ]}
   finalTitle="Book your free cylinder survey"
-  finalText="Vented from £750. Unvented from £1,450. G3 qualified engineers and a fixed written price."
+  finalText={`Gledhill unvented from ${G150}. OSO from ${O150}. Vented ${VENT}. G3 qualified engineers and a fixed written price.`}
   serviceName="Hot Water Cylinder Installation Liverpool"
   serviceType="Hot water cylinder installation"
-  serviceDesc="Vented and unvented hot water cylinders supplied and fitted across Liverpool and Merseyside by G3 qualified engineers. Immersion heaters, unvented cylinder servicing and vented to unvented conversions."
+  serviceDesc={`Gledhill, OSO and Mixergy hot water cylinders supplied and fitted across Liverpool by G3 qualified engineers. Unvented from ${G150}, vented ${VENT}, inc VAT. Immersion heaters, smart hot water controls, yearly servicing and loft tank to unvented conversions.`}
 >
   <section class="brx-sec brx-tint" id="cost">
     <div class="brx-wrap">
       <h2>How much does a hot water cylinder cost in Liverpool?</h2>
-      <p class="brx-answer">A vented cylinder replaced starts from £750. An unvented cylinder starts from £1,450, and the price goes up with the size. All prices include VAT.</p>
+      <p class="brx-answer">An unvented cylinder costs from {G150} fitted, for a 150 litre Gledhill. A vented copper cylinder replaced is {VENT}. Every price includes VAT, and we name the cylinder you get.</p>
       <div class="brx-table-wrap">
         <table class="brx-table stk stk-price">
           <thead><tr><th>Job</th><th>Price, inc VAT</th></tr></thead>
           <tbody>
-            <tr><td>Vented cylinder replaced</td><td>from £750</td></tr>
-            <tr><td>Unvented cylinder, 150 litres</td><td>from £1,450</td></tr>
-            <tr><td>Unvented cylinder, 210 litres</td><td>from £1,695</td></tr>
-            <tr><td>Unvented cylinder, 250 to 300 litres</td><td>from £1,995</td></tr>
-            <tr><td>Change from vented to unvented</td><td>from £1,895</td></tr>
-            <tr><td>Immersion heater, vented cylinder</td><td>£175</td></tr>
-            <tr><td>Immersion heater, unvented cylinder</td><td>£275</td></tr>
-            <tr><td>Unvented cylinder yearly service</td><td>£120</td></tr>
+            <tr><td>Gledhill StainlessLite Plus, 150 litres</td><td>{G150}</td></tr>
+            <tr><td>Gledhill StainlessLite Plus, 210 litres</td><td>{G210}</td></tr>
+            <tr><td>Gledhill StainlessLite Plus, 250 or 300 litres</td><td>{G300}</td></tr>
+            <tr><td>OSO Super Coil S2C, 150 litres</td><td>{O150}</td></tr>
+            <tr><td>OSO Super Coil S2C, 210 litres</td><td>{O210}</td></tr>
+            <tr><td>OSO Super Coil S2C, 250 or 300 litres</td><td>{O300}</td></tr>
+            <tr><td>Mixergy X 120 litre smart electric cylinder</td><td>{MIX}</td></tr>
+            <tr><td>Vented copper cylinder replaced, 117 litres</td><td>{VENT}</td></tr>
+            <tr><td>Change from a loft tank to unvented</td><td>+{gbp(CONVERSION_EXTRA)}</td></tr>
+            <tr><td>Immersion heater, vented cylinder</td><td>{gbp(IMMERSION.vented)}</td></tr>
+            <tr><td>Immersion heater, unvented cylinder</td><td>{gbp(IMMERSION.unvented)}</td></tr>
+            <tr><td>Unvented cylinder yearly service</td><td>{gbp(SERVICE)}</td></tr>
             <tr><td>Repairs and fault finding, weekdays 9am to 4pm</td><td>£120 first hour</td></tr>
           </tbody>
         </table>
       </div>
-      <h3>What is in the price?</h3>
-      <ul class="sg-ticks">
-        <li>The new cylinder, supplied and fitted</li>
-        <li>All pipe connections, valves and fittings</li>
-        <li>Safety valves, expansion vessel and discharge pipe on unvented cylinders</li>
-        <li>Testing and setting up before we leave</li>
-        <li>Old cylinder drained, removed and taken away</li>
-        <li>Building Regulations paperwork for unvented cylinders</li>
-        <li>12-month workmanship guarantee</li>
-      </ul>
       <p>Repairs out of hours are £150 for the first hour in the evening, at night and at weekends, and £180 on bank holidays. There is no call-out fee. If a job needs more time, we tell you the price before we carry on.</p>
     </div>
   </section>
 
-  <section class="brx-sec" id="types">
+  <section class="brx-sec" id="range">
+    <div class="brx-wrap">
+      <h2>Which hot water cylinders do you fit, and what do they cost?</h2>
+      <p class="brx-answer">We fit Gledhill StainlessLite Plus and OSO Super Coil S2C unvented cylinders, the Mixergy X smart electric cylinder, and Gledhill copper cylinders for loft tank systems. Each price below is fitted, including VAT.</p>
+      <CylinderRange area="liverpool" />
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="price-calculator">
+    <div class="brx-wrap">
+      <h2>What will my cylinder cost? Work it out now</h2>
+      <p class="brx-answer">Pick the job, the size, the make and any smart control. The price updates as you go, and it is the price we fix in writing after the free survey unless the survey finds something on the list of survey items.</p>
+      <CylinderCalculator area="liverpool" />
+    </div>
+  </section>
+
+  <section class="brx-sec" id="included">
+    <div class="brx-wrap">
+      <h2>What is included in the price, and what costs extra?</h2>
+      <p class="brx-answer">The cylinder, its safety parts, all pipe and fittings, the controls, the paperwork and taking the old cylinder away are all included. Extras have fixed prices, and only a few things are priced at the survey.</p>
+      <CylinderRange area="liverpool" part="extras" />
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="types">
     <div class="brx-wrap">
       <h2>Vented or unvented: which do I need?</h2>
       <p class="brx-answer">If you are happy with your shower and have a loft tank, a vented swap is the cheapest fix. If you want stronger showers or two bathrooms at once, go unvented.</p>
@@ -141,41 +174,41 @@ const faqs = [
             <tr><td data-label="Compare"><strong>Loft tank</strong></td><td data-label="Vented cylinder">Needed</td><td data-label="Unvented cylinder">Not needed for hot water</td></tr>
             <tr><td data-label="Compare"><strong>Who can fit it</strong></td><td data-label="Vented cylinder">A qualified plumber</td><td data-label="Unvented cylinder">A G3 qualified engineer only</td></tr>
             <tr><td data-label="Compare"><strong>Yearly service</strong></td><td data-label="Vented cylinder">Not usually needed</td><td data-label="Unvented cylinder">Yes, to keep the warranty</td></tr>
-            <tr><td data-label="Compare"><strong>Price with us</strong></td><td data-label="Vented cylinder">from £750</td><td data-label="Unvented cylinder">from £1,450</td></tr>
+            <tr><td data-label="Compare"><strong>Price with us</strong></td><td data-label="Vented cylinder">{VENT}</td><td data-label="Unvented cylinder">from {G150}</td></tr>
           </tbody>
         </table>
       </div>
       <h3>Direct and indirect cylinders</h3>
-      <p>An indirect cylinder is heated by your boiler. Hot water from the boiler runs through a coil inside the tank. This is the most common type in Liverpool homes. It usually has an immersion heater as a backup.</p>
-      <p>A direct cylinder is heated by an immersion heater only. You find these in all-electric homes. We fit and replace both types.</p>
+      <p>An indirect cylinder is heated by your boiler. Hot water from the boiler runs through a coil inside the tank. This is the most common type in Liverpool homes, and the Gledhill and OSO cylinders on this page are indirect. They have an immersion heater as a backup.</p>
+      <p>A direct cylinder is heated by electricity only. You find these in flats and all-electric homes. The Mixergy X is a direct cylinder, at {MIX} fitted.</p>
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="size">
+  <section class="brx-sec" id="size">
     <div class="brx-wrap">
       <h2>What size hot water cylinder do I need?</h2>
       <p class="brx-answer">It depends on how many people live in your home and how many bathrooms you use at once. Too small and you run out. Too big and you heat water you never use.</p>
       <div class="brx-table-wrap">
         <table class="brx-table stk stk-price">
-          <thead><tr><th>Size</th><th>Unvented price</th><th>Good for</th></tr></thead>
+          <thead><tr><th>Size</th><th>Gledhill / OSO, fitted</th><th>Good for</th></tr></thead>
           <tbody>
-            <tr><td data-label="Size"><strong>150 litres</strong></td><td data-label="Unvented price">from £1,450</td><td data-label="Good for">1 to 2 people, one bathroom, flats and small homes</td></tr>
-            <tr><td data-label="Size"><strong>210 litres</strong></td><td data-label="Unvented price">from £1,695</td><td data-label="Good for">3 to 4 people, one bathroom, or a bath and a small en-suite</td></tr>
-            <tr><td data-label="Size"><strong>250 to 300 litres</strong></td><td data-label="Unvented price">from £1,995</td><td data-label="Good for">4 or more people, two bathrooms, lots of baths</td></tr>
+            <tr><td data-label="Size"><strong>150 litres</strong></td><td data-label="Gledhill / OSO, fitted">{G150} / {O150}</td><td data-label="Good for">1 to 2 people, one bathroom, flats and small homes</td></tr>
+            <tr><td data-label="Size"><strong>210 litres</strong></td><td data-label="Gledhill / OSO, fitted">{G210} / {O210}</td><td data-label="Good for">3 to 4 people, one bathroom, or a bath and a small en-suite</td></tr>
+            <tr><td data-label="Size"><strong>250 or 300 litres</strong></td><td data-label="Gledhill / OSO, fitted">{G300} / {O300}</td><td data-label="Good for">4 or more people, two bathrooms, lots of baths</td></tr>
           </tbody>
         </table>
       </div>
       <p>This is a guide. Baths use far more hot water than showers. A big bath or a rain shower can push you up a size. We ask how you use hot water at the survey, then pick the size.</p>
-      <p>We also check the space. Many Liverpool terraces have a small airing cupboard. A slim or shorter cylinder can often fit where a standard one will not.</p>
+      <p>We also check the space. Many Liverpool terraces have a small airing cupboard. The OSO is 595mm wide. Gledhill makes slimline versions 475mm wide, which often fit where a standard cylinder will not.</p>
     </div>
   </section>
 
-  <section class="brx-sec" id="pressure">
+  <section class="brx-sec brx-tint" id="pressure">
     <div class="brx-wrap">
       <h2>Will an unvented cylinder work in my home?</h2>
-      <p class="brx-answer">It will if your mains water supply is strong enough. We test your water pressure and flow at the survey, before we give you a price.</p>
+      <p class="brx-answer">It will if your mains water supply is strong enough. We test your water pressure and flow at the free survey, before we give you a price.</p>
       <p>An unvented cylinder can only give you what the mains gives it. Every maker sets a minimum pressure and flow. Some older Liverpool homes still have a narrow or old supply pipe. That can limit the flow, even when the pressure looks fine.</p>
-      <p>If your supply is too weak, we tell you straight away. You will not pay for a cylinder that cannot do its job. We explain your options, such as keeping a vented system with a better cylinder.</p>
+      <p>If your supply is too weak, we tell you straight away. You will not pay for a cylinder that cannot do its job. We explain your options, such as keeping a vented system with a new copper cylinder.</p>
       <h3>An unvented cylinder also needs</h3>
       <ul class="sg-ticks">
         <li>A discharge pipe from the safety valves to a safe place outside</li>
@@ -183,12 +216,43 @@ const faqs = [
         <li>A boiler that can heat it, such as a system or regular boiler</li>
       </ul>
       <h3>Combi boiler or cylinder?</h3>
-      <p>A combi boiler heats water as you use it. There is no tank, so it saves space. It suits flats and homes with one bathroom. See our <a href="/boiler-installation-liverpool">boiler installation prices</a>, from £1,650.</p>
-      <p>A cylinder stores hot water, ready to use. It suits busy homes with two bathrooms, because two showers can run at once. If you want to swap a cylinder for a combi, our <a href="/central-heating-installation-liverpool">combi conversion</a> starts from £2,345.</p>
+      <p>A combi boiler heats water as you use it. There is no tank, so it saves space. It suits flats and homes with one bathroom. A cylinder stores hot water, ready to use. It suits busy homes with two bathrooms, because two showers can run at once.</p>
+      <a class="sg-linkcard" href="/boiler-installation-liverpool"><span><strong>Combi boiler prices</strong><small>Five named boilers from £1,650 fully fitted</small></span><span aria-hidden="true">→</span></a>
+      <a class="sg-linkcard" href="/central-heating-installation-liverpool"><span><strong>Swap a cylinder for a combi</strong><small>Combi conversion from £2,345</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="signs">
+  <section class="brx-sec" id="smart">
+    <div class="brx-wrap">
+      <h2>Can I control my hot water cylinder from my phone?</h2>
+      <p class="brx-answer">Yes. We fit a Hive heating and hot water thermostat for {HIVE}, or a Drayton Wiser 2-channel kit for {WISER}, on the same day as your cylinder. Each lets you set hot water times and boost it from your phone.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table stk stk-price">
+          <thead><tr><th>Smart control</th><th>Fitted with a cylinder</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Smart control"><strong>Hive heating and hot water</strong></td><td data-label="Fitted with a cylinder">{HIVE}</td><td data-label="Best for">Simple app control of heating and hot water</td></tr>
+            <tr><td data-label="Smart control"><strong>Drayton Wiser 2-channel</strong></td><td data-label="Fitted with a cylinder">{WISER}</td><td data-label="Best for">Adding smart radiator valves room by room later</td></tr>
+            <tr><td data-label="Smart control"><strong>Mixergy X smart cylinder</strong></td><td data-label="Fitted with a cylinder">{MIX}</td><td data-label="Best for">Flats without gas, and cheaper smart electricity tariffs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>What the Building Regulations ask for</h3>
+      <p>A stored hot water system should have a cylinder thermostat, separate timing for hot water, and wiring that switches the boiler off when nothing needs heat. We fit all three with every cylinder, smart or not, so your boiler is not running for no reason.</p>
+      <p>Google Nest only controls a cylinder with its older third generation thermostat, so we fit Hive or Wiser instead.</p>
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="water">
+    <div class="brx-wrap">
+      <h2>Does Liverpool's soft water matter for a cylinder warranty?</h2>
+      <p class="brx-answer">Yes, in a good way. Liverpool water is soft, about 45 to 75 mg/l, so limescale is rarely a problem and every cylinder we fit keeps its full warranty without a water softener.</p>
+      <p>OSO's warranty does not cover damage from limescale, and OSO recommends a softener in hard water. Gledhill and the Benchmark checklist ask for a scale reducer where water is harder than 200 mg/l. Liverpool is well under both.</p>
+      <p>Water is harder in some areas we cover, such as Formby. There we fit a scale reducer, and we price it at the survey.</p>
+      <a class="sg-linkcard" href="/hot-water-cylinders-formby"><span><strong>Hot water cylinders in Formby</strong><small>Hard water area: what changes</small></span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="signs">
     <div class="brx-wrap">
       <h2>Does my cylinder need repairing or replacing?</h2>
       <p class="brx-answer">Many faults can be fixed, such as a failed immersion heater or a faulty valve. If the tank itself is leaking, it needs replacing.</p>
@@ -221,26 +285,26 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="how">
+  <section class="brx-sec brx-tint" id="how">
     <div class="brx-wrap">
       <h2>How does a cylinder installation work?</h2>
       <p class="brx-answer">We survey for free, give you a fixed written price, then fit the new cylinder. Most swaps are done in one day.</p>
       <ol class="sg-steps">
         <li><strong>Free survey.</strong> We check your space, your boiler and how much hot water you use. For unvented, we test your mains pressure and flow.</li>
-        <li><strong>Fixed written price.</strong> It covers the cylinder, the fittings, the safety parts and the paperwork. No surprises on the day.</li>
+        <li><strong>Fixed written price.</strong> It names the cylinder and covers the fittings, the safety parts and the paperwork. No surprises on the day.</li>
         <li><strong>Fitting day.</strong> We protect your floors, drain the old cylinder and take it out. Then we fit the new one and connect it up.</li>
         <li><strong>Testing.</strong> We fill the system, check for leaks and test every safety valve. We set the temperature and show you the controls.</li>
-        <li><strong>Paperwork.</strong> Unvented work is notified as the Building Regulations require. You get the certificate and the maker's warranty details to keep.</li>
+        <li><strong>Paperwork.</strong> Unvented work is notified as the Building Regulations require. We fill in the Benchmark record and register the maker's warranty for you.</li>
       </ol>
       <h3>Why G3 matters</h3>
       <p>An unvented cylinder holds hot water under mains pressure. Its safety valves must work every time. That is why the Building Regulations say only a qualified engineer can fit one. All our engineers are G3 qualified. Never let anyone fit an unvented cylinder without it.</p>
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="service">
+  <section class="brx-sec" id="service">
     <div class="brx-wrap">
       <h2>Do unvented cylinders need servicing?</h2>
-      <p class="brx-answer">Yes, once a year. Makers ask for it to keep the warranty valid, and it checks the safety parts still work. Our unvented cylinder service is £120 including VAT.</p>
+      <p class="brx-answer">Yes, once a year. Gledhill, OSO and Mixergy all ask for it to keep the 25-year tank warranty. Our unvented cylinder service is {gbp(SERVICE)} including VAT, or {gbp(SERVICE_WITH_BOILER)} with your boiler service on the same visit.</p>
       <h3>What the service includes</h3>
       <ul class="sg-ticks">
         <li>Test the temperature and pressure relief valve</li>
@@ -248,16 +312,17 @@ const faqs = [
         <li>Check the tundish and discharge pipe are clear</li>
         <li>Check the pressure reducing valve and inlet strainer</li>
         <li>Check the thermostats and immersion heater</li>
-        <li>Fill in the service record for your warranty</li>
+        <li>Fill in the Benchmark service record for your warranty</li>
       </ul>
-      <p>Book it with your <a href="/boiler-service-liverpool">boiler service</a> to save a second visit. We send you a reminder next year.</p>
+      <p>We send you a reminder each year, so the warranty never lapses.</p>
+      <a class="sg-linkcard" href="/boiler-service-liverpool"><span><strong>Boiler service</strong><small>£120, or {gbp(SERVICE_WITH_BOILER)} with your cylinder on one visit</small></span><span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <section class="brx-sec" id="brands">
+  <section class="brx-sec brx-tint" id="brands">
     <div class="brx-wrap">
-      <h2>Which cylinder brands do you fit?</h2>
-      <p class="brx-answer">We fit leading UK brands, including Megaflo, Gledhill, Telford, Joule and Ariston. We pick the one that suits your space, your boiler and your budget.</p>
+      <h2>Do you fit other cylinder brands?</h2>
+      <p class="brx-answer">Yes. If you want a Megaflo, Telford, Joule or another make, we price it the same way: the cylinder's retail price, plus pipe and fittings, plus our fitting charge. We recommend Gledhill and OSO because they give the best value for the warranty.</p>
       <h3>Special cylinders</h3>
       <ul class="sg-ticks">
         <li><strong>Heat pump cylinders.</strong> These have a bigger coil to work with the lower water temperature from a heat pump. We supply and fit them, ready for your heat pump installer.</li>
@@ -268,7 +333,7 @@ const faqs = [
       <div class="sg-cols">
         <div class="sg-box">
           <h3>Loft tank to mains pressure</h3>
-          <p>A Victorian terrace with an old copper cylinder and a loft tank. We fit an unvented cylinder. The showers get stronger, and the loft tank is no longer needed for hot water.</p>
+          <p>A Victorian terrace with an old copper cylinder and a loft tank. We fit an unvented cylinder, from {CONV} with the tank work. The showers get stronger, and the loft tank is no longer needed for hot water.</p>
         </div>
         <div class="sg-box">
           <h3>Combi struggling with two bathrooms</h3>
