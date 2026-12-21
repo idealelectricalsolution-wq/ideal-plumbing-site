@@ -16,6 +16,9 @@ const packages = [
 const faqs = [
   { q: 'Is a gas safe certificate the same as a gas safety certificate?', a: 'Yes. People call it a gas safe certificate, a landlord gas safety record or a CP12. They all mean the same yearly check, done by a Gas Safe registered engineer. In the Wirral ours costs £100 for up to two appliances.' },
   { q: 'How much is a CP12 on the Wirral?', a: 'A CP12 on the Wirral is £100 including VAT for up to two gas appliances, usually the boiler and hob. A third appliance, such as a gas oven, is £20 more. A CP12 and a boiler service together are £199. With 3 or more properties, each certificate is £80.' },
+  { q: 'Why are some CP12 prices on the Wirral lower than £100?', a: 'Checkatrade puts the Wirral average at £88, with most between £74 and £106. Prices differ mainly in how many appliances they cover, whether VAT is included, and whether there is a call-out fee. Ours is £100 including VAT for two appliances, with no call-out fee, or £80 each with 3 or more properties.' },
+  { q: 'Do you work with letting agents and property managers on the Wirral?', a: 'Yes. Agents get the £80 price per certificate, one point of contact, and a list of renewal dates for every property. We arrange access with the tenant and email the certificate to you and, if you want, to the landlord.' },
+  { q: 'Do you do commercial or catering (CP42) gas certificates?', a: 'No. We only do landlord and homeowner gas safety certificates for houses and flats. A commercial kitchen or business needs an engineer registered for commercial gas work.' },
   { q: 'Do you cover all CH postcodes?', a: 'Yes. We cover the whole Wirral, from Birkenhead CH41 and Wallasey CH44 to Heswall CH60, Bebington CH63 and Neston CH64. The price is the same in every CH postcode, with no call-out fee.' },
   { q: 'Does the CP12 need to cover the gas fire?', a: 'If you supply the gas fire, yes. Every gas appliance you provide must be on the record. We do not check gas fires. We can disconnect and cap it safely, or it must be checked by an engineer registered for gas fires.' },
   { q: 'I live away from the Wirral. Do I need to be there?', a: 'No. Many of our Wirral landlords live elsewhere. We arrange a time with your tenant or agent, do the check, and email the certificate to you the same day.' },
@@ -30,9 +33,10 @@ const faqs = [
 
 <ServiceGuide
   url={URL_}
-  title="Gas Safety Certificate Wirral | CP12 Wirral, Same Day From £100"
-  description="CP12 Wirral from £100 inc VAT. Landlord gas safety certificates in every CH postcode. CP12 + boiler service £199. Gas Safe registered, emailed the same day. Call 0151 558 0334."
+  title="Landlord Gas Safety Certificate Wirral | CP12 £100 | £80 for 3+"
+  description="Landlord gas safety certificate (CP12) on the Wirral: £100 inc VAT for 2 appliances, £80 each for 3+ properties or letting agents, £199 with a boiler service. Every CH postcode, emailed same day."
   h1="Gas Safety Certificate Wirral"
+  openLayout
   badge="CP12 Wirral · all CH postcodes"
   intro="A CP12 on the Wirral from £100 including VAT. Our Gas Safe registered engineers check your boiler, gas cooker and hob, and email the certificate the same day. We cover every CH postcode, from Birkenhead and Wallasey to Heswall and Neston."
   stats={[['£100', 'CP12, inc VAT'], ['Same day', 'Certificate emailed']]}
@@ -48,10 +52,13 @@ const faqs = [
     ['Covers', 'Boilers, gas cookers and hobs. Not gas fires.'],
     ['Law', 'Every rented home with gas needs a new check every 12 months.'],
     ['Who', 'Gas Safe registered engineers, part of our team led by James.'],
+    ['Portfolio', '£80 per certificate for landlords and letting agents with 3 or more properties.'],
     ['Area', 'Every Wirral CH postcode, CH41 to CH64.'],
   ]}
   toc={[
     ['law', 'Do Wirral landlords need a CP12?'],
+    ['price', 'What £100 covers'],
+    ['agents', 'Letting agents and portfolios'],
     ['gas-fires', 'Gas fires and back boilers'],
     ['checks', 'What do you check?'],
     ['how', 'How does it work?'],
@@ -97,6 +104,42 @@ const faqs = [
       <h3>HMOs on the Wirral</h3>
       <p>Many HMOs are in Birkenhead CH41, Wallasey CH44 and Bebington CH63. A Wirral Council HMO licence needs a valid gas safety certificate, renewed each year. HMOs often have a shared gas hob as well as the boiler. We check them all in one visit.</p>
       <div class="brx-note"><p><strong>Changing tenants?</strong> This is the date people miss most. If the old CP12 will run out during the new tenancy, renew it first. Your new tenant must get a valid copy before they move in.</p></div>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="price">
+    <div class="brx-wrap">
+      <h2>What does £100 cover on the Wirral?</h2>
+      <p class="brx-answer">£100 including VAT covers up to two gas appliances, usually the boiler and the hob, with no call-out fee and the certificate emailed the same day. Checkatrade puts the Wirral average at £88, with most between £74 and £106.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table">
+          <thead><tr><th>Price, including VAT</th><th>What you get</th></tr></thead>
+          <tbody>
+            <tr><td><strong>£100</strong></td><td>One property, up to two appliances</td></tr>
+            <tr><td><strong>£20</strong></td><td>Each extra appliance, such as a separate gas oven</td></tr>
+            <tr><td><strong>£199</strong></td><td>Certificate and a full boiler service on one visit</td></tr>
+            <tr><td><strong>£80</strong></td><td>Per certificate with 3 or more properties</td></tr>
+            <tr><td><strong>£0</strong></td><td>Call-out fee, in any CH postcode</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>When you compare quotes, check how many appliances the price covers and whether VAT and a call-out fee are added. A quote that only covers the boiler can cost more once the hob is added.</p>
+      <p><small>Checkatrade's Wirral average was checked on 21 December 2026.</small></p>
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="agents">
+    <div class="brx-wrap">
+      <h2>Letting agents and landlords with several Wirral properties</h2>
+      <p class="brx-answer">With 3 or more properties, each certificate is £80 including VAT. That is below the Wirral average, and it applies to letting agents and property managers as well as landlords.</p>
+      <ul class="sg-ticks">
+        <li>One phone number and one point of contact for every property.</li>
+        <li>We arrange access with each tenant, so nobody needs to meet us.</li>
+        <li>We keep a list of renewal dates and remind you before each certificate runs out.</li>
+        <li>Certificates are emailed the same day, to you and to the landlord if you want.</li>
+        <li>If an appliance fails, you get a fixed price to fix it before we do any work.</li>
+      </ul>
+      <p>Renewing up to 2 months early keeps the old expiry date, so we can line up several properties on the same day without anyone losing months.</p>
     </div>
   </section>
 
