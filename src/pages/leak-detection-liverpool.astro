@@ -4,28 +4,33 @@ const URL_ = 'https://liverpoolemergencyplumber.co.uk/leak-detection-liverpool';
 const TEL = 'tel:01515580334';
 const PHONE = '0151 558 0334';
 
-// Methods (owner, Nov 2026): visual checks of pipework, pressure testing, lifting floorboards,
-// small openings in the ceiling below laminate/tiled floors, insurance leak reports.
+// Methods (owner, Nov 2026 + 22 Dec 2026): visual checks of pipework, pressure testing, INSPECTION CAMERAS,
+// lifting floorboards, small openings in the ceiling below laminate/tiled floors. "We try every leak."
 // No thermal, acoustic or tracer gas kit is claimed. Do not add any.
 // Prices: first hour £120 weekdays 9am-4pm, £150 evenings/nights/weekends, £180 bank holidays, no call-out fee.
+// After the first hour: £60 per 30 minutes (owner, 22 Dec 2026). Insurance leak report INCLUDED in the visit price.
+// Specialist comparison: one Liverpool leak detection firm publishes £495 to £595 + VAT per half/full day, repairs extra (checked 22 Dec 2026).
+const EXTRA = '£60';
 
 const packages = [
   { id: 'weekday', tier: 'Weekdays 9am to 4pm', name: 'Leak finding and repair', price: '£120', unit: 'first hour, inc VAT',
-    points: ['No call-out fee', 'Finding the leak comes first', 'Extra time priced before we carry on'] },
+    points: ['No call-out fee', 'Find and fix on the same visit', `Then ${EXTRA} per 30 minutes`, 'Insurance leak report included'] },
   { id: 'out-of-hours', tier: 'Evenings, nights and weekends', popular: true, name: 'Emergency leak call-out', price: '£150', unit: 'first hour, inc VAT',
-    points: ['No call-out fee', 'We answer 24/7, Sundays too', 'Water isolated first to stop the damage'] },
+    points: ['No call-out fee', 'We answer 24/7, Sundays too', 'Water isolated first to stop the damage', `Then ${EXTRA} per 30 minutes`] },
   { id: 'bank-holiday', tier: 'Bank holidays', name: 'Bank holiday leak call-out', price: '£180', unit: 'first hour, inc VAT',
-    points: ['No call-out fee', 'Same team, same careful work', 'Parts priced before they are fitted'] },
+    points: ['No call-out fee', 'Same team, same careful work', 'Parts priced before they are fitted', `Then ${EXTRA} per 30 minutes`] },
 ];
 
 const faqs = [
-  { q: 'How much does it cost to find a leak in Liverpool?', a: 'There is no call-out fee. The first hour is £120 on weekdays 9am to 4pm, £150 on evenings, nights and weekends, and £180 on bank holidays. All prices include VAT. Any extra time or parts are priced before we carry on.' },
-  { q: 'How do you find a hidden leak?', a: 'We check the pipework, joints, valves and appliances you can see first, as most leaks start there. We can pressure test the pipework to confirm whether a section is leaking. Then we lift floorboards along the pipe run and follow the water back to the source. Under laminate or a tiled bathroom, a small opening in the ceiling below is often cheaper. We agree with you what needs opening up before we start.' },
-  { q: 'Do you provide leak reports for insurance claims?', a: 'Yes. We can write a leak report for your insurer. It covers what caused the leak, where it was and what we repaired, so you have the evidence for your claim.' },
+  { q: 'How much does it cost to find a leak in Liverpool?', a: 'There is no call-out fee. The first hour is £120 on weekdays 9am to 4pm, £150 on evenings, nights and weekends, and £180 on bank holidays. After that it is £60 for each 30 minutes. All prices include VAT, and the insurance leak report is included. Most leaks are found and fixed within one to two hours, so £120 to £240 on a weekday plus any parts.' },
+  { q: 'Is a plumber or a leak detection specialist cheaper?', a: 'For most household leaks, a plumber. Specialist leak detection firms usually charge for a half or full day. One Liverpool firm publishes £495 to £595 plus VAT, with the repair charged on top. We charge £120 for the first hour and £60 per 30 minutes after that, and we fix the leak on the same visit.' },
+  { q: 'Do you take on every leak?', a: 'Yes. We try every leak: ceilings, floors, walls, heating systems, toilets, showers and the water supply pipe. We tell you how long we expect it to take before we start, and we agree each extra 30 minutes with you.' },
+  { q: 'How do you find a hidden leak?', a: 'We check the pipework, joints, valves and appliances you can see first, as most leaks start there. We pressure test the pipework to confirm whether a section is leaking. We use inspection cameras to look inside walls, under baths and into floor and ceiling voids through a small gap or hole. Then we open up only the right spot, agreed with you, and follow the water back to the source.' },
+  { q: 'Do you provide leak reports for insurance claims?', a: 'Yes, and it is included in the price. The report covers what caused the leak, where it was, what we did to find it and what we repaired, with photos. Many home insurance policies pay for finding a hidden leak under trace and access cover.' },
   { q: 'Water is coming through my ceiling. What do I do?', a: 'Turn the water off at the stopcock, usually under the kitchen sink. If water is near a light fitting, do not use that light. Switch it off at the fuse box if you can do so safely. Put a bucket under the drip, then ring us on 0151 558 0334. Most ceiling leaks come from a bath, shower, toilet or pipe joint in the room above.' },
-  { q: 'How can I tell if I have a hidden leak?', a: 'Turn off every tap and appliance that uses water, then look at your water meter. If the numbers still move, water is escaping somewhere. Other signs are a damp patch that keeps growing or a musty smell. Boiler pressure that keeps dropping, or a water bill that has gone up for no reason, are signs too.' },
-  { q: 'Can you find a leak under a concrete floor?', a: 'Leaks under solid concrete floors or deep inside walls are harder to reach than leaks under floorboards. We look at the pipe runs and tell you honestly what we can find and what it would take. If a leak needs specialist detection equipment, we tell you before you spend money.' },
-  { q: 'Will you have to damage my floor or ceiling?', a: 'Sometimes a board has to come up or a small hole has to be cut. We keep it as small as we can, in the right place, and agree it with you first. Floorboards go back down after the repair.' },
+  { q: 'How can I tell if I have a hidden leak?', a: 'Do the water meter test. Turn off every tap and appliance that uses water, write down the meter reading, wait 30 minutes without using any water, and read it again. If the number has gone up, water is escaping somewhere. Other signs are a damp patch that keeps growing, a musty smell, boiler pressure that keeps dropping, or a water bill that has gone up for no reason.' },
+  { q: 'Can you find a leak under a concrete floor?', a: 'We try. Leaks under solid concrete or deep inside a wall take longer than leaks under floorboards. We pressure test to confirm which pipe is leaking, follow the pipe route, and use an inspection camera where we can get one in. We tell you how long we expect it to take and agree each extra 30 minutes (£60) with you, so the cost never runs away.' },
+  { q: 'Will you have to damage my floor or ceiling?', a: 'Sometimes a board has to come up or a small hole has to be cut. An inspection camera through a small hole often saves opening up more. We keep it as small as we can, in the right place, and agree it with you first. Floorboards go back down after the repair.' },
   { q: 'Is the leak my responsibility or United Utilities?', a: 'Usually, the pipe from your property boundary into the house is yours. The pipe from the water main up to the boundary is usually United Utilities. Shared supplies can be different. If the leak is outside your boundary, call United Utilities.' },
   { q: 'Can you fix the leak on the same visit?', a: 'Most of the time, yes. Most leaks come from a joint, valve, waste pipe, flexi pipe or appliance. If a part or a bigger job is needed, you get the price first.' },
   { q: 'I am not at the property. Can you still help?', a: 'Yes. Landlords and owners often are not there when a leak starts. We can arrange access, and we can send you photos of what caused the leak and the repair, as several of our Google reviews mention.' },
@@ -37,33 +42,36 @@ const faqs = [
 
 <ServiceGuide
   url={URL_}
-  title="Leak Detection Liverpool | Find & Fix Leaks 24/7 From £120 | No Call-Out Fee"
-  description="Water leak in Liverpool? We find and fix leaks through ceilings, under floors and behind walls, 24/7. Pressure testing and insurance leak reports. No call-out fee, from £120 for the first hour inc VAT. Call 0151 558 0334."
+  title="Leak Detection Liverpool | Find & Fix in One Visit From £120 | 24/7"
+  description="Leak detection in Liverpool from £120, found and fixed on the same visit. Inspection cameras, pressure testing, insurance report included. No call-out fee, 24/7. Then £60 per 30 min. Call 0151 558 0334."
   h1="Leak Detection Liverpool"
   badge="Water leak? We answer 24/7"
-  intro="Water through the ceiling, a damp patch that keeps spreading, or pressure that keeps dropping? We find where the water is coming from and fix it, day or night. No call-out fee, from £120 for the first hour, and you get the price before any extra work."
+  intro="Water through the ceiling, a damp patch that keeps spreading, or pressure that keeps dropping? We find the leak and fix it on the same visit, day or night. £120 for the first hour, then £60 per 30 minutes, with no call-out fee and the insurance report included. A specialist leak detection firm typically charges £495 or more plus VAT just to find it."
   stats={[['£120', 'First hour, inc VAT'], ['30 min', 'Typical response']]}
-  ticks={['No Call-Out Fee', '24/7, Every Day', 'Insurance Reports', '5.0 on Google']}
+  ticks={['No Call-Out Fee', 'Find & Fix, One Visit', 'Insurance Report Included', '5.0 on Google']}
   pkTitle="How much does leak detection cost?"
   pkLede="One price for the first hour, including VAT. No call-out fee."
   packages={packages}
-  pkNote="Any time after the first hour is priced before we carry on. Parts and bigger repairs are priced first too. You never get a bill you did not agree to."
+  pkNote="After the first hour, it is £60 for each 30 minutes, at any time of day. We tell you before we carry on. Parts and bigger repairs are priced first too. The insurance leak report is included. You never get a bill you did not agree to."
+  openLayout
   factsTitle="Leak detection at a glance"
   facts={[
-    ['Price', 'First hour £120 weekdays 9am to 4pm, £150 evenings, nights and weekends, £180 bank holidays. Inc VAT.'],
+    ['Price', 'First hour £120 weekdays 9am to 4pm, £150 evenings, nights and weekends, £180 bank holidays. Then £60 per 30 minutes. Inc VAT.'],
     ['Call-out', 'No call-out fee, day or night.'],
-    ['Methods', 'Visual checks, pressure testing, lifting floorboards, small ceiling openings.'],
+    ['Methods', 'Visual checks, pressure testing, inspection cameras, lifting floorboards, small ceiling openings.'],
     ['Repair', 'Most leaks found and fixed on the same visit.'],
-    ['Insurance', 'Written leak report for your claim.'],
+    ['Insurance', 'Written leak report with photos, included in the price.'],
+    ['Which leaks', 'We try every leak: ceilings, floors, walls, heating, toilets, showers and supply pipes.'],
     ['Area', 'All of Liverpool, plus Wirral, Sefton, Knowsley and St Helens.'],
   ]}
   toc={[
     ['leaking-now', 'What do I do if it is leaking now?'],
     ['cost', 'What do I pay?'],
+    ['specialist', 'Plumber or leak specialist?'],
     ['methods', 'How do you find a hidden leak?'],
     ['damage', 'Will you damage my home?'],
     ['how', 'How does a visit work?'],
-    ['signs', 'Do I have a hidden leak?'],
+    ['signs', 'Do I have a hidden leak? The meter test'],
     ['source', 'Where is my leak coming from?'],
     ['whose', 'Is it my leak or United Utilities?'],
     ['insurance', 'Insurance leak reports'],
@@ -104,8 +112,8 @@ const faqs = [
   finalTitle="Got a leak? Ring us now."
   finalText="24 hours a day, 7 days a week. No call-out fee. From £120 for the first hour, and the price agreed before any extra work."
   serviceName="Leak Detection Liverpool"
-  serviceType="Water leak finding, pressure testing, repair and insurance leak reports"
-  serviceDesc="Water leak detection and repair across Liverpool and Merseyside, 24/7. Visual checks, pressure testing, lifting floorboards and small ceiling openings. Insurance leak reports. No call-out fee."
+  serviceType="Water leak detection and repair: pressure testing, inspection cameras and insurance leak reports"
+  serviceDesc="Water leak detection and repair on the same visit across Liverpool and Merseyside, 24/7. Visual checks, pressure testing, inspection cameras, lifting floorboards and small ceiling openings. £120 for the first hour, then £60 per 30 minutes. Insurance leak report included. No call-out fee."
 >
   <section class="brx-sec brx-tint" id="leaking-now">
     <div class="brx-wrap">
@@ -127,23 +135,60 @@ const faqs = [
     <div class="brx-wrap">
       <h2>What do I pay for leak detection in Liverpool?</h2>
       <p class="brx-answer">You pay for the first hour, with no call-out fee. That is £120 on weekdays 9am to 4pm, £150 on evenings, nights and weekends, and £180 on bank holidays, all including VAT.</p>
-      <p>If we need longer than the first hour, we tell you and price it before we carry on. The same goes for parts.</p>
+      <p>After the first hour, it is <strong>£60 for each 30 minutes</strong>, at any time of day. We tell you before we carry on. Parts are priced before we fit them.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table">
+          <thead><tr><th>Time to find and fix, weekdays</th><th>You pay, inc VAT</th></tr></thead>
+          <tbody>
+            <tr><td>Up to 1 hour (most leaks)</td><td><strong>£120</strong></td></tr>
+            <tr><td>1 hour 30 minutes</td><td><strong>£180</strong></td></tr>
+            <tr><td>2 hours</td><td><strong>£240</strong></td></tr>
+            <tr><td>3 hours (a hard-to-reach leak)</td><td><strong>£360</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Evenings, nights and weekends start at £150 for the first hour, and bank holidays at £180. Each 30 minutes after that is £60. Parts are on top, priced first.</p>
       <h3>What is included</h3>
       <ul class="sg-ticks">
         <li>Stopping the water first, so the damage stops spreading</li>
         <li>Checking the pipes, joints, valves and appliances you can see</li>
         <li>A pressure test where it helps to narrow things down</li>
+        <li>An inspection camera to look inside walls, voids and under baths</li>
         <li>Opening up only what we agree with you</li>
         <li>Fixing the leak and testing the repair</li>
         <li>A 12-month workmanship guarantee on our repair</li>
+        <li>A written leak report with photos for your insurer, if you need one</li>
       </ul>
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="methods">
+  <section class="brx-sec brx-tint" id="specialist">
+    <div class="brx-wrap">
+      <h2>Should I call a plumber or a leak detection specialist?</h2>
+      <p class="brx-answer">For most household leaks, a plumber. Specialist leak detection firms charge for a half or full day before any repair. We find the leak and fix it on the same visit, usually within one to two hours.</p>
+      <div class="brx-table-wrap">
+        <table class="brx-table sg-cmp stk">
+          <thead><tr><th></th><th>Us</th><th>A typical specialist firm</th></tr></thead>
+          <tbody>
+            <tr><td data-label=""><strong>Price to find the leak</strong></td><td data-label="Us">£120 first hour, then £60 per 30 minutes, inc VAT</td><td data-label="Specialist">One Liverpool firm publishes £495 to £595 plus VAT (about £594 to £714 inc VAT) for a half or full day</td></tr>
+            <tr><td data-label=""><strong>Fixing the leak</strong></td><td data-label="Us">Same visit, most of the time</td><td data-label="Specialist">Often extra, or a separate plumber</td></tr>
+            <tr><td data-label=""><strong>When</strong></td><td data-label="Us">24/7, typically within 30 minutes</td><td data-label="Specialist">Often next day, subject to availability</td></tr>
+            <tr><td data-label=""><strong>Insurance report</strong></td><td data-label="Us">Included, with photos</td><td data-label="Specialist">Usually included</td></tr>
+            <tr><td data-label=""><strong>Equipment</strong></td><td data-label="Us">Pressure testing and inspection cameras</td><td data-label="Specialist">Often thermal imaging, tracer gas and acoustic listening as well</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>When a specialist can be worth it</h3>
+      <p>Specialist kit such as tracer gas and acoustic listening can pinpoint a leak in a long buried supply pipe, a swimming pool or a large commercial building without digging. For a leak in a house, that kit is rarely needed. Most household leaks are at a joint, valve, waste pipe or appliance, and a plumber who can open up the right spot finds them quickly.</p>
+      <p>We try every leak. If yours is taking longer than expected, we tell you and agree each extra 30 minutes with you, so you are never surprised by the bill.</p>
+      <p style="font-size:0.9rem;color:#475569;">Specialist price checked on a Liverpool leak detection firm's website, 22 December 2026.</p>
+    </div>
+  </section>
+
+  <section class="brx-sec" id="methods">
     <div class="brx-wrap">
       <h2>How do you find a hidden leak?</h2>
-      <p class="brx-answer">The practical way. We check what can be seen, pressure test the pipes, then open up the right spot and follow the water back to its source.</p>
+      <p class="brx-answer">The practical way. We check what can be seen, pressure test the pipes, look inside walls and voids with an inspection camera, then open up only the right spot and follow the water back to its source.</p>
       <div class="sg-cols">
         <div class="sg-box">
           <h3>Visual checks</h3>
@@ -152,6 +197,10 @@ const faqs = [
         <div class="sg-box">
           <h3>Pressure testing</h3>
           <p>We test the pipework under pressure. If the pressure falls, there is a leak. It also helps us narrow down which section it is in.</p>
+        </div>
+        <div class="sg-box">
+          <h3>Inspection cameras</h3>
+          <p>A small camera on a flexible cable goes through a gap or a small hole into a wall, a floor void, a ceiling or under a bath. We see the pipe and the water without opening up more than we need to.</p>
         </div>
         <div class="sg-box">
           <h3>Lifting floorboards</h3>
@@ -163,20 +212,20 @@ const faqs = [
         </div>
       </div>
       <p style="margin-top:1rem;">No guesswork and no smashing walls on a hunch. We follow the water.</p>
-      <div class="brx-note"><p><strong>Leak under concrete or deep in a wall?</strong> These are harder to reach than leaks under boards. We tell you honestly what we can find. If a leak needs specialist detection equipment, we say so before you spend money.</p></div>
+      <div class="brx-note"><p><strong>Leak under concrete or deep in a wall?</strong> These take longer than leaks under boards, but we try every leak. We pressure test to confirm which pipe it is, follow the pipe route and use a camera where we can. We agree each extra 30 minutes with you before we carry on.</p></div>
     </div>
   </section>
 
-  <section class="brx-sec" id="damage">
+  <section class="brx-sec brx-tint" id="damage">
     <div class="brx-wrap">
       <h2>Will you need to damage my floors or walls?</h2>
       <p class="brx-answer">Sometimes a little, but never without asking. We agree what needs opening up before we start, and we keep it as small as we can.</p>
-      <p>Floorboards lift out and go back down. Laminate and tiles are harder. They can crack or will not go back the same. That is why we often go in from the ceiling below. A small, neat hole in a ceiling is cheaper to make good than a new bathroom floor.</p>
+      <p>An inspection camera through a small hole often tells us exactly where to open up, so the hole is in the right place first time. Floorboards lift out and go back down. Laminate and tiles are harder. They can crack or will not go back the same. That is why we often go in from the ceiling below. A small, neat hole in a ceiling is cheaper to make good than a new bathroom floor.</p>
       <p>We always pick the spot with you. You know what each choice will mean before anything is cut.</p>
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="how">
+  <section class="brx-sec" id="how">
     <div class="brx-wrap">
       <h2>How does a leak detection visit work?</h2>
       <p class="brx-answer">Most visits take one to two hours from arrival to a fixed leak. Here is what happens.</p>
@@ -184,9 +233,10 @@ const faqs = [
         <li><strong>You call us.</strong> Tell us what you can see. We give you the first-hour price there and then. Typically we are with you within 30 minutes.</li>
         <li><strong>Stop the water.</strong> If it is still leaking, we isolate the supply first.</li>
         <li><strong>Check what can be seen.</strong> Joints, valves, waste pipes, flexi pipes, toilets, baths, showers and radiators.</li>
-        <li><strong>Pressure test.</strong> Where it helps, we test the pipework to confirm the leak and narrow down the section.</li>
+        <li><strong>Pressure test and camera.</strong> Where it helps, we test the pipework to confirm the leak and narrow down the section, and look inside walls and voids with an inspection camera.</li>
         <li><strong>Open up the right spot.</strong> We lift floorboards or cut a small ceiling opening, as agreed with you, and trace the water to its source.</li>
         <li><strong>Fix it and show you.</strong> We repair the leak and test it. If you are not there, we send photos of the cause and the repair.</li>
+        <li><strong>Your report.</strong> If you are claiming on insurance, we write up the cause, where it was and the repair, with photos. It is included in the price.</li>
       </ol>
       <div class="brx-cta">
         <p><strong>Leaking right now?</strong> Turn off the stopcock and ring us. We answer 24/7.</p>
@@ -195,10 +245,20 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="signs">
+  <section class="brx-sec brx-tint" id="signs">
     <div class="brx-wrap">
       <h2>How do I know if I have a hidden leak?</h2>
-      <p class="brx-answer">Do the meter test. Turn off every tap and appliance that uses water, then look at your water meter. If the numbers still move, water is escaping somewhere.</p>
+      <p class="brx-answer">Do the water meter test. It takes 30 minutes and costs nothing. If the meter moves while nothing in the house is using water, water is escaping somewhere.</p>
+      <h3>The water meter test, step by step</h3>
+      <ol class="sg-steps">
+        <li><strong>Find your meter.</strong> In Liverpool it is usually in a small chamber with a lid in the pavement or at the front of your property, or sometimes inside, near the stopcock.</li>
+        <li><strong>Turn everything off.</strong> Taps, the washing machine, dishwasher, shower and any outside tap. Make sure no toilet is filling.</li>
+        <li><strong>Write down the reading.</strong> Include the red numbers or the small dial, if there is one.</li>
+        <li><strong>Wait 30 minutes</strong> without using any water.</li>
+        <li><strong>Read it again.</strong> If the number has gone up, you have a leak. If you have no meter, listen at the stopcock with everything off: a hiss or rush of water is a sign too.</li>
+      </ol>
+      <h3>Check your toilets first</h3>
+      <p>A toilet that leaks into the pan is one of the most common hidden leaks. Put a few drops of food colouring in the cistern and do not flush for 15 minutes. If colour shows in the pan, the flush valve is letting by. That is a quick repair.</p>
       <h3>Other signs of a leak</h3>
       <ul class="sg-ticks">
         <li><strong>Water through the ceiling.</strong> Usually a bath, shower, toilet or pipe joint in the room above.</li>
@@ -213,7 +273,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="source">
+  <section class="brx-sec" id="source">
     <div class="brx-wrap">
       <h2>Where is my leak coming from?</h2>
       <p class="brx-answer">Where you see the water gives a good clue. This table shows the usual causes we find in Liverpool homes.</p>
@@ -235,7 +295,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="whose">
+  <section class="brx-sec brx-tint" id="whose">
     <div class="brx-wrap">
       <h2>Is the leak on my side or United Utilities' side?</h2>
       <p class="brx-answer">Usually, the pipe from your property boundary into the house is yours. The pipe from the water main up to your boundary is usually United Utilities'.</p>
@@ -254,11 +314,21 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="insurance">
+  <section class="brx-sec" id="insurance">
     <div class="brx-wrap">
       <h2>Can you write a leak report for my insurance claim?</h2>
-      <p class="brx-answer">Yes. We can write a leak report for your insurer. It covers what caused the leak, where it was and what we repaired.</p>
-      <p>Many home insurance policies cover the cost of finding a hidden leak. This is often called "trace and access" cover. Check your policy, or ask your insurer, before you book if you can.</p>
+      <p class="brx-answer">Yes, and it is included in the price. Our report covers what caused the leak, where it was, how we found it and what we repaired, with photos.</p>
+      <h3>What is trace and access cover?</h3>
+      <p>Many home insurance policies pay for finding a hidden leak and for opening up and making good the floor or wall to reach it. This is usually called "trace and access" cover. It is often part of buildings insurance, sometimes with a limit on how much it pays. Check your policy, or ask your insurer, before you book if you can.</p>
+      <h3>What goes in our leak report</h3>
+      <ul class="sg-ticks">
+        <li>The address, the date and when we arrived</li>
+        <li>What you reported and what damage we saw</li>
+        <li>How we found the leak: checks, pressure test, camera, what we opened up</li>
+        <li>The cause, for example a failed joint, a split pipe or a worn seal</li>
+        <li>The repair we made, and what still needs making good</li>
+        <li>Photos of the cause and the repair</li>
+      </ul>
       <h3>Tips for a smoother claim</h3>
       <ul class="sg-ticks">
         <li>Take photos of the damage before anything is moved.</li>
