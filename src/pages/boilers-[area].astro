@@ -1,0 +1,200 @@
+---
+// Area boiler pages: /boilers-huyton, /boilers-garston, /boilers-aintree, /boilers-bootle, /boilers-knowsley, /boilers-maghull.
+// Content per area lives in src/data/boiler-areas.ts; boiler prices in src/data/boilers.ts.
+import ServiceGuide from '../components/ServiceGuide.astro';
+import BoilerCalculator from '../components/BoilerCalculator.astro';
+import Bits from '../components/BoilerAreaBits.astro';
+import { boilers, BOILER_FROM, BOILER_TO } from '../data/boilers';
+import { BOILER_AREAS, SVC, REPAIR, type BoilerArea } from '../data/boiler-areas';
+
+export function getStaticPaths() {
+  return BOILER_AREAS.map((a) => ({ params: { area: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: BoilerArea };
+const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
+const URL_ = `https://liverpoolemergencyplumber.co.uk/boilers-${a.slug}`;
+const TEL = 'tel:01515580334';
+const PHONE = '0151 558 0334';
+const install = a.lead === 'install';
+const N = a.name;
+
+const boilerPackages = boilers.map((b) => ({
+  id: b.id, tier: b.tier, name: b.name, price: b.price, popular: b.popular, unit: 'fully fitted, inc VAT',
+  img: b.img ? `boilers/${b.img}` : undefined, imgAlt: `${b.name} boiler`,
+  specs: [['Size', b.size], ['Warranty', b.warranty], ['Best for', b.best]] as [string, string][],
+  points: b.points,
+}));
+const mixedPackages = [
+  { id: 'pk-service', tier: 'Yearly', name: 'Boiler service', price: gbp(SVC.service), unit: 'fixed price, inc VAT', popular: true,
+    points: ['Keeps the maker\'s warranty valid', 'Benchmark record filled in and emailed', 'No call-out fee'] },
+  { id: 'pk-landlord', tier: 'Landlords', name: 'Service + gas safety certificate', price: gbp(SVC.combined), unit: 'one visit, inc VAT',
+    points: ['Meets the yearly legal check', `Save £${SVC.service + SVC.cp12 - SVC.combined} on booking apart`, 'We can arrange access with your tenant'] },
+  { id: 'pk-repair', tier: 'Broken down', name: 'Boiler repair, first hour', price: gbp(REPAIR.weekday), from: true, unit: 'weekdays, inc VAT',
+    points: ['Includes finding the fault', `${gbp(REPAIR.evening)} evenings and weekends`, '30 minute response, no call-out fee'] },
+  { id: 'pk-new', tier: 'Replace it', name: 'New combi boiler, fully fitted', price: BOILER_FROM, from: true, unit: 'inc VAT',
+    points: [`Five fixed prices, ${BOILER_FROM} to ${BOILER_TO}`, 'Gas safety certificate included', 'Free survey and written price'] },
+];
+
+const toc: [string, string][] = install
+  ? [['price-calculator', 'Work out your price'], ['homes', a.homesTitle], [a.local.id, a.local.toc], [a.extra.id, a.extra.toc], ['service', 'Boiler service'], ['repair', 'Boiler repairs']]
+  : [['service', 'Boiler service'], ['repair', 'Boiler repairs'], [a.local.id, a.local.toc], [a.extra.id, a.extra.toc], ['homes', a.homesTitle], ['choose', 'New boiler prices']];
+
+const others = BOILER_AREAS.filter((x) => x.slug !== a.slug).map((x) => ({ href: `/boilers-${x.slug}`, label: `Boilers ${x.name}` }));
+---
+
+<ServiceGuide
+  url={URL_}
+  title={a.title}
+  description={a.description}
+  h1={a.h1}
+  badge={a.badge}
+  intro={a.intro}
+  stats={install ? [[BOILER_FROM, 'Fully fitted, from'], [gbp(SVC.service), 'Boiler service']] : [[gbp(SVC.service), 'Boiler service'], ['£0', 'Call-out fee']]}
+  ticks={['Gas Safe Registered', 'Free Survey', 'No Call-Out Fee', '5.0 on Google']}
+  secondaryCta={{ href: '#prices', label: install ? 'See the 5 boilers' : 'See our prices' }}
+  pkTitle={install ? `New boiler prices in ${N}` : `Boiler prices in ${N}`}
+  pkLede={install
+    ? 'Five fixed prices, including VAT. Every price includes the flue and fittings, a smart control, a magnetic filter, a full system flush and inhibitor, a carbon monoxide alarm, removal of your old boiler and a gas safety certificate.'
+    : 'Fixed prices, including VAT, the same as in Liverpool. No call-out fee on any visit.'}
+  packages={install ? boilerPackages : mixedPackages}
+  pkNote={install
+    ? 'The 24kW Baxi 430 is £40 less. On the other boilers, the next size up is £200 more. Changing a tank system to a combi is +£695. System and regular boilers are priced after a free survey.'
+    : `New combi boilers: Glow-worm Easicom 3 £1,650, Baxi 430 £1,950, Ideal Logic Max £2,450, Worcester Bosch 4000 £2,450, Vaillant ecoTEC plus £2,650. See the full list below.`}
+  openLayout
+  factsTitle={`Boilers in ${N} at a glance`}
+  facts={[
+    ['New boiler', `Five combi boilers from ${BOILER_FROM} to ${BOILER_TO}, fully fitted, inc VAT.`],
+    ['Service', `${gbp(SVC.service)}. With a gas safety certificate, ${gbp(SVC.combined)}.`],
+    ['Repair', `${gbp(REPAIR.weekday)} for the first hour on weekdays, ${gbp(REPAIR.evening)} evenings and weekends. No call-out fee.`],
+    ...a.facts,
+    ['Who', 'Gas Safe registered engineers, part of our team led by James.'],
+  ]}
+  toc={toc}
+  reviewTitle="What do customers say about James and the team?"
+  reviews={a.reviews}
+  faqs={a.faqs}
+  areasTitle={`Boilers near ${N}`}
+  areasText="We fit, service and repair boilers across Merseyside at the same fixed prices."
+  areas={[{ href: '/boiler-installation-liverpool', label: 'Boiler installation Liverpool' }, ...others]}
+  related={[
+    { href: a.emergency, title: `Emergency plumber ${a.slug === 'knowsley' ? 'Kirkby and Knowsley' : N}`, text: 'Leaks and burst pipes, 30 minute response' },
+    { href: '/boiler-repair-liverpool', title: 'Boiler repair and error codes', text: 'What the common fault codes mean' },
+    { href: '/boiler-service-liverpool', title: 'What a boiler service covers', text: '£120, every check explained' },
+    { href: '/gas-safety-certificate-liverpool', title: 'Landlord gas safety certificate', text: '£100, or £199 with a service' },
+    { href: '/hot-water-cylinders-liverpool', title: 'Hot water cylinders', text: 'Unvented from £1,440 fitted' },
+    { href: '/central-heating-installation-liverpool', title: 'Central heating', text: 'Full new systems from £4,495' },
+  ]}
+  finalTitle={`Book a boiler visit in ${N}`}
+  finalText={`Service ${gbp(SVC.service)}. Repairs from ${gbp(REPAIR.weekday)}. New boilers from ${BOILER_FROM}. Smell gas? Call the National Gas Emergency line on 0800 111 999 first.`}
+  serviceName={`Boilers ${N}`}
+  serviceType="Gas boiler installation, servicing and repair"
+  serviceDesc={`New combi boilers from ${BOILER_FROM} to ${BOILER_TO} fully fitted, boiler servicing for ${gbp(SVC.service)} and boiler repairs from ${gbp(REPAIR.weekday)} for the first hour in ${N}, by Gas Safe registered engineers.`}
+  areaServed={a.areaServed}
+  updated="21 December 2026"
+  dateModified="2026-12-21"
+>
+  {install && (
+    <section class="brx-sec brx-tint" id="price-calculator">
+      <div class="brx-wrap">
+        <h2>Work out your new boiler price in {N}</h2>
+        <p class="brx-answer">Answer four questions to see your fixed, fully fitted price. It is the same price we put in writing after the free survey.</p>
+        <BoilerCalculator />
+      </div>
+    </section>
+  )}
+
+  {!install && (
+    <>
+      <section class="brx-sec" id="service">
+        <div class="brx-wrap">
+          <h2>How much is a boiler service in {N}?</h2>
+          <p class="brx-answer">{gbp(SVC.service)} including VAT, fixed price, with no call-out fee. It takes about an hour and keeps your boiler warranty valid.</p>
+          <Bits part="service" a={a} />
+          <p>{a.serviceNote}</p>
+          <a class="sg-linkcard" href="/boiler-service-liverpool"><span><strong>Every check in a boiler service</strong><small>What we test, clean and record in the hour</small></span><span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <section class="brx-sec brx-tint" id="repair">
+        <div class="brx-wrap">
+          <h2>Boiler broken down in {N}?</h2>
+          <p class="brx-answer">Call {PHONE}. A repair is {gbp(REPAIR.weekday)} for the first hour on weekdays, including finding the fault, with no call-out fee.</p>
+          <Bits part="repair" a={a} />
+          <p>{a.repairNote}</p>
+          <a class="sg-linkcard" href="/boiler-losing-pressure-liverpool"><span><strong>Boiler keeps losing pressure?</strong><small>What to check before you call</small></span><span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </>
+  )}
+
+  {install && (
+    <>
+      <section class="brx-sec" id="homes">
+        <div class="brx-wrap"><Bits part="homes" a={a} /></div>
+      </section>
+      <section class="brx-sec brx-tint" id={a.local.id}>
+        <div class="brx-wrap"><Bits part="local" a={a} /></div>
+      </section>
+      <section class="brx-sec" id={a.extra.id}>
+        <div class="brx-wrap"><Bits part="extra" a={a} /></div>
+      </section>
+    </>
+  )}
+  {!install && (
+    <>
+      <section class="brx-sec" id={a.local.id}>
+        <div class="brx-wrap"><Bits part="local" a={a} /></div>
+      </section>
+      <section class="brx-sec brx-tint" id={a.extra.id}>
+        <div class="brx-wrap"><Bits part="extra" a={a} /></div>
+      </section>
+      <section class="brx-sec" id="homes">
+        <div class="brx-wrap"><Bits part="homes" a={a} /></div>
+      </section>
+    </>
+  )}
+
+  {!install && (
+    <section class="brx-sec brx-tint" id="choose">
+      <div class="brx-wrap">
+        <h2>How much is a new boiler in {N}?</h2>
+        <p class="brx-answer">Five fixed prices from {BOILER_FROM} to {BOILER_TO}, fully fitted and including VAT. Paying more buys more years of warranty and more hot water.</p>
+        <div class="brx-table-wrap">
+          <table class="brx-table sg-cmp stk">
+            <thead><tr><th>Boiler</th><th>Fitted price</th><th>Warranty</th><th>Best for</th></tr></thead>
+            <tbody>
+              {boilers.map((b) => <tr><td data-label="Boiler"><strong>{b.short}</strong><br />{b.size}</td><td data-label="Fitted price"><strong>{b.price}</strong></td><td data-label="Warranty">{b.warranty}</td><td data-label="Best for">{b.best}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>Every price includes the flue and fittings, a smart control, a magnetic filter, a system flush, a carbon monoxide alarm, taking the old boiler away and a gas safety certificate. Changing a tank system to a combi is +£695.</p>
+        <a class="sg-linkcard" href="/boiler-installation-liverpool#price-calculator"><span><strong>Work out your exact boiler price</strong><small>Four questions, fixed fitted price</small></span><span aria-hidden="true">→</span></a>
+        <Bits part="cta" a={a} />
+      </div>
+    </section>
+  )}
+
+  {install && (
+    <>
+      <section class="brx-sec brx-tint" id="service">
+        <div class="brx-wrap">
+          <h2>Boiler service in {N}</h2>
+          <p class="brx-answer">{gbp(SVC.service)} including VAT, fixed price. Most boiler warranties need a service every 12 months.</p>
+          <Bits part="service" a={a} />
+          <p>{a.serviceNote}</p>
+        </div>
+      </section>
+      <section class="brx-sec" id="repair">
+        <div class="brx-wrap">
+          <h2>Boiler repairs in {N}</h2>
+          <p class="brx-answer">{gbp(REPAIR.weekday)} for the first hour on weekdays, including finding the fault. No call-out fee.</p>
+          <Bits part="repair" a={a} />
+          <p>{a.repairNote}</p>
+          <a class="sg-linkcard" href="/boiler-repair-liverpool"><span><strong>Boiler error codes explained</strong><small>Baxi, Ideal, Worcester Bosch, Vaillant and more</small></span><span aria-hidden="true">→</span></a>
+          <Bits part="cta" a={a} />
+        </div>
+      </section>
+    </>
+  )}
+
+</ServiceGuide>
+

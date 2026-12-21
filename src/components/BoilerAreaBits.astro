@@ -1,0 +1,63 @@
+---
+// Repeated blocks for the /boilers-{area} pages: service table, repair table, local homes, local section.
+import { SVC, REPAIR, type BoilerArea } from '../data/boiler-areas';
+interface Props { part: 'service' | 'repair' | 'homes' | 'local' | 'extra' | 'cta'; a: BoilerArea }
+const { part, a } = Astro.props;
+const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
+---
+{part === 'service' && (
+  <div class="brx-table-wrap">
+    <table class="brx-table">
+      <thead><tr><th>Visit</th><th>Price, inc VAT</th></tr></thead>
+      <tbody>
+        <tr><td>Boiler service</td><td><strong>{gbp(SVC.service)}</strong></td></tr>
+        <tr><td>Boiler service and landlord gas safety certificate, one visit</td><td><strong>{gbp(SVC.combined)}</strong></td></tr>
+        <tr><td>Landlord gas safety certificate on its own</td><td><strong>{gbp(SVC.cp12)}</strong></td></tr>
+        <tr><td>Unvented cylinder service</td><td><strong>{gbp(SVC.cylinder)}</strong></td></tr>
+        <tr><td>Boiler and unvented cylinder serviced on one visit</td><td><strong>{gbp(SVC.cylinderWithBoiler)}</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+)}
+{part === 'repair' && (
+  <div class="brx-table-wrap">
+    <table class="brx-table">
+      <thead><tr><th>First hour, including finding the fault</th><th>Price, inc VAT</th></tr></thead>
+      <tbody>
+        <tr><td>Weekdays, 9am to 4pm</td><td><strong>{gbp(REPAIR.weekday)}</strong></td></tr>
+        <tr><td>Weekday evenings, nights and weekends</td><td><strong>{gbp(REPAIR.evening)}</strong></td></tr>
+        <tr><td>Bank holidays</td><td><strong>{gbp(REPAIR.bankHoliday)}</strong></td></tr>
+        <tr><td>Call-out fee</td><td><strong>£0</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+)}
+{part === 'homes' && (
+  <>
+    <h2>{a.homesTitle}</h2>
+    <p class="brx-answer">{a.homesLede}</p>
+    <div class="brx-parts">
+      {a.homes.map((h) => <div class="brx-part"><h3>{h.h}</h3><p>{h.p}</p></div>)}
+    </div>
+  </>
+)}
+{part === 'local' && (
+  <>
+    <h2>{a.local.h}</h2>
+    <p class="brx-answer">{a.local.answer}</p>
+    {a.local.ps.map((p) => <p>{p}</p>)}
+  </>
+)}
+{part === 'extra' && (
+  <>
+    <h2>{a.extra.h}</h2>
+    <p class="brx-answer">{a.extra.answer}</p>
+    {a.extra.ps.map((p) => <p>{p}</p>)}
+  </>
+)}
+{part === 'cta' && (
+  <div class="brx-cta">
+    <p><strong>Boiler visit in {a.name}?</strong> Ring us and a real person answers, day or night. New boilers start with a free survey and a written fixed price.</p>
+    <a href="tel:01515580334" class="brx-btn">Call 0151 558 0334</a>
+  </div>
+)}
