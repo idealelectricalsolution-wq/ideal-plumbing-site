@@ -16,6 +16,8 @@ const packages = [
 const faqs = [
   { q: 'Is a gas safe certificate the same as a gas safety certificate?', a: 'Yes. People call it a gas safe certificate, a landlord gas safety record or a CP12. They all mean the same yearly check, done by a Gas Safe registered engineer. In Liverpool ours costs £100 for up to two appliances.' },
   { q: 'How much is a gas safety certificate in Liverpool?', a: 'With us it is £100 including VAT for up to two gas appliances, usually the boiler and hob, and £20 for each extra appliance, such as a gas cooker. A certificate and a boiler service together are £199. Landlords with 3 or more properties pay £80 per certificate.' },
+  { q: 'Why do some Liverpool firms advertise a gas safety certificate for less than £100?', a: 'Checkatrade puts the Liverpool average at £90, with most between £76 and £108, and some firms advertise lower starting prices. Before you book, check whether the price includes VAT, how many appliances it covers, and whether there is a call-out fee. Ours is £100 including VAT for two appliances with no call-out fee, or £80 each with 3 or more properties.' },
+  { q: 'Do you do commercial or catering (CP42) gas certificates?', a: 'No. We only do landlord and homeowner gas safety certificates for houses and flats. A restaurant, shop or other business needs an engineer registered for commercial gas work.' },
   { q: 'How long does a gas safety check take?', a: 'Most flats and houses take under an hour. A home with a boiler and a gas hob is often done in 30 to 45 minutes.' },
   { q: 'Do landlords need a gas safety certificate every year?', a: 'Yes. Every gas appliance you provide must be checked every 12 months. You can have the check done up to 2 months early and keep the same renewal date.' },
   { q: 'Can I get a free gas safety check?', a: 'Some people can, from their energy supplier, for example if they are on the Priority Services Register and meet the supplier rules. This is for your own home. It does not replace the yearly landlord certificate. Ask your supplier.' },
@@ -35,9 +37,10 @@ const faqs = [
 
 <ServiceGuide
   url={URL_}
-  title="Gas Safety Certificate Liverpool | Landlord CP12 From £100"
-  description="Landlord gas safety certificate (CP12) in Liverpool from £100 inc VAT. CP12 + boiler service £199. Gas Safe registered, certificate emailed the same day. Call 0151 558 0334."
+  title="Landlord Gas Safety Certificate Liverpool | CP12 £100 | £80 for 3+"
+  description="Landlord gas safety certificate (CP12) in Liverpool: £100 inc VAT for 2 appliances, £80 each for 3+ properties, £199 with a boiler service. No call-out fee, Gas Safe registered, emailed same day."
   h1="Gas Safety Certificate Liverpool"
+  openLayout
   badge="Landlord CP12 · emailed the same day"
   intro="A landlord gas safety certificate (CP12) from £100 including VAT. Our Gas Safe registered engineers check your boiler, gas cooker and hob, and email the certificate the same day. We can arrange access with your tenant, so you do not need to be there."
   stats={[['£100', 'CP12, inc VAT'], ['Same day', 'Certificate emailed']]}
@@ -57,6 +60,7 @@ const faqs = [
   ]}
   toc={[
     ['law', 'Do I need a gas safety certificate?'],
+    ['price', 'Why some prices look lower'],
     ['checks', 'What do you check?'],
     ['how', 'How does it work?'],
     ['fail', 'What if something fails?'],
@@ -112,7 +116,34 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="checks">
+  <section class="brx-sec" id="price">
+    <div class="brx-wrap">
+      <h2>Why do some gas safety certificate prices look lower than £100?</h2>
+      <p class="brx-answer">Because "from" prices often leave things out. Our £100 includes VAT, covers two gas appliances and has no call-out fee. Checkatrade puts the Liverpool average at £90, with most between £76 and £108. With 3 or more properties, ours is £80 per certificate.</p>
+      <h3>Four questions to ask before you book</h3>
+      <ul class="sg-ticks">
+        <li><strong>Is VAT included?</strong> Some prices are quoted before VAT, which adds 20%. Our prices always include VAT.</li>
+        <li><strong>How many appliances does it cover?</strong> Most homes have a boiler and a hob. Ours covers both. Each extra appliance is £20.</li>
+        <li><strong>Is there a call-out or travel fee?</strong> We charge none, anywhere in Liverpool.</li>
+        <li><strong>When do I get the certificate?</strong> Ours is emailed the same day.</li>
+      </ul>
+      <div class="brx-table-wrap">
+        <table class="brx-table">
+          <thead><tr><th>Our prices, including VAT</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Gas safety certificate, up to two appliances</td><td><strong>£100</strong></td></tr>
+            <tr><td>Certificate and boiler service on one visit</td><td><strong>£199</strong></td></tr>
+            <tr><td>Per certificate, 3 or more properties</td><td><strong>£80</strong></td></tr>
+            <tr><td>Each extra appliance</td><td><strong>£20</strong></td></tr>
+            <tr><td>Call-out fee</td><td><strong>£0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><small>Checkatrade's Liverpool average was checked on 21 December 2026.</small></p>
+    </div>
+  </section>
+
+  <section class="brx-sec brx-tint" id="checks">
     <div class="brx-wrap">
       <h2>What do you check?</h2>
       <p class="brx-answer">We check every gas appliance in the home, the pipework and the air supply. The aim is simple: make sure nothing can leak gas or carbon monoxide.</p>
@@ -139,7 +170,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="how">
+  <section class="brx-sec" id="how">
     <div class="brx-wrap">
       <h2>How does it work?</h2>
       <ol class="sg-steps">
@@ -156,7 +187,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="fail">
+  <section class="brx-sec brx-tint" id="fail">
     <div class="brx-wrap">
       <h2>What happens if something fails?</h2>
       <p class="brx-answer">We tell you straight away and explain what it means. Gas engineers use three labels, set by the gas industry.</p>
@@ -174,7 +205,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec brx-tint" id="vs-service">
+  <section class="brx-sec" id="vs-service">
     <div class="brx-wrap">
       <h2>Gas safety certificate or boiler service?</h2>
       <p class="brx-answer">They are two different jobs. A landlord needs the certificate by law. The service keeps the boiler working and its warranty valid.</p>
@@ -192,7 +223,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brx-sec" id="landlords">
+  <section class="brx-sec brx-tint" id="landlords">
     <div class="brx-wrap">
       <h2>Landlords, HMOs and letting agents</h2>
       <h3>HMOs in Liverpool</h3>
